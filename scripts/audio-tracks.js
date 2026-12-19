@@ -5,8 +5,8 @@ const fs = require('node:fs/promises')
 const { constants } = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
-const { resolveAccount, resolveCredential } = require('./lib/auth-store')
-const { createClient, VibbitError } = require('./lib/client')
+const connection = require('./cli/standard')
+const { VibbitError } = require('./lib/client')
 const { commands } = require('./lib/registry')
 const { status, loadState } = require('./lib/tasks')
 const { separationResult } = require('./lib/audio-separation')
@@ -14,10 +14,10 @@ const { separationResult } = require('./lib/audio-separation')
 const check = (condition, message) => { if (!condition) throw new VibbitError('input', message) }
 const binding = (key, base, picker) => crypto.createHmac('sha256', key).update(base + '\n' + picker).digest('hex')
 async function context(region) {
-  const account = await resolveAccount({ region })
-  const credential = await resolveCredential({ account })
-  check(credential.key, 'Connect the Vibbit business account before preparing audio tracks')
-  return { base: account.base, key: credential.key, client: createClient(credential) }
+  const account = await connection.resolveAccount({ region })
+  const context = { audio: true }
+  const client = await connection.clientFor(account, {}, context)
+  return { base: account.base, key: context.key, client }
 }
 async function readPrivate(file) {
   check(file && path.isAbsolute(file), 'Use an absolute private file path')

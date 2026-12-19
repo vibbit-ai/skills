@@ -1,5 +1,7 @@
 # Seedance video: seedance
 
+doubao-seedance-2-5-flash-261115 supports 480p or 720p and 4 to 30 seconds.
+
 Task type: `SEEDANCE_VIDEO_GENERATION`. Mode: `async`; actual behavior and account access depend on the response.
 
 [API reference](https://vibbit.apifox.cn/514565013e0)

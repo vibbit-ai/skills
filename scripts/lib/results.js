@@ -1,6 +1,7 @@
 'use strict'
 
 const { VibbitError } = require('./client')
+const { subtitleResult } = require('./openapi')
 const { parseJson } = require('./json')
 const { translationResult } = require('./translation-results')
 const { previewUrl, avatarPreviews } = require('./preview')
@@ -68,8 +69,10 @@ function normalize(data, spec = {}) {
     ...(data.task_info?.task_type ? { task_type: data.task_info.task_type } : {}),
     ...(taskType === 'MEDIA_PRODUCTION' && typeof data.job_id === 'string' && data.job_id.trim()
       && data.job_id !== data.task_id ? { job_id: data.job_id } : {}),
+    ...(data.actual_points != null ? { actual_points: data.actual_points } : {}),
     ...(typeof data.progress_percent === 'number' ? { progress_percent: data.progress_percent } : {}),
   }
+  if (taskType === 'SUBTITLE_TRANSLATION_TASK') return subtitleResult(base, result)
   if (spec.result_kind === 'translation' || data.task_info?.task_type === 'VIDEO_VOICE_OVER_TASK') return translationResult(base, result, spec.expected_targets)
   if (['FAILED', 'INSUFFICIENT_POINTS'].includes(status)) {
     const fallback = status === 'INSUFFICIENT_POINTS'
@@ -93,6 +96,29 @@ function normalize(data, spec = {}) {
     && (!Array.isArray(result) || result.some(category => !['code', 'chinese_name', 'english_name']
       .every(key => typeof category?.[key] === 'string' && category[key].trim())))) {
     throw new VibbitError('protocol', 'Product category list contains an invalid code or name', base)
+  }
+  if (status === 'COMPLETED') {
+    const validId = id => /^[1-9]\d{0,18}$/.test(String(id))
+    if (spec.result_kind === 'registration') {
+      if (!validId(result?.material_id) || !['AUDIO', 'VIDEO', 'IMAGE'].includes(result.material_type) || typeof result.created !== 'boolean')
+        throw new VibbitError('protocol', 'Missing material registration receipt', base)
+      base.material_id = String(result.material_id)
+    }
+    if (taskType === 'DIGITAL_HUMAN_CREATE') {
+      if (!validId(result?.digital_human_id)) throw new VibbitError('protocol', 'Missing approved avatar ID', base)
+      base.digital_human_id = String(result.digital_human_id)
+    }
+    if (taskType === 'DIGITAL_HUMAN_ORAL_BROADCAST') {
+      if (typeof result !== 'string' || !/^https:\/\/(?:demo\.)?app\.vibbit\.(?:cn|ai)\/chat\/\d+$/.test(result))
+        throw new VibbitError('protocol', 'Missing avatar workflow link', base)
+      base.session_url = result
+    }
+    if (['SPEAKER_ASR', 'SUBTITLE_ASR'].includes(taskType)) {
+      if (!Array.isArray(result?.speakers) || !Array.isArray(result.sentences) || (taskType === 'SUBTITLE_ASR' && typeof result.srt !== 'string'))
+        throw new VibbitError('protocol', 'Invalid speaker transcript', base)
+      base.time_unit = 'milliseconds'
+      base.speech_detected = result.sentences.length > 0
+    }
   }
   const mediaResult = taskType === 'SEEDANCE_VIDEO_GENERATION' ? { video_url: result?.video_url } : result
   const separation = status === 'COMPLETED' && taskType === 'AUDIO_SEPARATION_TASK'

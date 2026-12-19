@@ -28,6 +28,27 @@ function productFields(value, prefix) {
   }
 }
 
+const profileLists = ['selling_points', 'visual_hooks', 'competitor_list']
+const profileFields = [...profileLists, 'product_type', 'target_audience', 'usage_scenario',
+  'emotional_appeal', 'brand_tone', 'market_language', 'marketing_suggestion']
+const replaceFields = ['price', 'price_unit', 'description', 'target_market', 'source', 'third_product_url',
+  'selling_points', 'forbidden_expressions']
+
+// ECOM_PRODUCT_UPDATE replaces these values even when omitted. Read after taking the local
+// submission lock, verify identity, and only carry over fields writable through this API.
+function mergeProduct(current, changes) {
+  if (!object(current) || !validId(current.id) || String(current.id) !== String(changes.product_id) || !current.name)
+    throw new VibbitError('protocol', 'Cannot verify current product details. No update sent.')
+  const pick = (value, keys) => Object.fromEntries(keys.filter(key => value?.[key] != null).map(key => [key, value[key]]))
+  const update = { ...pick(current, replaceFields), ...changes }
+  if (changes.product_profile) {
+    if (current.product_profile != null && !object(current.product_profile))
+      throw new VibbitError('protocol', 'Cannot read existing product profile. No update sent.')
+    update.product_profile = { ...pick(current.product_profile, profileFields), ...changes.product_profile }
+  }
+  return update
+}
+
 function validateProducts(name, input) {
   if (input.product_id !== undefined) long(input.product_id, 'product_id')
   if (input.material_id !== undefined) long(input.material_id, 'material_id')
@@ -35,6 +56,16 @@ function validateProducts(name, input) {
     if (input.page !== undefined) assert(input.page >= 0, 'page starts at 0')
     if (input.size !== undefined) assert(input.size > 0, 'size must be positive')
   }
+  if (input.product_profile !== undefined) {
+    for (const [key, value] of Object.entries(input.product_profile)) {
+      assert(profileFields.includes(key), 'Unknown or read-only product_profile field: ' + key)
+      assert(profileLists.includes(key) ? Array.isArray(value) && value.every(item => typeof item === 'string')
+        : typeof value === 'string', 'Invalid product_profile.' + key)
+    }
+  }
+  if (name === 'parse_products') assert(input.links.length <= 100, 'At most 100 links per request')
+  if (name === 'batch_create_products') assert(input.products.length <= 100, 'At most 100 products per request')
+  if (name === 'list_products' && input.size !== undefined) assert(input.size <= 100, 'size must be at most 100')
   productFields(input, 'input')
   if (name === 'batch_create_products') {
     assert(input.products.length > 0, 'products must be nonempty')
@@ -102,4 +133,4 @@ function productOutcome(result, taskType) {
   return { product_id: String(result.id) }
 }
 
-module.exports = { validateProducts, productOutcome }
+module.exports = { validateProducts, productOutcome, mergeProduct }

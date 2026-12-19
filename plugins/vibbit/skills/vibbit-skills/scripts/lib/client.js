@@ -56,6 +56,23 @@ async function limitedText(response, maxBytes = 10 * 1024 * 1024) {
   return Buffer.concat(chunks).toString('utf8')
 }
 
+// The canvas controller reads task_type from a GET body. Fetch forbids GET bodies.
+// Send only this fixed query via node:http(s), with no redirect or method fallback.
+function canvasRequest(url, { headers, body, signal }) {
+  const transport = url.startsWith('https:') ? require('node:https') : require('node:http')
+  return new Promise((resolve, reject) => {
+    const req = transport.request(new URL(url), {
+      method: 'GET', signal,
+      headers: { ...headers, 'Content-Length': Buffer.byteLength(body) },
+    }, res => {
+      const stream = require('node:stream').Readable.toWeb(res)
+      resolve({ body: stream, ok: res.statusCode === 200, status: res.statusCode, headers: new Headers(res.headers) })
+    })
+    req.on('error', reject)
+    req.end(body)
+  })
+}
+
 function createClient({ base, key, timeoutMs = 30000, fetchImpl = fetch } = {}) {
   base = normalizeBase(base)
   if (typeof key !== 'string' || !key.trim()) throw new VibbitError('configuration', 'Set VIBBIT_API_KEY or VIBBIT_OPENAPI_KEY in the execution environment')
@@ -64,12 +81,19 @@ function createClient({ base, key, timeoutMs = 30000, fetchImpl = fetch } = {}) 
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), Math.max(1, Math.min(timeoutMs, budgetMs)))
     try {
-      const response = await fetchImpl(`${base}${route}`, {
+      const canvas = method === 'GET' && body?.task_type === 'CANVAS_VIDEO' && /^\/tasks\/[1-9]\d*$/.test(route)
+      const download = method === 'GET' && /^\/tasks\/task-\d+\/subtitle-outputs\/\d+\/download$/.test(route)
+      const send = canvas && fetchImpl === fetch ? canvasRequest : fetchImpl
+      const response = await send(`${base}${route}`, {
         method, redirect: 'error', signal: controller.signal,
-        headers: { Authorization: `Bearer ${key}`, Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        headers: { Authorization: `Bearer ${key}`, Accept: download ? 'application/x-subrip, application/json' : 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
         ...(body ? { body: stringifyJson(body) } : {}),
       })
       const raw = await limitedText(response)
+      if (download && response.ok && /^application\/x-subrip(?:\s*;|$)/i.test(response.headers.get('content-type') || '')) {
+        if (raw.includes(key) && key.length >= 16) throw new VibbitError('protocol', 'Invalid subtitle response')
+        return raw
+      }
       let envelope
       try { envelope = redactValue(parseJson(raw), key) } catch {
         throw new VibbitError('protocol', `API returned non-JSON content (HTTP ${response.status})`, { http_status: response.status, ambiguous: ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) })

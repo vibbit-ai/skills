@@ -12,7 +12,8 @@ Client fields and minimum requirements follow; the server may impose additional 
 
 | Field | Type | Required |
 | --- | --- | --- |
-| `url` | url | Yes |
+| `url` | url | Supply url or asin |
+| `asin` | string | Accepted in place of the product URL |
 | `domain` | string | No |
 | `limit` | integer | No |
 

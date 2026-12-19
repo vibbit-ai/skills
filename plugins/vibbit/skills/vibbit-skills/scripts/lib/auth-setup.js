@@ -5,10 +5,11 @@ const crypto = require('node:crypto')
 const { execFile } = require('node:child_process')
 const { promisify } = require('node:util')
 const { createClient, VibbitError } = require('./client')
-const { resolveAccount, saveCredential, environmentKey, validKey } = require('./auth-store')
+const { resolveAccount, resolveCredential, saveSelection, clearCredential, saveCredential, environmentKey, validKey } = require('./auth-store')
 const { setupPage } = require('./auth-page')
-const { getProfile, pageProfile } = require('./account-profile')
+const { getProfile, pageProfile, profileForBase } = require('./account-profile')
 const windowsAuth = require('./windows-auth')
+const actions = require('./account-actions')
 
 function localSetupSupported() {
   return process.platform !== 'win32' || windowsAuth.available()
@@ -121,4 +122,85 @@ async function openBrowser(url) {
   } catch { return false }
 }
 
-module.exports = { startSetup, openBrowser, localSetupSupported }
+// API-key distributions keep their own account setup, separate from the standalone CLI.
+function accountLinks(base) {
+  const result = actions.accountLinks(base)
+  const profile = profileForBase(base)
+  if (profile) result.links.api_keys = profile.webBase + '/api-keys'
+  return result
+}
+
+function recoveryAction(value, base) {
+  const action = actions.recoveryAction(value, base)
+  if (action?.kind !== 'authentication') return action
+  const { links } = accountLinks(base)
+  return {
+    ...action, ...(links.api_keys ? { url: links.api_keys } : {}),
+    next: 'Reuse verified credentials for the selected site. Carry any Vibbit API Keys URL from the original install message as --site into auth_status and auth_setup. If credentials are missing, open the actual host credential settings or auth_setup --open on an accessible local computer. Use the returned setup_url if automatic opening fails. Never request a key in chat. Verify and continue the saved task.',
+  }
+}
+
+const environment = {
+  env: ['VIBBIT_API_KEY (or VIBBIT_OPENAPI_KEY), takes precedence over the selected site private credential file', 'VIBBIT_REGION (cn or global; independent of conversation language)', 'VIBBIT_BASE_URL (explicit host API override; must match an explicit region)', 'VIBBIT_CONFIG_DIR (optional absolute private credential directory; outside the project and Skill)', 'VIBBIT_STATE_DIR (default .vibbit/tasks in current working directory)'],
+  account_selection: 'Explicit --region / VIBBIT_REGION or host base, then saved site (including one legacy regional key), then --site website hint, then global. Both sites have independent accounts, keys, credits, products and assets. Never retry a key at another site.',
+}
+const utilities = {
+  auth_status: '[--check] (credential source and region; --check performs one authenticated health request)',
+  auth_setup: '[--open] [--region cn|global | --site OFFICIAL_WEB_URL] [--lang en|zh-CN] [--timeout-seconds 600] (local browser form; verifies the selected site before saving; no key argument)',
+  account_select: '--region cn|global (verifies the saved key for that site, then remembers it as the active account)',
+  auth_clear: '[--region cn|global] (removes only the selected site private credential file; does not revoke the server key or change environment variables)',
+  account_links: '(offline key, avatar creation/list, pricing/credit packs, and billing management links for the selected regional API)',
+}
+const flags = {
+  auth_status: ['check'], auth_setup: ['open', 'timeout-seconds', 'lang'], auth_clear: [], account_links: [], account_select: [],
+}
+
+async function credential(account, context) {
+  const resolved = await resolveCredential({ account })
+  context.key = resolved.key
+  return resolved
+}
+
+async function clientFor(account, options, context = {}) {
+  const resolved = await credential(account, context)
+  if (!resolved.key) throw new VibbitError('authentication_required', 'No credential is available in this execution environment. Use host credential settings, or auth_setup --open on an accessible local computer.')
+  return createClient({ ...resolved, ...options })
+}
+
+async function handle(command, flags, account, clientFor, context, seconds) {
+  const base = account.base
+  if (command === 'account_links') return { ok: true, base, selection_source: account.selection_source, ...accountLinks(base) }
+  if (command === 'auth_clear') return clearCredential({ account })
+  if (command === 'account_select') {
+    if (!flags.region) throw new VibbitError('input', 'account_select requires --region cn or --region global')
+    if (process.env.VIBBIT_REGION && process.env.VIBBIT_REGION !== account.region) throw new VibbitError('configuration', 'Update the host VIBBIT_REGION before saving a different active site')
+    await (await clientFor()).request('GET', '/health')
+    await saveSelection(account.region)
+    return { ok: true, verified: true, base, ...accountLinks(base), selected: true }
+  }
+  if (command === 'auth_status') {
+    const resolved = await credential(account, context)
+    const output = { ok: true, configured: !!resolved.key, source: resolved.source, selection_source: account.selection_source, base, ...accountLinks(base), verified: false, local_setup_supported: localSetupSupported() && !accountLinks(base).account_environment_check_required }
+    if (!resolved.key) output.account_action = recoveryAction({ kind: 'authentication_required' }, base)
+    if (flags.check && resolved.key) {
+      await createClient(resolved).request('GET', '/health')
+      output.verified = true
+    }
+    return output
+  }
+  if (command === 'auth_setup') {
+    const setup = await startSetup({ account, lang: flags.lang, timeoutMs: seconds(flags['timeout-seconds'], 600, 30, 1800) })
+    const stop = () => setup.close()
+    process.once('SIGINT', stop); process.once('SIGTERM', stop)
+    try {
+      process.stderr.write(JSON.stringify({ phase: 'AWAITING_USER_KEY', setup_url: setup.url, local_browser_required: true, region: accountLinks(base).region }) + '\n')
+      if (flags.open) process.stderr.write(JSON.stringify({ browser_opened: await openBrowser(setup.url) }) + '\n')
+      return await setup.done
+    } finally { process.removeListener('SIGINT', stop); process.removeListener('SIGTERM', stop) }
+  }
+}
+
+module.exports = {
+  startSetup, openBrowser, localSetupSupported, resolveAccount, recoveryAction,
+  utilities, flags, environment, clientFor, handle, redactionKey: environmentKey,
+}

@@ -1,5 +1,7 @@
 # Voices
 
+For an authorized MP3 library reference, use reference_audio_material_id in place of voice_id for text_to_speech. Send exactly one of these fields.
+
 ## Select a platform voice and read the supplied text
 
 1. Run `vibbit.js list_voices` to get each available voice with its `name`, string `voice_id`, and `preview_url`. Play the supplied audio URL when available. An unconfigured preview is `null`. Reuse an explicitly selected ID. Ask the user to choose if several voices match the same name.

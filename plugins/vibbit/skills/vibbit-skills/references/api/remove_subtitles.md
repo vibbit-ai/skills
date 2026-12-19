@@ -1,5 +1,7 @@
 # Subtitle removal: remove_subtitles
 
+Optional mode accepts standard or enhanced. Omit it to use service defaults.
+
 Task type: `SUBTITLE_REMOVAL`. Mode: `async`; actual behavior and account access depend on the response.
 
 [API reference](https://vibbit.apifox.cn/514584287e0)

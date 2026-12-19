@@ -24,7 +24,7 @@ See [material queries](../api/material-queries.md) for fields, pagination, signe
 
 Reuse selected assets first. When something is missing and library discovery is appropriate, search for that need and inspect the actual picture, sound or video. Adopt usable footage for trimming/composition; use reference-only assets in the supported identity, product, scene, motion or audio reference fields; generate remaining gaps through the original workflow. Candidates, existing analysis and quality approval are separate. A relevance score does not authorize replacing an explicitly selected person or product.
 
-Lists and searches return summaries. Read detail for originals or clips; a cover is not an original reference image. Existing images and audio can be read without implying an API to register new ones. ROLE/SCENE/PROP classifications are discovery hints, not proof of identity, exact product, avatar or voice-asset equivalence. Keep product facts in the product library/source evidence; names do not establish a product binding.
+Lists and searches return summaries. Read detail for originals or clips; a cover is not an original reference image. Read existing images and audio before requesting new storage. ROLE/SCENE/PROP classifications are discovery hints, not proof of identity, exact product, avatar or voice-asset equivalence. Keep product facts in the product library/source evidence; names do not establish a product binding.
 
 After empty search results, use explicit names/IDs to check existence and analysis readiness. Unfinished analysis does not make the file unusable. Follow analysis only when searchable content is needed and analysis was actually requested; stop waiting on failure/cancellation. No independent analysis-start operation is provided; do not reimport to retry it. Reuse sufficient analysis and obtain only missing visual observations or word timing needed by the task.
 
@@ -42,7 +42,7 @@ Keep structured scripts, template revisions, identity definitions, story state, 
 | Seedance generated video | Already registered by the service; retain task/output and reuse existing materials without importing again |
 | Save for content search or analysis | Explicitly use auto_ingest=true and check analysis when downstream work needs it |
 | Store only or retrieve later by name | auto_ingest=false; stop after a real material ID is obtained |
-| Register a local image/audio file | The video import endpoint does not support this; retain actual files/URLs and disclose incomplete registration |
+| Register a local image/audio file | Use register_material after permanent upload. Verify the returned ID. |
 
 ## Generated results, names and groups
 
@@ -50,7 +50,7 @@ Seedance API video outputs are automatically registered by the service, includin
 
 New adopted videos produced by repairs, composition, dubbing or burned-in captions are separate outputs. Archive adopted final videos and reusable shots by default; retain candidates/history according to user requirements. Reuse a processing service's automatic registration when available. Only upload once and import a new output when archiving is needed and it is confirmed not registered. Exclude temporary trims, masks, caches and intermediate transcodes. Renaming, refreshing signed URLs and downloading the same bytes again do not create new materials. Compression or container-only variants remain delivery records unless cloud reuse requires separate storage. Check other capabilities for server registration instead of generalizing from Seedance or a missing ID. Honor no-archive requests for extra Skill actions without promising to disable server retention.
 
-Use shared [image archiving](../runtime/image-archiving.md) for reusable generated images, requested metadata and versions. Verify and reuse explicitly associated image IDs; retain pending records when public image registration is unavailable, without video import. Retain actual audio outputs without claiming unsupported registration. Exclude technical masks, caches and debug files. Never regenerate to resolve an archive problem.
+Use shared [image archiving](../runtime/image-archiving.md) for reusable generated images, requested metadata and versions. Verify existing image IDs first. With authorization use register_material for permanent uploads or import_material_urls for external images. Keep pending records until verified. Exclude technical masks, caches and debug files. Never regenerate to resolve an archive problem.
 
 For videos requiring a new import, use the user's name, otherwise derive a meaningful product/work, purpose and version name for each item. Pass collection_name for an explicitly selected existing group; otherwise omit it. For an explicit product association, use [product binding](products.md#linked-product-materials) once the import returns a verified material ID.
 

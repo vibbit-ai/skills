@@ -2,7 +2,7 @@
 
 This route applies when the user explicitly wants a new reusable avatar or clone. Ordinary tryouts and talking-head generation should use existing resources.
 
-There is no confirmed public create, approval, or creation-status contract for reusable digital humans. Generating an avatar video does not create a new avatar ID. For creation, preserve adopted copy, inputs, and the next step using [account continuation](../../runtime/account-continuation.md). Run `account_links`, open the returned `create_avatar` link, and ask the user to complete the website flow and reply “continue”. They supply the materials requested by the website directly; do not require training media to be uploaded to the agent first.
+With explicit authorization follow [avatar creation](../../api/extended-operations.md) and wait for review. Generating an avatar video does not create a new avatar ID. For creation through the website, preserve adopted copy, inputs, and the next step using [account continuation](../../runtime/account-continuation.md). Run `account_links`, open the returned `create_avatar` link, and ask the user to complete the website flow and reply “continue”. They supply the materials requested by the website directly; do not require training media to be uploaded to the agent first.
 
 On return, query the avatar list again in the same account and region and compare real records with the earlier list. Adopt a uniquely matched requested name, or a single new candidate whose identity matches the user's intent. If several candidates or ambiguous identities remain, show names/covers for one selection. Bind `id + name + cover` from that record; do not ask the user to copy IDs or infer IDs from display positions.
 

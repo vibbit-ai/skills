@@ -4,7 +4,7 @@ Task type: `AIGC_IMAGE_GENERATION`. Mode: `async`; actual behavior and account a
 
 [API reference](https://vibbit.apifox.cn/517411420e0)
 
-Default model: gpt-image-2.5-sunburst; default size: 1024x1024. Explicit model and size are preserved. Inputs: prompt, model, size and optional reference_image_urls. The singular reference_image_url and mask fields are not supported; verify the returned image and dimensions.
+Default to gpt-image-2.5-sunburst at 1024x1024. Pass an ordered reference_image_urls array or a single reference_image_url. The client merges and deduplicates references. Omit mask.
 
 ## Inputs
 
@@ -14,7 +14,7 @@ Client fields and minimum requirements follow; the server may impose additional 
 | --- | --- | --- |
 | `prompt` | string | Yes |
 | `model` | string | Yes |
-| `size` | string | Yes |
+| `size` | string | Omit for gemini-2.5-flash-image |
 | `reference_image_urls` | urls | No |
 
 Replace example URLs/IDs with real accessible assets and resources before submitting.
@@ -42,9 +42,9 @@ The client sends a native object in `input_info.input`. Do not change encoding a
 
 ## Defaults and supported inputs
 
-The API requires prompt/model/size. The client fills omitted model with gpt-image-2.5-sunburst and size with 1024x1024, preserving explicit choices. Models: gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst. Reject empty or unsupported values and unknown fields.
+Use gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst or gemini-2.5-flash-image. Omit size for Gemini.
 
-Size is checked as a nonempty string; no complete supported-size list is published. This does not imply arbitrary sizes work. Optional reference_image_urls must be a nonempty URL array. Singular reference_image_url and mask are unsupported and rejected.
+Verify dimensions and the rendered result before delivery.
 
 ~~~bash
 node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --prompt 'A blue ceramic cup on a white background' --dry-run

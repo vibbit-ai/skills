@@ -2,20 +2,20 @@
 name: vibbit-skills
 description: "Manage the Vibbit product library, find and reuse media from the material library, and turn product links into saved products, ecommerce images, and advertising videos. Save and reuse script templates, talent, and scenes to make variants for new products. Analyze reference edits, save and reuse mixcut templates, match materials in the Agent, and arrange original sound, avatars, and narration with cloud editing by default. Also research products, plan scripts, generate media, produce talking-head videos and short dramas, adapt novels into comics, replace facial features and hairstyles, recreate or adapt references, transcribe audio/video, export captions, check speech, translate videos, save videos to the material library, and review or revise results. Use for Vibbit product management, creative libraries, planning, and production tasks; discussion-only requests stay in planning."
 metadata:
-  version: "2.20.1"
+  version: "2.22.0"
 ---
 
 # Vibbit Skills
 
 ## Language, site, and first use
 
-Use the user's language for conversation; choose the deliverable language from the creative brief. Neither language nor audience location selects an account site. China (`app.vibbit.cn`) and international (`app.vibbit.ai`) accounts, API keys, credits, products, and assets are independent.
+Use the user's language for conversation; choose the deliverable language from the creative brief. Neither language nor audience location selects an account site. China (`app.vibbit.cn`) and international (`app.vibbit.ai`) accounts, sessions, credits, products, and assets are independent.
 
 Before the first actual Vibbit operation in each conversation, attempt the best-effort complete [plugin self-check and update](references/runtime/skill-updates.md) once, then follow [authentication](references/runtime/authentication.md). Mark the attempt before starting; rereading updated instructions must not trigger it again. Discussion, dry runs, local work and an explicitly requested fictional UI demo skip both steps. Preserve an in-progress production and user-disabled updates. This Skill and its MCP update together.
 
 For digital-human browsing and selection, use the bundled [interactive picker](references/runtime/avatar-picker.md): query real candidates, call the host tool ending in `vibbit_show_avatar_picker`, and resolve the exact selected ID from the local snapshot. The MCP only displays candidates; existing OpenAPI scripts still query accounts and produce media. Card-only tests do not generate media.
 
-Use an explicitly selected site, otherwise the saved site, otherwise a website installation hint. With no prior configuration or hint, use the international site. Carry `--site https://app.vibbit.cn` or `--site https://app.vibbit.ai` from the respective website's installation instructions into setup; a hint does not replace an existing site. For an explicit switch, use `--region cn` or `--region global`. The [authentication guide](references/runtime/authentication.md) defines configuration and continuation. Never try the same key against both sites.
+Use an explicitly selected site, otherwise the saved site, otherwise a website installation hint. With no prior configuration or hint, use the international site. Carry `--site https://app.vibbit.cn` or `--site https://app.vibbit.ai` from the respective website's installation instructions into setup; a hint does not replace an existing site. For an explicit switch, use `--region cn` or `--region global`. The [authentication guide](references/runtime/authentication.md) defines configuration and continuation. Keep each session on its original site.
 
 Use `parse_products` with `{"links":["PRODUCT_URL"]}` directly for product links, including Amazon product pages; `parse_url` is for video/content share links. Prefer original product images and check Seedance 2.5 reference dimensions before generation using [media inputs](references/runtime/media-inputs.md#seedance-25-product-reference-checks). A thumbnail URL or successful syntax check does not establish media validity. Material semantic search defaults to a 120-second request budget; the host execution window must cover it. Reddit search currently uses the verified `limit=5`.
 
@@ -35,11 +35,13 @@ Video translation supports dynamic subtitles with a verified existing template I
 
 ## Load only what the task needs
 
+For translation quotes, standalone SRT translation and downloads, speaker recognition, avatar creation, broadcast sessions, material registration, industry formulas or canvas videos, read [specialized operations](references/api/extended-operations.md).
+
 If installation fails or the installed copy cannot load, follow [installation fallback](references/runtime/api-client.md#installation-fallback) to continue the authorized Vibbit installation through a marketplace supported by the current platform.
 
-Installation guidance or opening the local client with a known editing Job ID follows [desktop draft handoff](references/workflows/jianying-draft.md) without key setup. Check authentication when online queries or generation are needed.
+Installation guidance or opening the local client with a known editing Job ID follows [desktop draft handoff](references/workflows/jianying-draft.md) without signing in. Check authentication when online queries or generation are needed.
 
-Local saving, listing, or filtering of script templates, talent, and scenes uses the [creative library](references/workflows/creative-library.md) without key setup. Authenticate when online parsing, transcription, or generation is needed. Saving a video as a script template ends with saving, rather than starting production automatically.
+Local saving, listing, or filtering of script templates, talent, and scenes uses the [creative library](references/workflows/creative-library.md) without signing in. Authenticate when online parsing, transcription, or generation is needed. Saving a video as a script template ends with saving, rather than starting production automatically.
 
 Start with this file. Select one entry, then load only the API, resource, or model guide it needs. Installed references need not all enter context.
 
@@ -120,11 +122,11 @@ Video translation preserves original voices by default. Only use global or speak
 
 For reference audio, pass the `object_url` returned by `upload_info --file` directly in `reference_audio_urls`; library registration is unnecessary. Existing material IDs remain supported. See the [audio API](references/api/generate_audio.md).
 
-When key setup, personal avatar creation, or insufficient credits needs user action, read [account continuation](references/runtime/account-continuation.md). Preserve progress, provide a real entry, and continue the unfinished stage on return.
+When account connection, personal avatar creation, or insufficient credits needs user action, read [account continuation](references/runtime/account-continuation.md). Preserve progress, provide a real entry, and continue the unfinished stage on return.
 
 Workflows connect existing inputs to deliverables. Product marketing reuses library facts and actual reference images for images/videos. Capabilities execute individual operations; resources query or manage objects through supported operations. Reference adaptation may use talking-head or short-drama production without repeating planning. Precise replacement hands the adopted video to translation. Existing audio and a selected avatar can go directly to generation.
 
-For an actual Vibbit analysis, resource query, or production task, check [authentication](references/runtime/authentication.md) early. Reuse credentials already verified for the same account/environment. If missing, actively open a supported setup entry or provide actionable links, verify, and continue the original task. Do not stop with only a missing-key notice or switch to local frame analysis/other tools to bypass setup. Discussion, capability explanations, dry runs, and explicitly requested local-only work need no setup. After configuration, use existing media inspection and local composition tools as production requires.
+For an actual Vibbit analysis, resource query, or production task, check [authentication](references/runtime/authentication.md) early. Reuse credentials already verified for the same account/environment. If disconnected, follow the installed authentication guide, verify the connection and resume the original task. Do not switch to other tools to bypass authorization. Discussion, capability explanations, dry runs, and explicitly requested local-only work need no setup. After configuration, use existing media inspection and local composition tools as production requires.
 
 External engines have separately installed official skills. Load only the selected engine and necessary modules from the [engine index](references/engines/index.md).
 

@@ -4,24 +4,22 @@
 const fs = require('node:fs/promises')
 const { commands, models } = require('./lib/registry')
 const { validate } = require('./lib/schemas')
-const { createClient, redact, redactValue, VibbitError } = require('./lib/client')
+const { redact, redactValue, VibbitError } = require('./lib/client')
 const tasks = require('./lib/tasks')
 const { probeLocal } = require('./lib/media')
 const { parseJson, stringifyJson } = require('./lib/json')
 const { displayBody } = require('./lib/translation')
 const { previewUrl } = require('./lib/preview')
 const { uploadLocalFile, validateReferenceAudioFile, summarizeInstructions } = require('./lib/upload')
-const { resolveAccount, resolveCredential, saveSelection, clearCredential } = require('./lib/auth-store')
-const { startSetup, openBrowser, localSetupSupported } = require('./lib/auth-setup')
-const { accountLinks, recoveryAction } = require('./lib/account-actions')
+const defaultConnection = require('./cli/standard')
 const { archiveRequest } = require('./lib/image-archive')
 const { readMaterials } = require('./lib/materials')
 const { sourceVideoRecovery } = require('./lib/translation-results')
 const { separationModels } = require('./lib/audio-separation')
 
-const booleanFlags = new Set(['dry-run', 'wait', 'all', 'all-items', 'allow-legacy', 'allow-known-issue', 'help', 'open', 'check', 'no-archive'])
+const booleanFlags = new Set(['dry-run', 'wait', 'all', 'all-items', 'allow-legacy', 'allow-known-issue', 'help', 'open', 'check', 'no-open', 'no-archive', 'preview'])
 const valueFlags = new Set(['input', 'state', 'submission-id', 'task-id', 'command', 'timeout-seconds', 'poll-seconds', 'file',
-  'prompt', 'model', 'size', 'ref-url', 'url', 'video-url', 'sub-tasks', 'region', 'site', 'lang', 'archive-name', 'archive-group', 'profile', 'trim-output', 'since', 'limit'])
+  'prompt', 'model', 'size', 'ref-url', 'url', 'video-url', 'sub-tasks', 'region', 'site', 'lang', 'archive-name', 'archive-group', 'profile', 'trim-output', 'since', 'limit', 'out'])
 
 function parseArgs(argv) {
   const [command = 'help', ...tokens] = argv
@@ -92,11 +90,7 @@ const help = {
     capabilities: '[--all] (offline registry; no account-level discovery)',
     describe: '--command NAME (input fields, examples and execution requirements)',
     health: 'authenticated GET /health',
-    auth_status: '[--check] (credential source and region; --check performs one authenticated health request)',
-    auth_setup: '[--open] [--region cn|global | --site OFFICIAL_WEB_URL] [--lang en|zh-CN] [--timeout-seconds 600] (local browser form; verifies the selected site before saving; no key argument)',
-    account_select: '--region cn|global (verifies the saved key for that site, then remembers it as the active account)',
-    auth_clear: '[--region cn|global] (removes only the selected site private credential file; does not revoke the server key or change environment variables)',
-    account_links: '(offline key, avatar creation/list, pricing/credit packs, and billing management links for the selected regional API)',
+    ...defaultConnection.utilities,
     status: '--task-id ID [--model SEPARATION_MODEL]', wait: '--task-id ID [--model SEPARATION_MODEL] [--timeout-seconds 50] [--poll-seconds 5]',
     resume: '(--state FILE | --submission-id ID) [--timeout-seconds 50] (local journal lookup, then GET only; never resubmits)',
     list_local_tasks: '[--command NAME] [--since ISO_TIMESTAMP] [--limit 20] (local journals for the selected API environment)',
@@ -105,24 +99,28 @@ const help = {
     upload_info: '--file LOCAL_PATH [--input request.json] (gets MATERIAL_UPLOAD credentials and uploads the file)',
     upload_reference_audio: '--task-id ID [--file LOCAL_MP3] (task-scoped upload; returns a reference URL without binding or generating speech)',
   },
-  env: ['VIBBIT_API_KEY (or VIBBIT_OPENAPI_KEY), takes precedence over the selected site private credential file', 'VIBBIT_REGION (cn or global; independent of conversation language)', 'VIBBIT_BASE_URL (explicit host API override; must match an explicit region)', 'VIBBIT_CONFIG_DIR (optional absolute private credential directory; outside the project and Skill)', 'VIBBIT_STATE_DIR (default .vibbit/tasks in current working directory)'],
-  account_selection: 'Explicit --region / VIBBIT_REGION or host base, then saved site (including one legacy regional key), then --site website hint, then global. Both sites have independent accounts, keys, credits, products and assets. Never retry a key at another site.',
+  ...defaultConnection.environment,
   compatibility: 'gen_image defaults to gpt-image-2.5-sunburst. --allow-known-issue applies only to commands marked known_issue. Dry-run does not submit a task.',
   submission_recovery: 'Keep one submission-id per operation and the same VIBBIT_STATE_DIR. Repeating it reuses the local journal and only queries an existing task ID. It is not sent as a server idempotency key; a lost response without a recorded task ID still needs acceptance verification.',
-  image_archiving: 'Generated images default to private pending-library records; a reported material ID is verified through GET material detail. --archive-name and --archive-group record requested metadata only, not cloud changes. --no-archive skips new image archival work. These flags apply to gen_image and image task status/wait/resume. No general public image-registration API is currently available.',
+  image_archiving: 'Generated images default to private pending-library records; a reported material ID is verified through GET material detail. --archive-name and --archive-group record requested metadata only, not cloud changes. --no-archive skips new image archival work. These flags apply to gen_image and image task status/wait/resume. Use register_material after permanent upload or import_material_urls for external images.',
   exit_codes: { 0: 'success or accepted task', 1: 'API, task, transport or protocol error', 2: 'input or configuration error', 3: 'wait deadline reached; task may continue', 4: 'submission uncertainty / cannot resume without ID', 5: 'partial result failure' },
 }
 
 // Export only the fields needed to form requests and interpret the command.
 function describeCommand(spec) {
-  const keys = ['task_type', 'documentation_url', 'operation', 'method', 'endpoint', 'suffix', 'mode', 'wire', 'status',
+  const keys = ['task_type', 'documentation_url', 'operation', 'preview', 'method', 'endpoint', 'suffix', 'mode', 'wire', 'status',
     'fields', 'required', 'example', 'read_only', 'material_operation', 'result_kind', 'min_poll_ms', 'defaults', 'models', 'requires_opt_in', 'note']
   return Object.fromEntries(keys.filter(key => Object.hasOwn(spec, key)).map(key => [key, spec[key]]))
 }
 
-async function execute(argv, context) {
+async function execute(argv, context, connection) {
+  if (argv[0] === 'auth' && connection.auth) return connection.auth(argv, parseArgs, context)
   const { command, flags } = parseArgs(argv)
   context.command = command
+  if (flags.out && command === 'download_subtitle' && !/\.srt$/i.test(flags.out))
+    throw new VibbitError('input', 'Choose a .srt output path')
+  if (flags.out && command !== 'download_subtitle') throw new VibbitError('input', '--out applies only to download_subtitle')
+  if (flags.preview && !commands[command]?.preview) throw new VibbitError('input', '--preview applies only to preview endpoints')
   if (['help', '-h', '--help'].includes(command) || flags.help) return help
   const archiveFlags = ['no-archive', 'archive-name', 'archive-group']
   const hasArchiveFlags = archiveFlags.some(key => Object.hasOwn(flags, key))
@@ -138,7 +136,7 @@ async function execute(argv, context) {
     status: ['task-id', 'model', ...archiveFlags], wait: ['task-id', 'model', 'timeout-seconds', 'poll-seconds', ...archiveFlags],
     resume: ['state', 'submission-id', 'timeout-seconds', 'poll-seconds', ...archiveFlags],
     list_local_tasks: ['command', 'since', 'limit'],
-    auth_status: ['check'], auth_setup: ['open', 'timeout-seconds', 'lang'], auth_clear: [], account_links: [], account_select: [],
+    ...connection.flags,
   }[command]
   if (utilityFlags) for (const key of Object.keys(flags)) {
     if (!utilityFlags.includes(key) && !['region', 'site'].includes(key)) throw new VibbitError('input', `--${key} does not apply to ${command}`)
@@ -165,53 +163,17 @@ async function execute(argv, context) {
     const preview = previewUrl(flags.url)
     return { ok: true, url: flags.url, preview_url: preview, converted: preview !== flags.url }
   }
-  if (flags.file && !['upload_info', 'upload_reference_audio'].includes(command)) throw new VibbitError('input', '--file applies only to upload_info, upload_reference_audio or probe')
-  if (flags.lang && command !== 'auth_setup') throw new VibbitError('input', '--lang applies only to auth_setup')
+  if (flags.file && !['upload_info', 'upload_reference_audio', 'translate_subtitles'].includes(command)) throw new VibbitError('input', '--file applies only to upload_info, upload_reference_audio, translate_subtitles or probe')
+  if (flags['no-open']) throw new VibbitError('input', '--no-open applies only to auth login')
   if (command !== 'list_local_tasks' && (flags.since || flags.limit)) throw new VibbitError('input', '--since and --limit apply only to list_local_tasks')
-  const account = await resolveAccount({ region: flags.region, site: flags.site })
+  const account = await connection.resolveAccount({ region: flags.region, site: flags.site })
   const base = account.base
   context.base = base
   if (command === 'list_local_tasks') return tasks.listLocalTasks(base, flags)
-  const credential = async () => {
-    const resolved = await resolveCredential({ account })
-    context.key = resolved.key
-    return resolved
-  }
-  const clientFor = async (options = {}) => {
-    const resolved = await credential()
-    if (!resolved.key) throw new VibbitError('authentication_required', 'No credential is available in this execution environment. Use host credential settings, or auth_setup --open on an accessible local computer.')
-    return createClient({ ...resolved, ...options })
-  }
-  if (command === 'account_links') return { ok: true, base, selection_source: account.selection_source, ...accountLinks(base) }
-  if (command === 'auth_clear') return clearCredential({ account })
-  if (command === 'account_select') {
-    if (!flags.region) throw new VibbitError('input', 'account_select requires --region cn or --region global')
-    if (process.env.VIBBIT_REGION && process.env.VIBBIT_REGION !== account.region) throw new VibbitError('configuration', 'Update the host VIBBIT_REGION before saving a different active site')
-    await (await clientFor()).request('GET', '/health')
-    await saveSelection(account.region)
-    return { ok: true, verified: true, base, ...accountLinks(base), selected: true }
-  }
-  if (command === 'auth_status') {
-    const resolved = await credential()
-    const output = { ok: true, configured: !!resolved.key, source: resolved.source, selection_source: account.selection_source, base, ...accountLinks(base), verified: false, local_setup_supported: localSetupSupported() && !accountLinks(base).account_environment_check_required }
-    if (!resolved.key) output.account_action = recoveryAction({ kind: 'authentication_required' }, base)
-    if (flags.check && resolved.key) {
-      await createClient(resolved).request('GET', '/health')
-      output.verified = true
-    }
-    return output
-  }
-  if (command === 'auth_setup') {
-    const setup = await startSetup({ account, lang: flags.lang, timeoutMs: seconds(flags['timeout-seconds'], 600, 30, 1800) })
-    const stop = () => setup.close()
-    process.once('SIGINT', stop); process.once('SIGTERM', stop)
-    try {
-      process.stderr.write(JSON.stringify({ phase: 'AWAITING_USER_KEY', setup_url: setup.url, local_browser_required: true, region: accountLinks(base).region }) + '\n')
-      if (flags.open) process.stderr.write(JSON.stringify({ browser_opened: await openBrowser(setup.url) }) + '\n')
-      return await setup.done
-    } finally { process.removeListener('SIGINT', stop); process.removeListener('SIGTERM', stop) }
-  }
-  if (flags.open || flags.check) throw new VibbitError('input', '--open applies to auth_setup; --check applies to auth_status')
+  const clientFor = options => connection.clientFor(account, options, context)
+  if (Object.hasOwn(connection.flags, command))
+    return connection.handle(command, flags, account, clientFor, context, seconds)
+  if (flags.open || flags.lang || flags.check) throw new VibbitError('input', 'Unsupported authentication option')
   const onProgress = info => process.stderr.write(JSON.stringify(info) + '\n')
   let separationModel
   if (['status', 'wait'].includes(command) && flags.model !== undefined) {
@@ -244,9 +206,19 @@ async function execute(argv, context) {
   let input = flags.input
     ? await readInput(flags.input)
     : command === 'upload_info' && flags.file ? { is_temporary: false } : inline
+  if (command === 'translate_subtitles' && flags.file) {
+    if (!input || typeof input !== 'object' || Array.isArray(input) || Object.hasOwn(input, 'files'))
+      throw new VibbitError('input', 'Use --file with task_name and target_languages only, or include files in JSON')
+    const stat = await fs.stat(flags.file)
+    if (!stat.isFile() || stat.size > 1024 * 1024 || !/\.srt$/i.test(flags.file))
+      throw new VibbitError('input', 'Choose a regular UTF-8 .srt file of at most 1 MB')
+    input.files = [{ name: require('node:path').basename(flags.file), content: await fs.readFile(flags.file, 'utf8') }]
+  }
   let checked
   try { checked = validate(command, input) } catch (error) { throw new VibbitError('input', error.message) }
   const { spec, warnings } = checked
+  if (spec.preview && !flags['dry-run'] && !flags.preview)
+    throw new VibbitError('input', 'This endpoint requires a supporting deployment and explicit --preview')
   input = checked.input
   if (spec.read_only) {
     for (const key of ['wait', 'state', 'submission-id', 'poll-seconds']) if (flags[key] !== undefined) throw new VibbitError('input', `--${key} does not apply to synchronous ${spec.result_kind === 'material' ? 'material reads' : 'queries'}`)
@@ -267,12 +239,16 @@ async function execute(argv, context) {
   const requestTimeoutMs = timeoutDefault === undefined ? undefined : seconds(flags['timeout-seconds'], timeoutDefault, 1, 3600)
   if (flags.state && flags['submission-id']) throw new VibbitError('input', 'Choose --state or --submission-id, not both')
   if (flags['submission-id']) tasks.submissionFile(flags['submission-id'])
-  if (flags['dry-run']) return { ok: true, dry_run: true, command, status: spec.status, method: request.method, endpoint: `${base}${request.route}`, ...(request.body !== undefined ? { body: displayBody(request.body) } : {}), ...(requestTimeoutMs !== undefined ? { request_timeout_seconds: requestTimeoutMs / 1000 } : {}), ...(flags['submission-id'] ? { submission_id: flags['submission-id'] } : {}), ...(spec.result_kind === 'translation' ? { body_json: stringifyJson(request.body) } : {}), ...(command === 'gen_image' ? { image_archive_policy: flags['no-archive'] ? 'skip' : 'default', image_archive_request: imageArchiveRequest } : {}), warnings }
+  if (flags['dry-run']) return { ok: true, dry_run: true, command, status: spec.status, method: request.method, endpoint: `${base}${request.route}`, ...(request.body !== undefined ? { body: displayBody(request.body) } : {}), ...(requestTimeoutMs !== undefined ? { request_timeout_seconds: requestTimeoutMs / 1000 } : {}), ...(flags['submission-id'] ? { submission_id: flags['submission-id'] } : {}), ...(request.subtitle_packaging ? { subtitle_packaging: request.subtitle_packaging } : {}), ...(['translation', 'quote'].includes(spec.result_kind) ? { body_json: stringifyJson(request.body) } : {}), ...(command === 'gen_image' ? { image_archive_policy: flags['no-archive'] ? 'skip' : 'default', image_archive_request: imageArchiveRequest } : {}), warnings }
   if (spec.status === 'legacy' && spec.requires_opt_in !== false && !flags['allow-legacy']) throw new VibbitError('configuration', 'Legacy contract is disabled by default. Read the capability reference and use --allow-legacy only for an account known to support it.')
   if (spec.status === 'known_issue' && !flags['allow-known-issue']) throw new VibbitError('configuration', 'This API has a recorded support issue. Read the resource reference before using --allow-known-issue for a deliberate verification.')
   const client = await clientFor(requestTimeoutMs === undefined ? {} : { timeoutMs: requestTimeoutMs })
   if (spec.read_only) {
     const output = spec.result_kind === 'material' ? await readMaterials(client, spec, input) : await tasks.readTask(client, spec, request, input)
+    if (command === 'download_subtitle' && flags.out) {
+      await fs.writeFile(flags.out, output.result, { flag: 'wx', mode: 0o600 })
+      return { ...output, result: { file: flags.out }, command, warnings }
+    }
     return { ...output, command, request_timeout_seconds: requestTimeoutMs / 1000, warnings }
   }
   if (command === 'get_material_import') return flags.wait
@@ -301,25 +277,25 @@ async function execute(argv, context) {
   return { ...submitted, warnings: [...(submitted.warnings || []), ...warnings] }
 }
 
-async function main(argv) {
+async function main(argv, connection = defaultConnection) {
   const context = {}
   try {
-    const output = await execute(argv, context)
-    const action = recoveryAction(output, context.base)
+    const output = await execute(argv, context, connection)
+    const action = connection.recoveryAction?.(output, context.base)
     const sourceRecovery = (context.command === 'translate_video' || output.delivery_kind === 'translation' || output.task_type === 'VIDEO_VOICE_OVER_TASK') && sourceVideoRecovery(output)
     return redactValue({ ...output, ...(action ? { account_action: action } : {}), ...(sourceRecovery ? { source_video_recovery: sourceRecovery } : {}) }, context.key)
   } catch (error) {
     error.message = redact(error.message, context.key)
-    error.account_action = recoveryAction(error, context.base)
+    error.account_action = connection.recoveryAction?.(error, context.base)
     if (context.command === 'translate_video') error.source_video_recovery = sourceVideoRecovery(error)
     throw error
   }
 }
 
-async function run() {
-  const key = process.env.VIBBIT_API_KEY || process.env.VIBBIT_OPENAPI_KEY || ''
+async function run(connection = defaultConnection) {
+  const key = connection.redactionKey?.() || ''
   try {
-    const output = await main(process.argv.slice(2))
+    const output = await main(process.argv.slice(2), connection)
     process.stdout.write(redact(JSON.stringify(output, null, 2), key) + '\n')
     process.exitCode = output.wait_timed_out ? 3 : output.partial_failure ? 5 : output.ok === false ? 1 : 0
   } catch (error) {
@@ -333,4 +309,4 @@ async function run() {
 }
 
 if (require.main === module) run()
-module.exports = { main, parseArgs }
+module.exports = { main, parseArgs, run }

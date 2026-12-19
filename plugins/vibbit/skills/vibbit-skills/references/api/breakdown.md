@@ -4,7 +4,7 @@ Task type: `VIDEO_BREAKDOWN`. Mode: `async`; actual behavior and account access 
 
 [API reference](https://vibbit.apifox.cn/452941686e0)
 
-sub_tasks is an array of strings: asr, hot, transition, bgm. Select only the analyses needed.
+Choose sub_tasks from asr, hot, transition, camera and bgm. Optional scene accepts general, ecom or storyboard. For storyboard include both hot and transition. Optional fields include title, prompt and video_duration.
 
 ## Inputs
 

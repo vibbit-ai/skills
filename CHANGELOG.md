@@ -1,5 +1,19 @@
 # Changelog / 更新记录
 
+## 2.22.0 — 2026-12-20
+
+[GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0) · zGissing
+
+- Estimate translation costs, review a translation before dubbing, and apply a subtitle layout based on the video's display dimensions.
+- Translate SRT files, identify speakers, register library assets, and resume a canvas video from its node ID.
+- The standalone Skill adds browser sign-in through the CLI, timestamped interview transcripts, bilingual caption tools and alternative ad openings. The standard plugin keeps its existing API key setup and interactive pickers.
+- Fixed an installation error on Node.js 26 when saving a persistent copy of the plugin.
+
+- 视频翻译支持先询价、先审稿再配音，并按画面宽高选择字幕包装。
+- 支持翻译 SRT、识别说话人、登记素材，以及用节点 ID 查询画布视频。
+- 独立 Skill 改用 CLI 浏览器授权，新增带时间码的访谈稿、双语字幕工具和多版广告片头。标准插件沿用 API Key 连接和数字人、素材、商品选择器。
+- 修复 Node.js 26 下安装器保存插件副本时报目录已存在的问题。
+
 ## 2.20.1 — 2026-11-24
 
 [GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.20.1) · zGissing

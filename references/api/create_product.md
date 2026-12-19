@@ -4,7 +4,7 @@ Task type: `ECOM_PRODUCT_CREATE`. [Public API](https://vibbit.apifox.cn/51965576
 
 ## Input
 
-These are accepted client fields and minimum requirements; the server may validate actual data further. Unknown fields and null values are not silently discarded.Writable fields are conservatively limited to the public example, not a complete server model.
+These are accepted client fields and minimum requirements; the server may validate actual data further. Unknown fields and null values are not silently discarded.
 
 | Field | Type | Required by client |
 | --- | --- | --- |
@@ -15,6 +15,10 @@ These are accepted client fields and minimum requirements; the server may valida
 | `description` | text | No |
 | `source` | string | No |
 | `selling_points` | strings | No |
+| `image_urls` | urls | No |
+| `source_url` | url | No |
+| `third_product_id` | string | No |
+| `third_product_url` | url | No |
 
 The URLs, product facts, and IDs below are placeholders; replace them with actual inputs.
 

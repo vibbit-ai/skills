@@ -1,0 +1,32 @@
+{
+  "command": "seedance",
+  "variable": "opening",
+  "revision": "example-v1",
+  "base": {
+    "model": "doubao-seedance-2-5-260628",
+    "duration_seconds": 5,
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "omni_reference_task_type": "reference",
+    "generate_audio": false
+  },
+  "shared": "Keep the cup design and camera position fixed. Only change the opening.",
+  "items": [
+    {
+      "id": "v1",
+      "evidence": "Front photo of the same cup",
+      "change": "Start with a question"
+    },
+    {
+      "id": "v2",
+      "evidence": "Front photo of the same cup",
+      "change": "Open on a detail of the cup"
+    },
+    {
+      "id": "v3",
+      "evidence": "Front photo of the same cup",
+      "change": "Start by opening the lid"
+    }
+  ],
+  "image": "https://example.com/blue.jpg"
+}

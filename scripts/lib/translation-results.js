@@ -1,4 +1,5 @@
 'use strict'
+const { canonicalTarget } = require('./translation')
 const { VibbitError } = require('./client')
 const crypto = require('node:crypto')
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -27,7 +28,7 @@ function sourceVideoRecovery(value) {
 const reviewSegmentKeys = ['id', 'from', 'to', 'source_text', 'translated_text', 'confidence', 'speaker_id', 'confirmed', 'lip_sync', 'audio_url', 'audio_duration', 'over_duration', 'audio_group_id']
 const warningKeys = ['rendering_warning_code', 'rendering_warning_message']
 const reviewItemKeys = ['sub_task_id', 'client_item_id', 'status', 'source_video_url', 'video_url', 'target_languages', 'voice_reference_audio_url',
-  'output_video_url', 'no_subtitle_video_url', 'error_message', ...warningKeys]
+  'output_video_url', 'no_subtitle_video_url', 'cover', 'error_message', ...warningKeys]
 
 function pick(source, keys) {
   return Object.fromEntries(keys.filter(key => source?.[key] !== undefined).map(key => [key, source[key]]))
@@ -74,7 +75,7 @@ function sentences(value) {
 
 function languageResult(value) {
   const out = pick(value, ['status', 'error_message', 'output_video_url', 'translated_video_url', 'no_subtitle_video_url',
-    'lip_sync_video_url', 'audio_url', ...warningKeys])
+    'lip_sync_video_url', 'audio_url', 'cover', ...warningKeys])
   if (Array.isArray(value?.voice_over_clips)) out.voice_over_clips = value.voice_over_clips.map(clip => pick(clip, ['from', 'to', 'text', 'audio_url', 'speed', 'keep_original_voice', 'lip_sync', 'lip_sync_video_url']))
   if (Array.isArray(value?.subtitle_asr_sentences)) out.subtitle_asr_sentences = sentences(value.subtitle_asr_sentences)
   if (Array.isArray(value?.translated_segments_snapshot)) out.translated_segments_snapshot = reviewSegments(value.translated_segments_snapshot)
@@ -105,11 +106,11 @@ function publicResult(result) {
     return output
   })
   return {
-    ...pick(result, ['phase', 'mode', 'source_language', 'target_language', 'error_message']),
+    ...pick(result, ['phase', 'mode', 'end_time', 'source_language', 'target_language', 'error_message']),
     ...(defaultVoice(result.default_voice) !== undefined ? { default_voice: defaultVoice(result.default_voice) } : {}),
     ...(object(result.split_outputs) ? {
       split_outputs: mapValues(result.split_outputs, languages => mapValues(languages,
-        value => pick(value, ['status', 'output_video_url', 'error_message', ...warningKeys]))),
+        value => pick(value, ['status', 'output_video_url', 'cover', 'error_message', ...warningKeys]))),
     } : {}),
     items,
   }
@@ -168,13 +169,15 @@ function fullVideoOutputs({ group, parts }, result, target, identity, parentFail
     outputs: [], pending: [], failures: [{ ...identity, reason: 'Split video is missing its group_id' }],
   }
   const byLanguage = lookup(result.split_outputs, group)
+  const returned = Object.keys(byLanguage || {})
   const languages = new Set([
     ...(target?.languages ?? parts.flatMap(part => [
       ...(Array.isArray(part.target_languages) ? part.target_languages : []),
       ...Object.keys(part.results_by_language || {}),
     ])),
-    ...Object.keys(byLanguage || {}),
-  ].filter(language => typeof language === 'string' && language.trim()))
+    ...returned,
+  ].filter(language => typeof language === 'string' && language.trim())
+    .map(code => returned.includes(code) ? code : returned.find(key => canonicalTarget(key) === canonicalTarget(code)) ?? code))
   if (!languages.size && typeof result.target_language === 'string' && result.target_language.trim()) languages.add(result.target_language)
   const outputs = [], pending = [], failures = []
   if (!languages.size) failures.push({ ...identity, reason: 'Missing target language for the split video' })
@@ -203,6 +206,12 @@ function matchTarget({ item, parts }, targets) {
   const childSource = parts?.find(part => usable(part.split_part?.source_video_url))?.split_part.source_video_url
   const source = fingerprint(parts ? childSource : item.source_video_url || item.video_url)
   const byId = id ? targets.filter(target => target.client_item_id_sha256 === id) : []
+  if (item.material_id != null) {
+    const matches = targets.filter(target => target.material_id === String(item.material_id))
+    if (matches.length === 1 && (!id || !matches[0].client_item_id_sha256 || byId.includes(matches[0]))) return matches[0]
+    if (!matches.length && targets.some(target => target.material_id)) return undefined
+  }
+  if (targets.length === 1 && targets[0].material_id && (!id || !targets[0].client_item_id_sha256)) return targets[0]
   const matches = byId.length ? byId : targets.filter(target =>
     source && target.source_sha256 === source && (!id || !target.client_item_id_sha256))
   return matches.length === 1 ? matches[0] : undefined
@@ -272,7 +281,7 @@ function translationResult(base, result, expected) {
           for (const output of outputs) output.language = target.languages[0]
         }
         for (const language of target.languages) {
-          if (!outputs.some(output => output.language === language)) failures.push({ item_index: index, language, reason: 'Requested language has no final output' })
+          if (!outputs.some(output => canonicalTarget(output.language) === canonicalTarget(language))) failures.push({ item_index: index, language, reason: 'Requested language has no final output' })
         }
       }
     } else failures.push({ ...identity, status: item.status, reason: item.error_message || 'Item did not complete successfully' })

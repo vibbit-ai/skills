@@ -4,7 +4,7 @@ Read before the first API call, followed by the selected capability's API refere
 
 The client and read-only environment checker use Node.js 18+ with no npm dependencies. `$VIBBIT_SKILL_DIR` is the absolute directory containing the installed `SKILL.md`, not the project directory. Set it to the real installation path or expand it in commands.
 
-Use `auth_status` to check and reuse [authentication](authentication.md) before network operations. If setup needs user action, preserve progress and provide a real entry using [account continuation](account-continuation.md). Dry runs need no key. Never put keys in command arguments, request files, the skill, or task records. For avatar covers/images use [image previews](media-preview.md); `preview_url --url IMAGE_URL` converts eligible URLs offline.
+Check and reuse [authentication](authentication.md) before network operations. If setup needs user action, preserve progress and provide a real entry using [account continuation](account-continuation.md). Dry runs need no sign-in. Never put credentials in command arguments, request files, the skill, or task records. For avatar covers/images use [image previews](media-preview.md); `preview_url --url IMAGE_URL` converts eligible URLs offline.
 
 Select the account site independently using [authentication](authentication.md). `--region cn|global` scopes a single call; `--site` supplies a website hint for an unconfigured user. Language never changes the API destination.
 
@@ -17,23 +17,9 @@ If first installation fails, or missing files or an unrecognized installation di
 
 Choose one available channel and use the host's existing installation tools to install into a directory the current Agent recognizes. For cloud Agents, install in their actual execution environment. Install only the requested Vibbit Skill, without adding marketplace default skills or changing global source priorities. If the marketplace is unsupported or installation permissions are missing, explain the actual limitation and provide steps applicable to that platform. An installation on the user's computer does not establish installation in a cloud Agent.
 
-Verify the publisher, actual version, required files, host compatibility, and loading state, then follow [authentication](authentication.md) and resume the original task. Preserve the website's account-site hint and existing configuration; the installation channel does not select the account site. Cloud environments use an actual host-provided private credential entry, rather than assuming the user can reach a remote loopback setup page.
+Verify the publisher, actual version, required files, host compatibility, and loading state, then follow [authentication](authentication.md) and resume the original task. Preserve the website's account-site hint and existing configuration; the installation channel does not select the account site. Check that the browser can reach the local callback before starting an interactive sign-in.
 
 The Agent handling installation must read and act on this guidance; the installer does not switch marketplaces based on README or SKILL.md prose. Before the Skill is loaded, use the alternative links in the repository README. Continue using an existing usable installation. Handle update failures through its original channel rather than replacing a usable copy from another marketplace.
-
-### Codex desktop installation
-
-If the complete Vibbit plugin is already usable, check or update through its bundled updater. Continue account setup with the installed copy if it is current or the download fails. For a first installation or an installation repair, run `npx -y vibbit-ai/skills install --host codex --no-restart` from the current Codex conversation. On Windows PowerShell, use `npx.cmd` in place of `npx`.
-
-If `npx` is unavailable or the package manager hits a filesystem permission error, check whether the requested version is already installed. If installation is still needed, download the standard plugin ZIP and its matching SHA-256 file. Verify the checksum, then extract the archive to a persistent, user-writable directory. Use the absolute path to the extracted root containing `.agents/plugins/marketplace.json`. [Vibbit GitHub releases](https://github.com/vibbit-ai/skills/releases/latest)
-
-```text
-codex plugin marketplace add "<extracted plugin root>"
-codex plugin add vibbit@vibbit-local
-codex plugin list --marketplace vibbit-local --json
-```
-
-Request any permissions needed for these steps in the current conversation. If permission is denied or the Codex CLI is unavailable, report the exact blocker in Codex. Check the installed version and enabled state before account setup. If the current conversation still needs to load the plugin, guide the user to refresh plugins or start a new conversation in Codex.
 
 ## Requests and task recovery
 

@@ -63,8 +63,8 @@ function imageArchive(output, policy = 'default') {
     status: image.reported_material_id ? 'pending_verification' : 'pending_registration',
   }))
   return { ...archiveSummary(items), analysis_requested: false,
-    registration_api_available: false,
-    note: 'Image generation and OSS URLs do not prove library registration. Reuse only verified existing image material IDs. The current public API has no general image-registration operation; retain pending entries without sending images to video import or regenerating them.' }
+    registration_api_available: true,
+    note: 'Image generation and OSS URLs do not prove library registration. Reuse only verified existing image material IDs. Use register_material on a permanent upload owned by this user or import_material_urls on a direct image URL. Only register untracked images when requested.' }
 }
 
 function archiveRequest(value = {}) {

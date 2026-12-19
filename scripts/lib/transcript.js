@@ -57,6 +57,14 @@ function normalizeTranscript(input, { timeUnit, sourceUrl, channelId, mediaFile,
     timeUnit = 'milliseconds'; format = 'vibbit_translation_subtitles'
     translation = { sub_task_id: String(item.sub_task_id), target_language: languages[0],
       ...(item.split_part != null ? { split_part: { group_id: item.split_part.group_id, index: item.split_part.index } } : {}) }
+  } else if (Array.isArray(result.speakers) && Array.isArray(result.sentences)) {
+    assert(subTaskId === undefined && language === undefined, 'Use the original speaker transcript')
+    assert(timeUnit === undefined || timeUnit === 'milliseconds', 'Speaker ASR times are milliseconds')
+    timeUnit = 'milliseconds'
+    format = 'vibbit_speaker_asr'
+    rows = channelId === undefined ? result.sentences : result.sentences.filter(row => String(row.channel_id) === String(channelId))
+    if (channelId !== undefined) assert(rows.length, 'No matching speaker ASR channel')
+    channel = channelId
   } else if (Array.isArray(result.transcripts)) {
     assert(subTaskId === undefined && language === undefined, '--sub-task-id/--language apply only to delivered translation subtitles')
     assert(result.transcripts.length > 0, 'No transcription tracks returned; inspect the task before concluding silence')
@@ -103,7 +111,7 @@ function normalizeTranscript(input, { timeUnit, sourceUrl, channelId, mediaFile,
   const ids = new Set()
   const sentences = rows.map((row, index) => {
     assert(object(row) && typeof (row.text ?? row.content) === 'string', 'Sentence text is missing at ' + index)
-    const id = String(row.sentence_id ?? `segment-${index}`)
+    const id = format === 'vibbit_speaker_asr' ? [row.channel_id, row.sentence_id, index].join('-') : String(row.sentence_id ?? `segment-${index}`)
     assert(!ids.has(id), 'Duplicate sentence ID: ' + id)
     ids.add(id)
     const timing = interval(row.begin_time ?? row.from, row.end_time ?? row.to, { sentence_id: id })
@@ -115,6 +123,7 @@ function normalizeTranscript(input, { timeUnit, sourceUrl, channelId, mediaFile,
         ...interval(word.begin_time, word.end_time, { sentence_id: id, word_index: wordIndex }, true) }
     })
     return { id, text: row.text ?? row.content, ...timing, words,
+      ...(format === 'vibbit_speaker_asr' ? { speaker_id: row.speaker_id, channel_id: row.channel_id, source: row.source } : {}),
       ...(row.language ? { language: row.language } : {}),
       ...(row.emotion ? { emotion: row.emotion } : {}) }
   })

@@ -6,7 +6,7 @@ Keep Vibbit packaging IDs separate from local render-template IDs. Apply the act
 
 ## Translation template selection
 
-When the user supplies a real template ID, query its details directly without asking them to select again. Otherwise use `list_templates` with `business_type: "mixed_cut"` and `template_type: "video-editor"`, matching ordinary packaging on the current translation page. Add `keyword` for a user-specified name. Omit `scope` unless restricted by the user so public, team and personal templates visible to the account are included. Follow returned pagination for a complete candidate set. See the [list API](../api/list_templates.md) for parameters and searching other categories.
+When the user supplies a real template ID, query its details directly without asking them to select again. Use [default subtitle packaging](../api/translate_video.md#default-subtitle-packaging) unless a specific style is requested. To find another style, use `list_templates` with `business_type: "mixed_cut"` and `template_type: "video-editor"`, matching ordinary packaging on the current translation page. Add `keyword` for a user-specified name. Omit `scope` unless restricted by the user so public, team and personal templates visible to the account are included. Follow returned pagination for a complete candidate set. See the [list API](../api/list_templates.md) for parameters and searching other categories.
 
 Reuse complete `detail` from the list; call `get_template` only when it is missing. Show actual names, IDs, available configuration and returned previews; a name or list index does not prove a style. Honor an existing explicit selection without adding confirmations for routine list/detail queries.
 

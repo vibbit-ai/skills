@@ -144,4 +144,7 @@ async function clearCredential({ env = process.env, region, account } = {}) {
   return { ok: true, cleared: 'private_file', region: selected.region, environment_still_configured: !!environmentKey(env), server_key_revoked: false }
 }
 
-module.exports = { resolveAccount, resolveCredential, readStored, saveCredential, saveSelection, clearCredential, environmentKey, storageDirectory, validKey }
+module.exports = {
+  resolveAccount, resolveCredential, readStored, saveCredential, saveSelection, clearCredential,
+  environmentKey, storageDirectory, validKey, privateDirectory, readPrivate, writePrivate,
+}

@@ -35,6 +35,9 @@ function templates(v, p, parent = {}) {
   if (type === 1) assert(v[key]?.length || (parent.template_type === 1 && parent[key]?.length), `${p} requires a selected dynamic subtitle template ID`)
   if (v.settings !== undefined) {
     assert(object(v.settings), `${p}.settings must be an object`)
+    for (const key of ['subtitle_enabled', 'subtitleEnabled']) {
+      if (v.settings[key] !== undefined) bool(v.settings[key], p + '.settings.' + key)
+    }
     for (const k of ['template_type', 'template_configs', 'subtitle_template_configs', 'subtitle_template_ids', 'template_name', 'subtitle_template_name', 'subtitle_template_sample_video_url', 'background', 'video', 'audio', 'subtitle_track_clips', 'watermark', 'cover', 'end_frame']) assert(!Object.hasOwn(v.settings, k), `${p}.settings cannot contain template fields`)
   }
 }
@@ -58,13 +61,99 @@ function validateFile(file, label) {
   }
 }
 
+// Canonicalize only new targets and delivery comparisons. Existing edits use stored keys verbatim.
+const aliases = new Map(Object.entries({
+  cs: 'cz', da: 'dk', el: 'gr', en: 'en-US', pt: 'pt-PT', 'pt-br': 'pt-BR', zh: 'zh-CN', 'zh-hant': 'zh-TW',
+}))
+const targets = new Set('en-US en-GB ja ko es-MX es de fr pt-BR pt-PT th vi id ms fil it ro ru nl pl tr sv no fi cz dk gr hr hu sk bg he hi sl ar zh-CN zh-TW'.split(' '))
+const canonicalTarget = code => aliases.get(code) ?? code
+
+function validateTargets(values, label) {
+  assert(Array.isArray(values) && values.length >= 1 && values.length <= 37, label + ' must contain 1..37 languages')
+  for (const code of values) assert(targets.has(canonicalTarget(code)), label + ' contains an unsupported target language')
+  assert(new Set(values).size === values.length, label + ' contains duplicates')
+  return [...new Set(values.map(canonicalTarget))]
+}
+
+function validateSource(file, label) {
+  fields(file, ['url', 'file_name', 'file_size', 'file_type', 'mime_type', 'upload_time', 'duration',
+    'width', 'height', 'frame_rate', 'video_codec', 'audio_codec', 'container_format', 'metadata'], label)
+  const { metadata, ...source } = file
+  validateFile(source, label)
+  if (metadata === undefined) return
+  fields(metadata, ['duration', 'mime_type', 'file_type', 'file_name', 'file_size', 'width', 'height', 'frame_rate', 'video_codec', 'audio_codec'], label + '.metadata')
+  number(metadata.duration, label + '.metadata.duration', Number.MIN_VALUE, 2147483647)
+  validateFile({ url: source.url, ...metadata }, label + '.metadata')
+}
+
 function validateLanguageFiles(files, languages, label) {
   if (files === undefined) return
   assert(object(files), `${label} must be an object keyed by target language`)
+  const keys = Object.keys(files).map(canonicalTarget)
+  assert(new Set(keys).size === keys.length, label + ' has conflicting language aliases')
   for (const [language, file] of Object.entries(files)) {
-    assert(languages.includes(language), `${label}.${language} must match a target language of the video`)
+    assert(languages.includes(canonicalTarget(language)), `${label}.${language} must match a target language of the video`)
     validateFile(file, `${label}.${language}`)
   }
+}
+
+// Match getAutomaticTranslationTemplate on the web. Keep IDs as decimal strings
+// until wireIntegers emits the exact JSON number, even on older Node releases.
+const translationTemplates = Object.freeze({
+  portrait: '2099455559711567872',
+  landscape: '2118288853112102912',
+})
+
+function hasCandidates(value) {
+  return !!(value.template_configs?.length || value.subtitle_template_configs?.length)
+}
+
+function hasDimensions(file) {
+  return Number.isSafeInteger(file?.width) && file.width > 0 && Number.isSafeInteger(file.height) && file.height > 0
+}
+
+function withTranslationPackaging(input, { materials = new Map(), selections = [] } = {}) {
+  const parent = { ...input }
+  // An ID without its type is not resolved to a template by the API.
+  if (parent.template_configs?.length) parent.template_type ??= 0
+  const subtitleSetting = value => value.subtitle_enabled ?? value.settings?.subtitle_enabled ?? value.settings?.subtitleEnabled
+  if (parent.subtitle_enabled === undefined && typeof subtitleSetting(parent) === 'boolean')
+    parent.subtitle_enabled = subtitleSetting(parent)
+  parent.items = input.items.map((original, item_index) => {
+    const item = { ...original }
+    if (item.subtitle_enabled === undefined && typeof subtitleSetting(item) === 'boolean')
+      item.subtitle_enabled = subtitleSetting(item)
+    if (hasCandidates(item)) {
+      item.template_type ??= parent.template_type ?? 0
+      return item
+    }
+    if (hasCandidates(parent)) {
+      // A redundant item type without IDs would shadow the parent during rendering.
+      if (item.template_type === parent.template_type) delete item.template_type
+      return item
+    }
+    if ((item.subtitle_enabled ?? parent.subtitle_enabled ?? true) === false) return item
+
+    const material = item.material_id == null ? undefined : String(item.material_id)
+    if (material && !materials.has(material)) {
+      selections.push({ item_index, source: 'material_pending' })
+      return item
+    }
+    const file = material ? materials.get(material) : item.source_video
+    const size = hasDimensions(file) ? file : file?.metadata
+    const known = hasDimensions(size)
+    const orientation = known && size.width > size.height ? 'landscape' : 'portrait'
+    const template_id = translationTemplates[orientation]
+    item.template_type = 0
+    item.template_configs = [{ template_id }]
+    selections.push({ item_index, orientation, template_id,
+      source: !known ? 'portrait_fallback' : material ? 'material' : 'source_video',
+      ...(known ? { width: size.width, height: size.height }
+        : { warning: 'Dimensions unavailable. Using portrait. Supply measured width and height for landscape video.' }),
+    })
+    return item
+  })
+  return parent
 }
 
 function validateTranslation(input) {
@@ -83,6 +172,9 @@ function validateTranslation(input) {
     publicUrl(url.trim(), 'default_voice.reference_audio_url')
     assert(/\.mp3$/i.test(new URL(url.trim()).pathname), 'default_voice.reference_audio_url path must end with .mp3')
   }
+  if (input.audio_mode !== undefined) assert(['keep_all', 'remove_bgm', 'voice_only'].includes(input.audio_mode), 'Invalid audio_mode')
+  if (input.audio_model !== undefined) assert(['vibbit-audio-pro', 'vibbit-audio-flash'].includes(input.audio_model), 'Invalid audio_model')
+  if (input.target_language !== undefined) validateTargets([input.target_language], 'target_language')
   templates(input, 'input')
   assert(!Object.hasOwn(input.settings || {}, 'default_voice') && !Object.hasOwn(input.settings || {}, 'defaultVoice'), 'default_voice belongs on the parent create object, not settings')
   assert(Array.isArray(input.items) && input.items.length >= 1 && input.items.length <= 100, 'items must contain 1..100 videos')
@@ -91,7 +183,8 @@ function validateTranslation(input) {
     const p = `items[${i}]`
     fields(v, [...common, 'source_video', 'material_id', 'digital_human_id', 'prompt', 'target_languages', 'voice_over_clips',
       'client_item_id', 'source_subtitle_file', 'subtitle_files_by_language', 'default_cover_file', 'cover_files_by_language'], p)
-    validateFile(v.source_video, `${p}.source_video`)
+    assert((v.material_id !== undefined) !== (v.source_video !== undefined), p + ' requires exactly one of material_id or source_video.url')
+    if (v.source_video !== undefined) validateSource(v.source_video, `${p}.source_video`)
     if (v.client_item_id !== undefined) {
       text(v.client_item_id, `${p}.client_item_id`)
       assert(!itemIds.has(v.client_item_id), `${p}.client_item_id must be unique within the batch`)
@@ -99,12 +192,9 @@ function validateTranslation(input) {
     }
     for (const k of ['material_id', 'digital_human_id']) if (v[k] !== undefined) long(v[k], `${p}.${k}`)
     if (v.prompt !== undefined) text(v.prompt, `${p}.prompt`, 10000)
-    if (v.target_languages !== undefined) {
-      assert(Array.isArray(v.target_languages) && v.target_languages.length >= 1 && v.target_languages.length <= 16, `${p}.target_languages must contain 1..16 languages`)
-      v.target_languages.forEach(x => text(x, `${p}.target_languages`, 32))
-      assert(new Set(v.target_languages).size === v.target_languages.length, `${p}.target_languages contains duplicates`)
-    }
-    const languages = v.target_languages ?? [input.target_language ?? 'zh-CN']
+    const languages = validateTargets(v.target_languages ?? [input.target_language ?? 'zh-CN'], p + '.target_languages')
+    if (input.audio_model === 'vibbit-audio-flash' && input.mode !== 'SUBTITLE_ONLY')
+      assert(!languages.includes('zh-TW'), 'Flash does not support zh-TW dubbing. Choose vibbit-audio-pro.')
     for (const key of ['source_subtitle_file', 'default_cover_file']) {
       if (v[key] !== undefined) validateFile(v[key], `${p}.${key}`)
     }
@@ -112,7 +202,7 @@ function validateTranslation(input) {
     validateLanguageFiles(v.cover_files_by_language, languages, `${p}.cover_files_by_language`)
     templates(v, p, input)
     assert(!Object.hasOwn(v.settings || {}, 'default_voice') && !Object.hasOwn(v.settings || {}, 'defaultVoice'), `${p}: default_voice cannot be overridden in video settings`)
-    const aliases = { remove_subtitles_enabled: ['removeSubtitlesEnabled', 'remove_subtitles', 'removeSubtitles'],
+    const aliases = { subtitle_enabled: ['subtitleEnabled'], remove_subtitles_enabled: ['removeSubtitlesEnabled', 'remove_subtitles', 'removeSubtitles'],
       align_original_subtitle_position: ['alignOriginalSubtitlePosition'], translate_and_align_original_title: ['translateAndAlignOriginalTitle'] }
     const layer = (value, key) => value[key] ?? [key, ...(aliases[key] || [])].map(name => value.settings?.[name]).find(x => x !== undefined)
     const setting = key => layer(v, key) ?? layer(input, key)
@@ -235,4 +325,4 @@ function wireIntegers(value, key) {
 }
 // Used for readable dry-runs: unsafe integers stay strings, body_json is the exact wire text.
 const displayBody = value => parseJson(stringifyJson(value))
-module.exports = { validateTranslation, validateEdit, validateConfirm, validateSpeakerVoices, validateRetrySegments, validateResynthesis, validateLanguageAction, wireIntegers, displayBody, long }
+module.exports = { withTranslationPackaging, validateTranslation, validateEdit, validateConfirm, validateSpeakerVoices, validateRetrySegments, validateResynthesis, validateLanguageAction, wireIntegers, displayBody, long, canonicalTarget, validateTargets, validateFile }

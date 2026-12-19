@@ -8,8 +8,8 @@ const { validate } = require('./lib/schemas')
 const { stringifyJson } = require('./lib/json')
 const tasks = require('./lib/tasks')
 const imageSpec = require('./lib/registry').commands.gen_image
-const { createClient, VibbitError, redactValue } = require('./lib/client')
-const { resolveAccount, resolveCredential } = require('./lib/auth-store')
+const { VibbitError, redactValue } = require('./lib/client')
+const connection = require('./lib/auth-setup')
 
 const digest = value => crypto.createHash('sha256').update(value).digest('hex')
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -219,20 +219,19 @@ async function main(argv) {
   const batch = await prepare(path.resolve(flags.manifest))
   if (command === 'plan') return { ok: true, submitted: false, total: batch.pages.length,
     pages: batch.pages.map(({ page_id, input_file, input_sha256 }) => ({ page_id, input_file, input_sha256 })) }
-  const account = await resolveAccount(), credential = await resolveCredential({ account })
-  if (!credential.key) throw new VibbitError('authentication_required', 'Configure the execution environment with the existing Vibbit account setup flow')
-  const client = createClient(credential)
+  const context = {}
+  const client = await connection.clientFor(await connection.resolveAccount(), {}, context)
   const result = await run(client, batch, { stateDir: flags['state-dir'], concurrency: flags.concurrency === undefined ? 3 : Number(flags.concurrency),
     maxNew: flags['max-new'] === undefined ? 6 : Number(flags['max-new']),
     timeoutMs: flags['timeout-seconds'] === undefined ? 50000 : Number(flags['timeout-seconds']) * 1000,
     queryOnly: !!flags['query-only'], onProgress: value => process.stderr.write(JSON.stringify(value) + '\n') })
-  return redactValue(result, credential.key)
+  return redactValue(result, context.key)
 }
 if (require.main === module) main(process.argv.slice(2)).then(output => {
   process.stdout.write(JSON.stringify(output, null, 2) + '\n')
   if (output.unknown || output.failed) process.exitCode = 4
 }).catch(error => {
-  const key = process.env.VIBBIT_API_KEY || process.env.VIBBIT_OPENAPI_KEY || ''
+  const key = connection.redactionKey?.() || ''
   process.stdout.write(JSON.stringify(redactValue({ ok: false, error: { kind: error.kind || 'input', message: error.message } }, key)) + '\n')
   process.exitCode = 2
 })

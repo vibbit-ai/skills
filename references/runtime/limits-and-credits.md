@@ -10,4 +10,4 @@ Subtitle removal handles one video per task, without a public batch, callback, o
 
 [Seedance billing](https://vibbit.apifox.cn/514565013e0) · [Subtitle removal](https://vibbit.apifox.cn/514584287e0)
 
-[Translation](../api/translate_video.md) accepts 1-100 videos/request and up to 16 target languages/video. This is API-specific. Unified writes, edits, confirmations and reference-audio signatures default to at most 5 requests/second; space sequential calls. No cross-process global limiter is supplied. Query every 5-10 seconds. No translation price formula is published; do not apply Seedance's formula.
+[Translation](../api/translate_video.md) accepts 1-100 videos/request and up to 37 target languages/video. This is API-specific. Unified writes, edits, confirmations and reference-audio signatures default to at most 5 requests/second; space sequential calls. No cross-process global limiter is supplied. Query every 5-10 seconds. No translation price formula is published; do not apply Seedance's formula.

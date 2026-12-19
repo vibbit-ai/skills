@@ -17,7 +17,7 @@ function importTaskPath(id) {
 
 function validateImport(name, input) {
   if (name === 'get_material_import') return importTaskPath(input.import_task_id)
-  check(input.items.length >= 1 && input.items.length <= 20, 'items must contain 1..20 video URLs; deployment limits may be smaller')
+  check(input.items.length >= 1 && input.items.length <= 20, 'items must contain 1..20 material URLs; deployment limits may be smaller')
   for (const [index, row] of input.items.entries()) {
     for (const key of Object.keys(row)) check(['url', 'name'].includes(key), `Undocumented items[${index}] field: ${key}`)
     publicUrl(row.url, `items[${index}].url`, 4096)

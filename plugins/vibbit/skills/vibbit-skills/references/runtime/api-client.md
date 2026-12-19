@@ -4,7 +4,7 @@ Read before the first API call, followed by the selected capability's API refere
 
 The client and read-only environment checker use Node.js 18+ with no npm dependencies. `$VIBBIT_SKILL_DIR` is the absolute directory containing the installed `SKILL.md`, not the project directory. Set it to the real installation path or expand it in commands.
 
-Use `auth_status` to check and reuse [authentication](authentication.md) before network operations. If setup needs user action, preserve progress and provide a real entry using [account continuation](account-continuation.md). Dry runs need no key. Never put keys in command arguments, request files, the skill, or task records. For avatar covers/images use [image previews](media-preview.md); `preview_url --url IMAGE_URL` converts eligible URLs offline.
+Check and reuse [authentication](authentication.md) before network operations. If setup needs user action, preserve progress and provide a real entry using [account continuation](account-continuation.md). Dry runs need no sign-in. Never put credentials in command arguments, request files, the skill, or task records. For avatar covers/images use [image previews](media-preview.md); `preview_url --url IMAGE_URL` converts eligible URLs offline.
 
 Select the account site independently using [authentication](authentication.md). `--region cn|global` scopes a single call; `--site` supplies a website hint for an unconfigured user. Language never changes the API destination.
 

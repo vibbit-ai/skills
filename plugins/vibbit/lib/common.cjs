@@ -54,9 +54,12 @@ function stableCopy(root, store, version) {
   fs.mkdirSync(path.dirname(destination), { recursive: true, mode: 0o700 })
   const temp = fs.mkdtempSync(path.join(path.dirname(destination), '.staging-'))
   try {
-    fs.cpSync(root, temp, { recursive: true, errorOnExist: true, force: false })
-    if (JSON.stringify(inventory(temp)) !== JSON.stringify(source)) throw new Error('持久安装来源复制校验失败')
-    fs.renameSync(temp, destination)
+    // With errorOnExist, Node 26 requires the copy target itself to be absent.
+    const staged = path.join(temp, 'package')
+    fs.cpSync(root, staged, { recursive: true, errorOnExist: true, force: false })
+    fs.chmodSync(staged, 0o700)
+    if (JSON.stringify(inventory(staged)) !== JSON.stringify(source)) throw new Error('持久安装来源复制校验失败')
+    fs.renameSync(staged, destination)
   } finally { if (fs.existsSync(temp)) fs.rmSync(temp, { recursive: true, force: true }) }
   return destination
 }

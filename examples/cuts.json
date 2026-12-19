@@ -1,0 +1,45 @@
+{
+  "url": "https://example.com/interview.mp4",
+  "duration_seconds": 90,
+  "width": 1920,
+  "height": 1080,
+  "cuts": [
+    {
+      "start": 12,
+      "end": 24,
+      "reason": "Question and answer"
+    },
+    {
+      "start": 38,
+      "end": 52,
+      "reason": "Counterexample"
+    },
+    {
+      "start": 70,
+      "end": 84,
+      "reason": "When it applies"
+    }
+  ],
+  "cues": [
+    {
+      "start": 12.5,
+      "end": 14,
+      "text": "How can we tell?"
+    },
+    {
+      "start": 15,
+      "end": 17,
+      "text": "Check the original record."
+    },
+    {
+      "start": 41,
+      "end": 45,
+      "text": "There is one exception."
+    },
+    {
+      "start": 75,
+      "end": 78,
+      "text": "This only applies to the first case."
+    }
+  ]
+}

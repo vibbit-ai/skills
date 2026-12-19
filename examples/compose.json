@@ -1,0 +1,50 @@
+{
+  "packing_origin": {
+    "video_track_list": [
+      {
+        "MainTrack": true,
+        "VideoTrackClips": [
+          {
+            "MediaURL": "https://example.com/source.mp4",
+            "Type": "Video",
+            "In": 0,
+            "Out": 5
+          }
+        ]
+      }
+    ],
+    "subtitle_tracks": [
+      {
+        "SubtitleTrackClips": [
+          {
+            "Content": "The rain has stopped.\nYa no llueve.",
+            "TimelineIn": 0.25,
+            "TimelineOut": 2.25
+          }
+        ]
+      }
+    ]
+  },
+  "video_packing_template": {
+    "background": {
+      "type": "color",
+      "width": 1920,
+      "height": 1080,
+      "color": "#000000"
+    },
+    "video": {
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "adapt_mode": "Contain"
+    },
+    "subtitle_track_clips": [
+      {
+        "type": "subtitle",
+        "enabled": true,
+        "enable_keywords": false
+      }
+    ]
+  }
+}

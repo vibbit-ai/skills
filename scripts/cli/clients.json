@@ -1,0 +1,18 @@
+{
+  "clients": {
+    "standard": {
+      "clientId": "vibbit-cli-standard",
+      "callbackPath": "/oauth/callback/standard"
+    }
+  },
+  "environments": {
+    "cn-prd": {
+      "issuer": "https://api.vibbit.cn",
+      "resource": "https://openapi.vibbit.cn/openapi/v1"
+    },
+    "global-prd": {
+      "issuer": "https://api.vibbit.ai",
+      "resource": "https://openapi.vibbit.ai/openapi/v1"
+    }
+  }
+}

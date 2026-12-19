@@ -1,59 +1,21 @@
-# Authentication and account sites
+# Sign in to the standalone Skill
 
-Read early for an actual Vibbit analysis, resource query, or production task. Discussion, dry runs, and explicitly local-only work do not require setup. See [API client](api-client.md) for installation paths.
+Discussion, local work and dry runs need no login. Use the installed [API client](api-client.md). The standalone Skill uses browser authorization. Credentials from earlier versions and plugin sessions stay separate.
 
-## Select the account site
-
-The single Skill supports both official sites. Their accounts, API keys, credits, products, and assets are independent. Conversation language and the deliverable's target market do not change the site.
-
-Selection order: an explicit `--region cn|global` / `VIBBIT_REGION` or host API override; saved selection (including a single legacy regional key); a website hint supplied with `--site`; international default for a new installation without context. A conflicting explicit region and `VIBBIT_BASE_URL` is rejected before any network call. Website hints never replace an existing site.
-
-Website installation prompts carry their source:
-
-- China: `--site https://app.vibbit.cn`, with [China API Keys](https://app.vibbit.cn/api-keys).
-- International: `--site https://app.vibbit.ai`, with [international API Keys](https://app.vibbit.ai/api-keys).
-- A direct GitHub/terminal installation with no existing configuration uses the international site.
+## Connect
 
 ```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth_status
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth_status --site https://app.vibbit.cn
+node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth status
+node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth login
 ```
 
-These offline commands report the selected site, `selection_source`, credential source, and correct account links without displaying the key. Credential priority is `VIBBIT_API_KEY`, then `VIBBIT_OPENAPI_KEY`, then the selected site's private file. If configured, use `auth_status --check` once before the first operation, then reuse the verified configuration.
+1. Check `region` and `logged_in` with `auth status`. This is a local check. Reuse the session when signed in. Use `auth status --check` for an authenticated health check.
+2. Run `auth login` only when signed out, on `authentication_required`, or when the user wants to change accounts or workspaces. Keep the process running while the user chooses their account and workspace and approves access in the browser. Continue only on success. Stop on cancellation or the five-minute timeout. The previous session stays intact.
+3. If the browser does not open, use the current process's `verification_url` on the same computer. For manual opening use `auth login --no-open`. The browser must reach the CLI loopback address. Never expose the callback port publicly, request credentials in chat, or record authorization links, callback URLs, codes or tokens.
+4. Follow [account continuation](account-continuation.md) to resume the original step. Refresh private resource IDs after changing account, site or workspace.
 
-When upgrading from 2.15, a single existing `cn.json` or `global.json` remains selected without moving its key. If both exist without a saved selection, explicitly choose the account before making requests. Do not infer the right account from balances, language, or a failed login. Never try a key at the other site automatically.
+## Sites, renewal and sign-out
 
-## Configure and continue
-
-If missing credentials, preserve the task using [account continuation](account-continuation.md), then open the supported setup entry. Prefer native host credential settings when available. Do not invent a settings page or ask for a key in chat. On a local Windows, macOS or Linux computer with an accessible browser:
-
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth_setup --open --lang en
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth_setup --open --site https://app.vibbit.cn --lang zh-CN
-```
-
-When the installation message gives a Vibbit API Keys URL, pass that exact URL as `--site` on the first `auth_status` and `auth_setup` calls. It selects the site for an unconfigured account. Match the page language to the conversation (`en` or `zh-CN`). The language flag never changes the account site. The local page displays the selected website, links to that site's API Keys, and lets the user choose the other official site. A fixed host region/base locks the site to that environment. Switching a page's site clears the input before a new key is pasted. The user creates and pastes the key; the agent must not inspect the field, clipboard, or request body.
-
-Verification calls only the selected site's `GET /health`, with redirects disabled. Only a successful verification and save changes the remembered site. Cancellation, rejection, or network failure preserves existing credentials and selection. Keep the setup process alive with a supported persistent session for up to ten minutes. If opening fails, show its `setup_url`; expiry is not success. Success returns `configured=true, verified=true` and the actual site, so continue without another health call.
-
-The helper listens only on `127.0.0.1` with a random session URL and closes on success, cancellation, or expiry. Do not publicly forward its port. Credentials and the site selection live under `.vibbit/credentials/` in the user directory. Windows encrypts the records with DPAPI for the current user. macOS and Linux use private files with a 0700 directory and 0600 file permissions. They stay outside the Skill during updates. `VIBBIT_CONFIG_DIR` can select another absolute private directory outside projects, Skills, synced folders, and release packages.
-
-On shared devices, cloud agents, containers and hosts without a working local setup page, use the host's credential settings in the actual execution environment. Pair the key with `VIBBIT_REGION=cn` or `VIBBIT_REGION=global`. Existing environment keys take priority, so the local form refuses to save a key that would be overridden. If a pre-upgrade host key was configured without a region/base, set its site explicitly before verification; an opaque key cannot identify its origin.
-
-Missing shell variables do not prove the user never configured a key. Check the user-identified host injection and execution environment without dumping configuration files, environment values, or shell profiles. Never put keys in chat, command arguments, request files, or journals; never create keys for the user through browser automation.
-
-## Switch, clear, and verify
-
-For an explicit switch to an already configured site:
-
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" account_select --region cn
-```
-
-This verifies that site's credential before remembering it. If it has no key, open `auth_setup --region cn --open` instead. Use `global` for the international site. A per-command `--region` overrides only that call; `account_select` or successful setup persists the choice. Host environment overrides still take priority; change those through their original settings.
-
-Saved keys are bound to their exact official API base and never follow custom destinations. Custom `VIBBIT_BASE_URL` environments require matching host credentials and have no guessed website links. After an account/site switch, refresh private products, avatars, voices, and other resource IDs. Resume an old task using its original account/base, as required by [task lifecycle](task-lifecycle.md).
-
-A successful health check proves authentication and reachability, not every model, permission, or sufficient credits. A 401 needs credential attention; a 403 may involve IP allowlists, permissions, or task ownership. On an explicit removal request, `auth_clear` deletes only the selected site's local key; it neither edits environment variables nor revokes the server key. Revocation happens on the API Keys page.
-
-[Authentication reference](https://vibbit.apifox.cn/514565013e0) · [Troubleshooting](troubleshooting.md)
+- Choose `--region cn` or `--region global` per command. Otherwise the CLI uses `VIBBIT_REGION`, the last successful site selection, the previous installation's site preference, the website hint, then the international default. Carry `--site https://app.vibbit.cn` or `--site https://app.vibbit.ai` from website installation instructions into both the initial status and login commands. Sign in separately at each site. Verify and switch to an existing session with `account_select --region cn` or `account_select --region global`.
+- Standalone installations for the same OS user share each site's session in `.vibbit/credentials/oauth/<environment>/standard.json` under the home directory. Task directories, environment keys and custom API addresses cannot override the session. Tokens renew automatically. GET requests can retry once after a 401. Writes are never replayed automatically. Check account, workspace and permissions on a 403. Preserve the journal and follow [task recovery](task-lifecycle.md).
+- Only on request, run `node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth logout` to remove the selected site's local standalone session. Other sites and plugins remain connected.

@@ -8,12 +8,18 @@ Set auto_translate explicitly. With auto_translate=false, query the returned tas
 
 Ordinary packaging and dynamic subtitles can be configured on the task or individual videos. Dynamic subtitles use `template_type=1` and a verified `subtitle_template_id`. See [subtitle templates](../resources/subtitle-templates.md).
 
+## Default subtitle packaging
+
+Subtitles are on by default and need packaging to appear in a translated video. Unless the user chose ordinary packaging or dynamic subtitles, use one public template per video. Use landscape `2118288853112102912` when the display width exceeds the height and portrait `2099455559711567872` otherwise. Each item needs `template_type: 0` and a single `template_id` in `template_configs`. Never combine the two IDs as candidates. Skip automatic packaging when subtitles are off. This also applies to subtitle-only video output. Standalone SRT translation needs no packaging.
+
+The client applies this rule for estimates and creation. For a direct URL, supply measured `source_video.width` and `source_video.height`. Use rotation-aware `display_dimensions` from `probe --file` for local videos. Existing dimensions in `source_video.metadata` are a fallback. For library videos supply only `material_id`. Offline previews show `material_pending` in `subtitle_packaging` until the client reads material details before a live estimate or submission. Missing dimensions produce a `portrait_fallback` warning. For a known landscape video supply measured dimensions or select the landscape template explicitly.
+
 ## Prepare the source video
 
-Prefer a material-library video for automatic, review-first, and subtitle-only translation. Submit its verified `material_id` and the same video's `source_video.url` in one item. The API requires the source URL.
+For automatic, review-first and subtitle-only translation, supply exactly one source per video. Use either a verified library `material_id` or a direct `source_video.url`. Supplying both fails validation.
 
-1. Reuse an existing material ID in the current workspace, including an already registered generation output. Prefer the original `file_info.url` from [material detail](material-queries.md). A verified, accessible direct link to the same video also works.
-2. For a new local video, use [media upload](upload_info.md) to get its actual `object_url`. [Import the video](import_material_videos.md) from that URL or an existing external link. Use `auto_ingest: false` for translation alone. [Check the original import](get_material_import.md) until the item is `IMPORTED` and has a real `material_id`. Then submit the translation with that ID and its source URL.
+1. For an existing video, verify [material detail](material-queries.md) in the current workspace and supply just the ID.
+2. If storage is requested, use [media upload](upload_info.md), [import the video](import_material_videos.md) and [check the original import](get_material_import.md). Supply just the ID from an IMPORTED item.
 3. Use a URL-only fallback when you confirm a material ID is unavailable or the user requests translation without library storage. Set `source_video.url` to the readable HTTP(S) video URL and omit `material_id` for that item. Use the actual upload `object_url` for local media, or resolve a share page through [external video acquisition](../runtime/external-video.md). For a partial import, use the verified IDs of successful items.
 
 ## Inputs
@@ -53,14 +59,13 @@ Replace example URLs/IDs with real accessible assets and resources before submit
   "target_language": "en",
   "items": [
     {
-      "material_id": "2100065567327711232",
-      "source_video": {
-        "url": "https://example.com/source.mp4"
-      }
+      "material_id": "2100065567327711232"
     }
   ]
 }
 ~~~
+
+For dubbing select audio_mode from keep_all, remove_bgm or voice_only. Use vibbit-audio-pro or vibbit-audio-flash for audio_model. Traditional Chinese dubbing requires pro. See [specialized operations](extended-operations.md) for quotes, languages and standalone captions.
 
 ## Call
 
@@ -79,7 +84,7 @@ The client sends a native object in `input_info.input`. Do not change encoding a
 
 | Field | Rules |
 | --- | --- |
-| items | 1–100 videos. Each item requires source_video.url. Prefer also supplying the verified material_id through the library workflow. |
+| items | 1–100 videos, each with either material_id or source_video.url |
 | mode | Defaults to VOICE_OVER. Use SUBTITLE_ONLY with subtitles enabled to burn translated captions over the source audio. |
 | auto_translate | Explicit boolean required by client; true for automatic output, false for manual review (service default false) |
 | source_language / target_language | At most 32 characters; service defaults auto / zh-CN. Always set the user's requested language explicitly |
@@ -94,7 +99,7 @@ The client sends a native object in `input_info.input`. Do not change encoding a
 | default_prompt | At most 10000 characters |
 | default_voice | Optional object or null; omit/null preserves the original flow. Set only for explicitly requested replacement after explaining its scope |
 | settings | Use only documented extension keys; direct fields win. No template contents or selection fields here |
-| template_type | 0 ordinary packaging, 1 dynamic subtitles. Omit when no template is chosen. |
+| template_type | 0 ordinary packaging, 1 dynamic subtitles. Automatic packaging uses 0. |
 | template_configs | Ordinary template candidates, each with template_id only |
 | subtitle_template_configs | Dynamic subtitle candidates, each with subtitle_template_id only |
 
@@ -102,7 +107,7 @@ Use canonical fields from describe, not aliases, embedded task_id, or retired su
 
 Each source_video may supply real file_name, file_size (bytes), file_type, mime_type, upload_time, duration (seconds), width, height, frame_rate, video_codec, audio_codec, container_format. Omit unavailable metadata; do not insert zero placeholders.
 
-Items may include digital_human_id, prompt (up to 10000 characters), and settings. Omitted target_languages inherits the parent language; if supplied it contains 1-16 nonempty language codes, each up to 32 characters. Items can override subtitle_enabled, lip_sync_enabled, remove_subtitles_enabled, and template selection fields. Empty/omitted templates follow service inheritance; an empty array does not establish that a parent template was cleared.
+Items may include digital_human_id, prompt (up to 10000 characters), and settings. Omitted target_languages inherits the parent language; if supplied it contains 1-37 supported language codes, each up to 32 characters. Items can override subtitle_enabled, lip_sync_enabled, remove_subtitles_enabled, and template selection fields. Empty/omitted templates follow service inheritance; an empty array does not establish that a parent template was cleared.
 
 Both alignment switches also support video-level overrides: explicit false overrides the parent and omission inherits. Verify an actual enabled title slot rather than inventing one. Video items can override the template type and candidates.
 
@@ -137,7 +142,7 @@ Priority: dedicated speaker mapping, then default_voice, then the segment's orig
 
 Use template_type=0 and template_configs for ordinary packaging, with at most 100 candidates containing only a positive template_id. For dynamic subtitles use template_type=1 with subtitle_template_configs, each containing only a positive subtitle_template_id. Template-editing fields such as background, watermark and cover are rejected. Changing templates after submission needs a new task and must not silently incur another charge.
 
-When the ID is missing, use [translation template selection](../resources/packaging-templates.md#translation-template-selection) to query `mixed_cut` / `video-editor`, include the account's visible scopes, paginate as needed, and inspect actual details. Query a supplied real ID directly. The list query's string template_type is not this operation's numeric template_type.
+To choose an alternative style, use [translation template selection](../resources/packaging-templates.md#translation-template-selection) to query `mixed_cut` / `video-editor`, include the account's visible scopes, paginate as needed, and inspect actual details. Query a supplied real ID directly. The list query's string template_type is not this operation's numeric template_type.
 
 Supply large IDs as decimal strings, e.g. "2100065567327711232" (example only). The client preserves precision and sends exact JSON integer tokens for long fields. It also preserves large numeric tokens in input files. Do not round them in another parser.
 

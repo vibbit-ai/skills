@@ -4,7 +4,7 @@ Use the same policy for reusable generated comic pages/panels, character/environ
 
 ## Available behavior
 
-Public endpoints support image generation, file upload and queries for existing image materials, but no general image registration operation. OSS upload transfers bytes; it does not prove library registration. Never pass images to video import, call website-internal endpoints, or invent an endpoint.
+Verify any existing material ID. With authorization, follow [material registration](../api/extended-operations.md) to register a permanent upload or import an external image. Generation and status checks do not initiate library writes.
 
 Completed `gen_image` results report an independent `image_archive` and attempt to save a private record. Pending registration does not prevent delivery of a successfully generated image.
 
@@ -38,6 +38,6 @@ When `record_saved=false`, retain the actual output in another writable private 
 
 The production manifest links work, chapter, page/panel, revision, adoption state, generation task, actual source file/URL, archive record and verified material ID. Keep stable character/environment/prop references. A revised page adds a version linked to the original without regenerating other pages.
 
-Track generated originals and compressed delivery images separately, including source revision, actual dimensions, bytes and file location. A source material ID does not prove the compressed variant was registered. Reuse identical files; register genuinely different files separately once a public operation exists. Every delivered comic image must remain strictly below `1,500,000` bytes, with existing 1K specifications unchanged. Pending registration does not block delivery of checked pages; a local manifest is not a cloud comic project.
+Track generated originals and compressed delivery images separately, including source revision, actual dimensions, bytes and file location. A source material ID does not prove the compressed variant was registered. Reuse identical files; register genuinely different files separately with authorization. Every delivered comic image must remain strictly below `1,500,000` bytes, with existing 1K specifications unchanged. Pending registration does not block delivery of checked pages; a local manifest is not a cloud comic project.
 
 Video service registration and external video imports follow [material import and reuse](../resources/materials.md).

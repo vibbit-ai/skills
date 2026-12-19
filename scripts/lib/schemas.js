@@ -1,5 +1,6 @@
 'use strict'
 
+const { validateExtension } = require('./openapi')
 const { commands, models } = require('./registry')
 const { publicUrl } = require('./media')
 const { validateTranslation, validateEdit, validateConfirm, validateSpeakerVoices, validateRetrySegments, validateResynthesis, validateLanguageAction, long } = require('./translation')
@@ -15,13 +16,14 @@ function validate(name, input) {
   const spec = commands[name]
   assert(spec, `Unknown command: ${name}`)
   assert(object(input), 'Input must be a JSON object')
-  if (spec.defaults) input = { ...spec.defaults, ...input }
-  if (name === 'gen_image' && Object.hasOwn(input, 'reference_image_url')) throw new Error('The current public image API does not define reference_image_url; do not silently discard the reference image')
+  if (name === 'gen_image' && input.model === 'gemini-2.5-flash-image') {
+    assert(input.size === undefined, 'Gemini does not accept size')
+  } else if (spec.defaults) input = { ...spec.defaults, ...input }
   for (const key of Object.keys(input)) assert(Object.hasOwn(spec.fields, key), `Undocumented input field: ${key}`)
   for (const key of spec.required) assert(input[key] !== undefined && input[key] !== null, `Missing required field: ${key}`)
   for (const [key, value] of Object.entries(input)) {
     const type = spec.fields[key]
-    if (type === 'url') publicUrl(value, key)
+    if (type === 'url') publicUrl(value, key, name === 'create_digital_human' || name === 'register_material' ? 4096 : 2048)
     else if (type === 'urls') {
       assert(Array.isArray(value) && value.length > 0, `${key} must be a nonempty URL array; omit unused arrays`)
       value.forEach((v, i) => publicUrl(v, `${key}[${i}]`))
@@ -41,16 +43,25 @@ function validate(name, input) {
     else if (type === 'string_array') assert(Array.isArray(value) && value.every(v => typeof v === 'string'), `${key} must be a string array`)
     else if (type === 'strings') assert(Array.isArray(value) && value.length > 0 && value.every(v => typeof v === 'string' && v.trim()), `${key} must be a nonempty string array`)
   }
-  if (name === 'gen_image') assert(spec.models.includes(input.model), 'Unsupported image model; choose gpt-image-2, gpt-image-2.5-flare or gpt-image-2.5-sunburst')
+  if (name === 'gen_image') {
+    assert(spec.models.includes(input.model), 'Unsupported image model: ' + input.model)
+    if (input.reference_image_url) {
+      const { reference_image_url, ...rest } = input
+      input = { ...rest, reference_image_urls: [...new Set([...(input.reference_image_urls || []), reference_image_url])] }
+    }
+  }
   if (name === 'parse_url') {
     const url = new URL(input.url)
     const amazon = /(^|\.)amazon\.(com|ca|de|fr|it|es|nl|se|pl|in|sg|ae|sa|co\.uk|co\.jp|com\.au|com\.mx|com\.br|com\.tr|com\.be|co\.za)$/.test(url.hostname)
     assert(!(amazon && /\/(?:dp|gp\/product|gp\/aw\/d)\//i.test(url.pathname)),
       'This is an Amazon product link. parse_url is for shared video/content links; use parse_products with {"links":["PRODUCT_URL"]}. Product parsing does not save the product.')
   }
-  if (name === 'reddit_reviews') assert(input.limit === 5,
-    'The currently verified Reddit client limit is 5; omit limit or set limit=5. The service rejects 10, and its full allowed range is not published. Do not silently clamp or retry with guessed values.')
-  if (name === 'translate_video') validateTranslation(input)
+  if (input.limit !== undefined) {
+    const max = name === 'reddit_reviews' ? 5 : 50
+    assert(input.limit >= 1 && input.limit <= max, 'limit must be 1..' + max)
+  }
+  input = validateExtension(name, input)
+  if (name === 'translate_video' || name === 'estimate_translation') validateTranslation(input)
   if (name === 'update_translation') validateEdit(input)
   if (name === 'confirm_translation') validateConfirm(input)
   if (name === 'update_speaker_voices') validateSpeakerVoices(input)
@@ -60,7 +71,10 @@ function validate(name, input) {
   if (name === 'get_template') long(input.template_id, 'template_id')
   if (name === 'text_to_speech') assert(input.text.length <= 10000, 'text must be at most 10000 characters')
   if (name === 'breakdown') {
-    assert(input.sub_tasks.every(v => ['asr', 'hot', 'transition', 'bgm'].includes(v)), 'Supported public sub_tasks: asr, hot, transition, bgm')
+    if (input.scene) assert(['general', 'ecom', 'storyboard'].includes(input.scene), 'Invalid scene')
+    if (input.scene === 'storyboard') assert(['hot', 'transition'].every(v => input.sub_tasks.includes(v)), 'storyboard requires hot and transition')
+    if (input.video_duration !== undefined) assert(input.video_duration > 0, 'video_duration must be positive')
+    assert(input.sub_tasks.every(v => ['asr', 'hot', 'transition', 'camera', 'bgm'].includes(v)), 'Supported public sub_tasks: asr, hot, transition, camera, bgm')
     assert(new Set(input.sub_tasks).size === input.sub_tasks.length, 'sub_tasks contains duplicates')
   }
   if (name === 'seedance') validateSeedance(input)
@@ -126,7 +140,7 @@ function validateSeedance(input) {
       seenRoles.set(url, key)
     }
   }
-  const is25 = input.model === 'doubao-seedance-2-5-260628'
+  const is25 = input.model.startsWith('doubao-seedance-2-5-')
   assert(is25 || !refs[2].length || refs[0].length || refs[1].length, 'Seedance 2.0 audio references require an image or video reference')
   const mode = input.omni_reference_task_type
   if (mode !== undefined) {

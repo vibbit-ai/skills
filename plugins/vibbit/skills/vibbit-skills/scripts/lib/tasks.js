@@ -4,10 +4,12 @@ const fs = require('node:fs/promises')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const { VibbitError } = require('./client')
-const { normalizeResponse } = require('./results')
+const { normalizeResponse, parseResult } = require('./results')
 const { commands } = require('./registry')
+const { readResult } = require('./openapi')
+const { mergeProduct } = require('./products')
 const { stringifyJson } = require('./json')
-const { wireIntegers } = require('./translation')
+const { wireIntegers, canonicalTarget, withTranslationPackaging } = require('./translation')
 const { translationAction, retryBaseline } = require('./translation-results')
 const { normalizeImport, importTaskPath } = require('./material-import')
 const { materialRequest } = require('./materials')
@@ -64,6 +66,7 @@ function mutationOutput(output, record) {
 function journalOutput(output, record, file) {
   output = mutationOutput(output, record)
   return { ...output, state_file: path.resolve(file), command: record.command,
+    ...(record.subtitle_packaging ? { subtitle_packaging: record.subtitle_packaging } : {}),
     ...(record.job_id && !output.job_id ? { job_id: record.job_id } : {}),
     ...(record.submission_id ? { submission_id: record.submission_id } : {}),
     ...(record.review_mode && !output.delivery_pending && ['PENDING', 'RUNNING'].includes(output.status)
@@ -107,8 +110,16 @@ async function reuseSubmission(client, file, expected) {
   }
 }
 
-function wireBody(spec, input, taskId) {
-  if (spec.defaults) input = { ...spec.defaults, ...input }
+function isTranslationCreation(spec) {
+  return spec.task_type === 'VIDEO_VOICE_OVER_TASK' && !spec.operation
+}
+
+function wireBody(spec, input, taskId, options) {
+  return encodeBody(spec, isTranslationCreation(spec) ? withTranslationPackaging(input, options) : input, taskId)
+}
+
+function encodeBody(spec, input, taskId) {
+  if (spec.defaults && input.model !== 'gemini-2.5-flash-image') input = { ...spec.defaults, ...input }
   if (spec.wire === 'translation_operation') return { task_type: spec.task_type, input_info: { input: { operation: spec.operation, task_id: taskId, ...wireIntegers(input) } } }
   if (spec.operation) return wireIntegers(input)
   if (spec.wire === 'native_object') return { task_type: spec.task_type, input_info: { input: spec.preserve_input_ids ? input : wireIntegers(input) } }
@@ -139,7 +150,19 @@ function taskPath(taskId) {
   return `/tasks/${encodeURIComponent(taskId)}`
 }
 
-function requestSpec(spec, input, taskId) {
+function requestSpec(spec, input, taskId, materials) {
+  if (isTranslationCreation(spec)) {
+    const selections = []
+    const body = wireBody(spec, input, taskId, { materials, selections })
+    return { method: 'POST', route: spec.endpoint || '/tasks', body,
+      ...(selections.length ? { subtitle_packaging: selections } : {}) }
+  }
+  if (spec.result_kind === 'formula') {
+    const query = new URLSearchParams(input).toString()
+    return { method: 'GET', route: spec.endpoint + (query ? '?' + query : '') }
+  }
+  if (spec.result_kind === 'canvas') return { method: 'GET', route: '/tasks/' + input.node_id, body: { task_type: 'CANVAS_VIDEO' } }
+  if (spec.result_kind === 'srt') return { method: 'GET', route: taskPath(input.task_id) + '/subtitle-outputs/' + input.output_id + '/download' }
   if (spec.result_kind === 'material') return materialRequest(spec, input)
   if (spec.result_kind === 'viral_structure' && spec.method === 'GET') return { method: 'GET', route: viralListPath(input) }
   if (spec.wire === 'resource') return { method: spec.method,
@@ -152,9 +175,30 @@ function requestSpec(spec, input, taskId) {
   return { method, route, body: method === 'GET' ? undefined : wireBody(spec, input, taskId) }
 }
 
+// Only query materials that actually need defaults. Dry runs and journal
+// recovery stay offline with respect to source metadata.
+async function resolveTranslationRequest(client, spec, request, input) {
+  const pending = request.subtitle_packaging?.filter(item => item.source === 'material_pending')
+  if (!pending?.length) return request
+  const materials = new Map()
+  for (const { item_index } of pending) {
+    const id = String(input.items[item_index].material_id)
+    if (materials.has(id)) continue
+    const detail = await client.request('GET', '/materials/' + id)
+    if (String(detail?.material_id) !== id || detail?.media_type !== 'VIDEO')
+      throw new VibbitError('protocol', 'Cannot verify video material for items[' + item_index + ']. No translation sent.')
+    materials.set(id, { width: detail.file_info?.width, height: detail.file_info?.height })
+  }
+  return requestSpec(spec, input, undefined, materials)
+}
+
 async function readTask(client, spec, request, input) {
   try {
+    if (spec.result_kind === 'quote') request = await resolveTranslationRequest(client, spec, request, input)
     const data = await client.request(request.method, request.route, request.body)
+    const special = readResult(data, spec, input)
+    if (special) return request.subtitle_packaging ? { ...special, subtitle_packaging: request.subtitle_packaging } : special
+    if (spec.result_kind === 'canvas') return { ...await normalizeResponse(data, spec), node_id: String(input.node_id), read_only: true }
     const output = spec.result_kind === 'viral_structure' ? normalizeViralList(data, input) : await normalizeResponse(data, spec)
     if (output.status !== 'COMPLETED') throw new VibbitError('protocol', 'Synchronous query did not return a completed result')
     return { ...output, read_only: true }
@@ -173,14 +217,17 @@ async function submit(client, name, input, { stateFile, stateDir, submissionId, 
   if (stateFile !== undefined && submissionId !== undefined) throw new VibbitError('input', 'Choose --state or --submission-id, not both')
   const localId = submissionId === undefined ? crypto.randomUUID() : submissionId
   const file = stateFile === undefined ? submissionFile(localId, stateDir) : path.resolve(stateFile)
-  const { method, route, body } = requestSpec(spec, input, taskId)
+  let request = requestSpec(spec, input, taskId)
+  // Match the caller's original request, including pre-upgrade journals. Derived
+  // templates and mutable library dimensions must never trigger another POST.
+  const fingerprintBody = name === 'translate_video' ? encodeBody(spec, input, taskId) : request.body
   const reviewMode = spec.result_kind === 'translation' && (name === 'translate_video'
     ? !input.auto_translate
     : !['resynthesize_language', 'retry_sub_task'].includes(name) && (name === 'update_translation' || input.sub_task_id !== undefined))
   const record = {
     version: 1, command: name, task_type: spec.task_type, base_url: client.base,
     submission_id: localId,
-    input_sha256: crypto.createHash('sha256').update(stringifyJson(body)).digest('hex'),
+    input_sha256: crypto.createHash('sha256').update(stringifyJson(fingerprintBody)).digest('hex'),
     ...(name === 'separate_audio' ? { separation_model: input.model ?? 2, material_id: String(input.material_id) } : {}),
     ...(name === 'gen_image' ? { image_archive_policy: archiveImages === false ? 'skip' : 'default', image_archive_request: imageArchiveRequest } : {}),
     ...(spec.operation ? { task_id: taskId, operation: spec.operation } : {}),
@@ -189,8 +236,9 @@ async function submit(client, name, input, { stateFile, stateDir, submissionId, 
       ...(input.request_id ? { request_id: input.request_id } : {}) } } : {}),
     ...(name === 'translate_video' ? {
       expected_targets: input.items.map(v => ({
-        source_sha256: crypto.createHash('sha256').update(v.source_video.url).digest('hex'),
-        languages: v.target_languages || [input.target_language || 'zh-CN'],
+        ...(v.material_id !== undefined ? { material_id: String(v.material_id) }
+          : { source_sha256: crypto.createHash('sha256').update(v.source_video.url).digest('hex') }),
+        languages: [...new Set((v.target_languages || [input.target_language || 'zh-CN']).map(canonicalTarget))],
         ...(v.client_item_id ? { client_item_id_sha256: crypto.createHash('sha256').update(v.client_item_id).digest('hex') } : {}),
       })),
     } : {}),
@@ -204,6 +252,19 @@ async function submit(client, name, input, { stateFile, stateDir, submissionId, 
   onProgress(journalContext(record, file))
   let data, writeAttempted = false
   try {
+    if (name === 'translate_video' && request.subtitle_packaging) {
+      request = await resolveTranslationRequest(client, spec, request, input)
+      record.subtitle_packaging = request.subtitle_packaging
+      await persistOutcome(file, record)
+    }
+    if (name === 'update_product') {
+      const before = await client.request('POST', '/tasks', wireBody(commands.get_product, { product_id: input.product_id }))
+      if ((before.status && before.status !== 'COMPLETED')
+        || (before.task_info?.task_type && before.task_info.task_type !== commands.get_product.task_type))
+        throw new VibbitError('protocol', 'Could not verify the product detail response. No update sent.')
+      const merged = mergeProduct(parseResult(before.task_result), input)
+      request.body.input_info.input = wireIntegers(merged)
+    }
     if (name === 'separate_audio') {
       checkSeparationMaterial(await client.request('GET', '/materials/' + encodeURIComponent(String(input.material_id))), input.material_id)
     }
@@ -213,10 +274,14 @@ async function submit(client, name, input, { stateFile, stateDir, submissionId, 
       await persistOutcome(file, record)
     }
     writeAttempted = true
-    data = await client.request(method, route, body)
+    data = await client.request(request.method, request.route, request.body)
     if (spec.operation && data.task_id && data.task_id !== taskId) throw new VibbitError('protocol', 'Action response has a different task_id', { task_id: taskId, ambiguous: true })
   } catch (error) {
-    if (name === 'retry_sub_task' && !writeAttempted) error.ambiguous = false
+    if (!writeAttempted) {
+      error.ambiguous = false
+      // A failed preflight response is never the receipt of a new write.
+      delete error.task_id
+    }
     if (spec.result_kind === 'material_import' && error.kind === 'api' && error.code === 404) error.ambiguous = false
     record.task_id = taskId || error.task_id
     record.request_id = error.request_id
@@ -280,7 +345,9 @@ async function status(client, taskId, spec = {}, budgetMs, sourceFile) {
   }
   const data = await client.request('GET', taskPath(taskId), undefined, budgetMs)
   if (data.task_id && data.task_id !== taskId) throw new VibbitError('protocol', 'Returned task_id differs from the requested task_id', { task_id: taskId })
-  const taskSpec = (data.task_info?.task_type && commands[Object.keys(commands).find(key => commands[key].task_type === data.task_info.task_type)]) || spec
+  const taskType = data.task_info?.task_type
+  const taskSpec = !taskType || taskType === spec.task_type ? spec
+    : Object.values(commands).find(command => command.task_type === taskType) || spec
   const recordPath = sourceFile || path.resolve(process.env.VIBBIT_STATE_DIR || '.vibbit/tasks',
     'source-' + crypto.createHash('sha256').update(client.base + '\n' + taskId).digest('hex') + '.json')
   let output = await normalizeResponse({ ...data, task_id: taskId }, { ...taskSpec, expected_targets: spec.expected_targets,
@@ -312,6 +379,7 @@ async function wait(client, taskId, { spec = {}, timeoutMs = 50000, intervalMs =
     try {
       last = await status(client, taskId, spec, deadline - now(), stateFile ? stateFile + '.source.json' : undefined)
       if (initialRecord?.submission_id) last.submission_id = initialRecord.submission_id
+      if (initialRecord?.subtitle_packaging) last.subtitle_packaging = initialRecord.subtitle_packaging
       last = mutationOutput(last, initialRecord)
       const known = last.task_type && Object.values(commands).find(s => s.task_type === last.task_type)
       if (known) minimumInterval = known.min_poll_ms
@@ -357,7 +425,7 @@ async function wait(client, taskId, { spec = {}, timeoutMs = 50000, intervalMs =
   }
   const retainLast = ['material_import', 'viral_structure'].includes(spec.result_kind) || last?.delivery_pending
     || spec.operation_context?.operation === 'retry_sub_task'
-  return { ...(retainLast ? last : {}), ok: true, ...identity, status: last?.status || 'UNKNOWN', wait_timed_out: true, ...(initialRecord?.submission_id ? { submission_id: initialRecord.submission_id } : {}), ...(initialRecord?.mutation_outcome ? { mutation_outcome: initialRecord.mutation_outcome } : {}), ...(stateFile ? { state_file: path.resolve(stateFile) } : {}) }
+  return { ...(retainLast ? last : {}), ok: true, ...identity, status: last?.status || 'UNKNOWN', wait_timed_out: true, ...(initialRecord?.subtitle_packaging ? { subtitle_packaging: initialRecord.subtitle_packaging } : {}), ...(initialRecord?.submission_id ? { submission_id: initialRecord.submission_id } : {}), ...(initialRecord?.mutation_outcome ? { mutation_outcome: initialRecord.mutation_outcome } : {}), ...(stateFile ? { state_file: path.resolve(stateFile) } : {}) }
 }
 
 async function loadState(file, base) {

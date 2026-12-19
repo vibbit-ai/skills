@@ -10,11 +10,15 @@
   "items": [
     {
       "source_video": {
-        "url": "https://example.com/replaced-video-with-source-speech.mp4"
+        "url": "https://example.com/replaced-video-with-source-speech.mp4",
+        "width": 1080,
+        "height": 1920
       },
       "target_languages": [
         "en"
       ]
     }
-  ]
+  ],
+  "user_request_context": "Dub the vertical video into English with captions. Preserve the brand name.",
+  "default_prompt": "Keep the brand name unchanged."
 }

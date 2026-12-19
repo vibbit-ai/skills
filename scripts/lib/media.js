@@ -105,6 +105,16 @@ async function trimAudioReference(source, output, duration) {
   }
 }
 
+// Use display orientation for phone videos stored as rotated landscape frames.
+function videoDimensions(streams) {
+  const video = streams?.find(s => s.codec_type === 'video' && !s.disposition?.attached_pic)
+  if (!video || !Number.isSafeInteger(video.width) || !Number.isSafeInteger(video.height)
+    || video.width <= 0 || video.height <= 0) return
+  const rotation = Number(video.side_data_list?.find(s => s.rotation != null)?.rotation ?? video.tags?.rotate ?? 0)
+  const { width, height } = video
+  return Math.abs(rotation) % 180 === 90 ? { width: height, height: width } : { width, height }
+}
+
 async function probeLocal(file, { profile, trimOutput } = {}) {
   if (profile !== undefined && !Object.hasOwn(probeProfiles, profile)) {
     throw new Error('Supported probe profiles: seedance-2.5-image, audio-reference')
@@ -127,6 +137,8 @@ async function probeLocal(file, { profile, trimOutput } = {}) {
   }
   const info = JSON.parse(stdout)
   const output = { file: source, bytes: stat.size, verified: true, format: info.format, streams: info.streams }
+  const dimensions = videoDimensions(info.streams)
+  if (dimensions) output.display_dimensions = dimensions
   if (trimOutput !== undefined) {
     const duration = audioDuration(output)
     if (duration > AUDIO_REFERENCE_MAX_SECONDS) return trimAudioReference(source, trimOutput, duration)
@@ -136,4 +148,4 @@ async function probeLocal(file, { profile, trimOutput } = {}) {
   return output
 }
 
-module.exports = { publicUrl, probeLocal, checkSeedanceImage, checkAudioReference }
+module.exports = { publicUrl, probeLocal, videoDimensions, checkSeedanceImage, checkAudioReference }
