@@ -40,7 +40,7 @@ A `role_id` describes a role; `digital_human_id` comes from an actual resource. 
 
 Record real input/output references and preserve generated/source/analysis_segment/reference/project artifact roles. Unsubmitted work has no task ID or success state. Method names and local stages are not server chat types, step IDs, or task types.
 
-Keep full creative text in the creative/project record. Do not add prompts, full media URLs, or scripts to the redacted client journal. Resume actual tasks/files from current records instead of replaying calls.
+Keep full creative text in the creative/project record. Do not copy prompts, full media URLs or scripts into task notes. Resume actual tasks and files from current records instead of replaying calls.
 
 ## Continuing and revising
 

@@ -1,9 +1,11 @@
 # Product library and creative inputs
 
-For browsing and reference-image selection, use the [product picker](../runtime/product-picker.md) when available. It preserves the real product workflow, account binding and full-detail validation; existing selected IDs continue directly.
+For browsing and user selection, prefer the [OAuth interactive component](../runtime/interactive-resources.md) attached to the existing business tool.
+
+For browsing and reference-image selection, list real products, read the selected detail, and let the user choose by name or ID; existing selected IDs continue directly.
 
 
-Query, select, parse, save, update and delete products, supplying real inputs for marketing images, videos and research. Use [API client](../runtime/api-client.md) for authentication; reuse the same account, environment and selected product.
+Query, select, parse, save, update and delete products, supplying real inputs for marketing images, videos and research. Use the connector as described in [connector](../runtime/connector.md); reuse the same workspace and selected product.
 
 ## Match the user's goal
 
@@ -21,15 +23,15 @@ Pages start at page=0. Use content, total_elements, total_pages, number and size
 
 ## Product categories
 
-`vibbit.js list_product_categories` returns the current category codes and Chinese and English labels. Use the current response for display. Follow the documented input fields for product listing, creation, and updates.
+`submit_task_data` with `task_type: "ECOM_PRODUCT_CATEGORIES"` and `input: {}` returns the current category codes and Chinese and English labels. Use the current response for display. Follow the documented input fields for product listing, creation, and updates.
 
 [Product categories](https://vibbit.apifox.cn/531603941e0)
 
 ## Linked product materials
 
-When preparing footage, reference images, or audio for a saved product, start with `list_product_materials`. Put `{"product_id":"100001"}` in an input JSON file with the actual product ID, then run `vibbit.js list_product_materials --input /absolute/path/product.json`. The synchronous list may be empty. Read [material detail](../api/material-queries.md) using the selected row's `material_id` to verify the variant and media use. If more assets are needed, look in the requested [collection or search by content](materials.md).
+When preparing footage, reference images, or audio for a saved product, start with the product material list. Call `submit_task_data` with `task_type: "ECOM_PRODUCT_MATERIAL_LIST"` and `{"product_id":"100001"}` using the actual product ID. The synchronous list may be empty. Read [material detail](../api/material-queries.md) using the selected row's `material_id` to verify the variant and media use. If more assets are needed, look in the requested [collection or search by content](materials.md).
 
-For an explicit link or unlink request, use `bind_product_material` or `unbind_product_material` with `{"product_id":"100001","material_id":"200001"}`, using actual string IDs. Binding uses an existing material in the same workspace and returns the existing relationship when repeated. Unlinking uses the material ID. A result of `removed: true` confirms the association is absent and the material remains in the library. Saving a product or adopting an asset for production does not change associations.
+For an explicit link or unlink request, use `submit_task_data` with `ECOM_PRODUCT_MATERIAL_ADD` or `ECOM_PRODUCT_MATERIAL_REMOVE` and `{"product_id":"100001","material_id":"200001"}`, using actual string IDs. Binding uses an existing material in the same workspace and returns the existing relationship when repeated. Unlinking uses the material ID. A result of `removed: true` confirms the association is absent and the material remains in the library. Saving a product or adopting an asset for production does not change associations.
 
 [List links](https://vibbit.apifox.cn/531594568e0) · [Bind](https://vibbit.apifox.cn/531596144e0) · [Unbind](https://vibbit.apifox.cn/531597222e0)
 
@@ -50,7 +52,7 @@ batch_create_products also accepts one parsed product. Select only documented in
 
 Retain real third-party IDs and source links. If platform exists but source does not, the same source identifier can supply source. Use the actual third_product_id; do not copy source_asin, error_code, product_profile, target_market or other parse/detail fields into the request. Customer market, image purpose and creative instructions belong to the current production context, not undocumented save fields.
 
-Match saved IDs to source identity, not array position. Read detail to resolve missing sources or duplicate names. Client item_summary counts succeeded, failed and unknown entries; result retains the raw response. Unmatched entries are not confirmed saves. For uncertain writes/timeouts, follow [task lifecycle](../runtime/task-lifecycle.md); never automatically repeat a save.
+Match saved IDs to source identity, not array position. Read detail to resolve missing sources or duplicate names. Inspect actual per-item statuses and retain the raw response; the MCP does not add CLI summary fields. Unmatched entries are not confirmed saves. For uncertain writes/timeouts, follow [task lifecycle](../runtime/task-lifecycle.md); never automatically repeat a save.
 
 ## Facts and reference images
 
@@ -62,7 +64,7 @@ Pass actual reference URLs to image/video generation. Merely mentioning a produc
 
 ## Updates, delivery and continuation
 
-Read and retain current detail, requested changes and documented writable values before updating. The CLI currently accepts name, price/currency, description and selling points. Omission/null/clearing semantics are not established; do not promise arbitrary lossless patches. Resolve behavior first when existing information may be lost. Target market, forbidden expressions and AI profiles are readable; frontend fields do not establish OpenAPI write support.
+Read and retain current detail, requested changes and documented writable values before updating. Use the documented writable fields: name, price/currency, description and selling points. Omission/null/clearing semantics are not established; do not promise arbitrary lossless patches. Resolve behavior first when existing information may be lost. Target market, forbidden expressions and AI profiles are readable; frontend fields do not establish OpenAPI write support.
 
 Present name, image, real ID, source and actual state. Background, claim, language or shot revisions reuse the product and adopted assets. Product saves, material links, saved marketing outputs and editable platform projects are separate operations. Current product commands do not attach generated media or create projects.
 

@@ -1,0 +1,45 @@
+{
+  "url": "https://example.com/interview.mp4",
+  "duration_seconds": 90,
+  "width": 1920,
+  "height": 1080,
+  "cuts": [
+    {
+      "start": 12,
+      "end": 24,
+      "reason": "问题与回答"
+    },
+    {
+      "start": 38,
+      "end": 52,
+      "reason": "反例"
+    },
+    {
+      "start": 70,
+      "end": 84,
+      "reason": "适用条件"
+    }
+  ],
+  "cues": [
+    {
+      "start": 12.5,
+      "end": 14,
+      "text": "怎么判断？"
+    },
+    {
+      "start": 15,
+      "end": 17,
+      "text": "先看原始记录。"
+    },
+    {
+      "start": 41,
+      "end": 45,
+      "text": "有一个例外。"
+    },
+    {
+      "start": 75,
+      "end": 78,
+      "text": "这只适用于第一种情况。"
+    }
+  ]
+}

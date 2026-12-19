@@ -16,7 +16,14 @@
       },
       "target_languages": [
         "en"
+      ],
+      "template_type": 0,
+      "template_configs": [
+        {
+          "template_id": "2099455559711567872"
+        }
       ]
     }
-  ]
+  ],
+  "user_request_context": "Dub this vertical video in English with captions and lip sync."
 }

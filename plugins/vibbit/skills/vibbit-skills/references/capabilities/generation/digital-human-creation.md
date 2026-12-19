@@ -1,11 +1,7 @@
-# Reusable digital human creation
+# 创建可复用数字人
 
-This route applies when the user explicitly wants a new reusable avatar or clone. Ordinary tryouts and talking-head generation should use existing resources.
+先区分三类需求。用户只想看数字人时，读[现有形象](../../resources/digital-humans.md)并展示真实候选。用既有形象打开口播编辑页时，按[口播会话](../../api/extended-operations.md)返回 session_url。已有音频要出片时走[数字人视频](../../api/digital_human_video.md)。
 
-With explicit authorization follow [avatar creation](../../api/extended-operations.md) and wait for review. Generating an avatar video does not create a new avatar ID. For creation through the website, preserve adopted copy, inputs, and the next step using [account continuation](../../runtime/account-continuation.md). Run `account_links`, open the returned `create_avatar` link, and ask the user to complete the website flow and reply “continue”. They supply the materials requested by the website directly; do not require training media to be uploaded to the agent first.
+仅在明确要求建立可复用分身时创建。核实形象与声音授权、名称和可访问的 MP4，先查询同名记录以避免重复创建。按[创建参数](../../api/extended-operations.md)使用 `submit_task_data` 提交一次 `DIGITAL_HUMAN_CREATE`。选择已有音色时核对来源和 ID，未选择时省略。保存原任务和幂等键。
 
-On return, query the avatar list again in the same account and region and compare real records with the earlier list. Adopt a uniquely matched requested name, or a single new candidate whose identity matches the user's intent. If several candidates or ambiguous identities remain, show names/covers for one selection. Bind `id + name + cover` from that record; do not ask the user to copy IDs or infer IDs from display positions.
-
-If no new avatar is available yet, say it has not appeared in the available list and provide the returned `avatars` management link to check creation/review progress. Absence does not prove failure or a specific waiting time. Website completion and OpenAPI availability require separate checks. Avoid indefinite polling; preserve progress and refresh after the user confirms availability. Continue independent script/storyboard work without substituting a public avatar for paid generation.
-
-Do not invent IDs, claim creation succeeded, call private web endpoints, or collect additional training material based on guessed duration/format requirements. Follow the requirements actually shown by the platform. See [digital human resources](../../resources/digital-humans.md).
+用 `get_task_status` 查询原任务。等待审核期间保留进度，可独立整理定稿或分镜。完成后用结果里的 digital_human_id 对照当前工作空间的形象列表，检查名称和封面。未查到时说明当前状态，保留回执待查。不能把未通过审核的形象当成可用资源，也不能改用其他人或自动重新提交。只有用户同时要求口播时才继续制作。

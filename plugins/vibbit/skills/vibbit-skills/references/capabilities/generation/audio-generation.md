@@ -26,7 +26,7 @@ Use real audio URLs in `reference_audio_urls`; existing material IDs in `referen
 
 Before upload or submission, check each sample, including a voice's `preview_url`. A reference needs 2–30 seconds and at most 15 MiB. Select up to three after deduplication, totaling at most 90 seconds and 45 MiB. For a voice preview over 30 seconds, [clip, verify, and upload the excerpt](../../api/generate_audio.md#prepare-a-platform-voice-preview) before using the returned URL. Choose a different sample when it is under 2 seconds. For other reachable URLs without metadata, leave duration and size pending service validation.
 
-Upload local reference audio with `upload_info --file` and pass its actual `object_url` in `reference_audio_urls`. Reuse suitable, accessible URLs directly. Optional image references use `reference_image_urls` and independent `@图片1` tokens. See [audio API](../../api/generate_audio.md) and [voices](../../resources/voices.md).
+Upload local reference audio with `request_upload_info` plus the local `upload.js` helper and pass its actual `object_url` in `reference_audio_urls`. Reuse suitable, accessible URLs directly. Optional image references use `reference_image_urls` and independent `@图片1` tokens. See [audio API](../../api/generate_audio.md) and [voices](../../resources/voices.md).
 
 ## Duration and segmentation
 

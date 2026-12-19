@@ -1,29 +1,26 @@
 # Troubleshooting
 
-Read error.kind, code, submission_id, task_id, request_id, state_file, and account_action. Explain impact/next step without keys, complete requests, stacks, or upload credentials.
+Read the error text a connector tool returns: the Vibbit business code, the HTTP status and the message. Explain the impact and next step without exposing keys, full requests or upload credentials.
 
 | Signal | Action |
 | --- | --- |
-| input/configuration, exit 2 | Correct local inputs/configuration |
-| authentication_required / HTTP/business 401 | Follow [authentication](authentication.md), then continue the original stage |
-| 403 | Check IP allowlists, permissions, ownership |
-| 1000 | Correct specific parameter/media issues while preserving intent |
-| 1001 / Invalid taskType | Check environment availability; do not try invented types |
-| 1006 / HTTP 429 | Reduce frequency; back off GET, do not automatically repeat POST |
-| 1007 | Use the pricing/credit-pack link in account_action and preserve successful work through [account continuation](account-continuation.md) |
-| 1008 | Check the specific quota; do not promise that buying credits resolves it |
-| 1200 | Verify ID/environment; missing tasks do not authorize replacements |
-| HTTP 200, business code not 200 | Business failure even with data |
-| POST timeout/disconnect/500 | May be accepted. Retain submission_id/journal and resume. Without task_id, investigate the original operation rather than changing IDs to resubmit |
-| cannot_resume without task_id | Keep the original directory. submission_id locates a local journal, not an undocumented server recovery endpoint |
-| journal, exit 4 | Journal persistence failed after a request. Preserve returned submission_id, task_id, request_id, and path. Use status/wait directly for an available task_id; a file error does not mean nothing was submitted |
-| Same submission_id / state conflicts with another request | Preserve the original journal. Use a new ID only for an intentionally new operation, never overwrite to bypass deduplication |
-| FAILED | Report available cause/IDs; do not claim a refund |
-| INSUFFICIENT_POINTS | Terminal failure: stop polling, retain record, resolve balance |
-| COMPLETED without result / unknown status | Preserve ID and investigate through GET/support |
+| Authorization needed, HTTP 401 | The user must authorize the connector again. See [connector](connector.md), then continue the original step |
+| HTTP 403 | The account or workspace is not allowed to do this, or the task belongs to someone else. Do not retry with other settings |
+| Code 1000 | Fix the specific parameter or media problem and keep the user's intent |
+| Code 1001 or an invalid task type | The task type is not available here; do not try invented types |
+| Code 1006 or HTTP 429 | Slow down. Back off on reads; never repeat a submission automatically |
+| Code 1007 | Credits are insufficient. Keep finished results, tell the user to add credits, and continue the unfinished step afterward |
+| Code 1008 | Check the specific quota; buying credits may not resolve it |
+| Code 1200 | Verify the ID and the workspace; a missing task does not authorize a replacement |
+| Business code is not 200 | A failure, even if some data came back |
+| Timeout or server error on a submission | It may have been accepted. Do not resubmit; say the outcome is uncertain and check the next related read |
+| `COMPLETED` without a result, or an unknown status | Keep the IDs and report a problem; do not guess |
+| `FAILED` | Report the real cause and IDs; do not claim a refund |
+| `INSUFFICIENT_POINTS` | Terminal: stop polling, keep the record and let the user resolve the balance |
+| The tool is not offered by the host | The connector is not connected or loaded. See [connector](connector.md) |
 
-Subtitle removal can damage scene details. Compare source/output; retain the original and ID when quality fails. Do not automatically incur another charge.
+Subtitle removal can damage scene details. Compare the source and the output; keep the original and its ID when quality fails, and do not automatically pay for another attempt.
 
-Example: "The task is still processing. I saved its ID so we can continue checking." For uncertainty: "I saved the request record and will verify acceptance before creating another task."
+Example: "The task is still processing. I kept its ID so we can keep checking." For uncertainty: "The request may have been accepted. I will not send it again until I have checked."
 
-[Recovery](task-lifecycle.md) · [Capabilities](capability-discovery.md)
+[Task lifecycle](task-lifecycle.md) · [Connector](connector.md)

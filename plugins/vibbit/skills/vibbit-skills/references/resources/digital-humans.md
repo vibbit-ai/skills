@@ -1,6 +1,8 @@
 # Digital humans
 
-In this plugin, use the [interactive picker](../runtime/avatar-picker.md) for browsing or selection when the host exposes `vibbit_show_avatar_picker`. It preserves the complete query in a private local snapshot and resolves the returned ID against that record. The rules below still apply; use the complete text/file fallback when the card is unavailable.
+For browsing and user selection, prefer the [OAuth interactive component](../runtime/interactive-resources.md) attached to the existing business tool.
+
+Browse and choose avatars from the listed results, showing names and covers and letting the user pick by name or ID. Keep the full list and match the chosen ID against it.
 
 Use [list_digital_humans](../api/list_digital_humans.md) to query accessible resources. Preserve actual IDs, names, avatar/voice fields, covers, and any status returned; do not invent missing properties or an independent voice ID from a voice label.
 
@@ -14,7 +16,7 @@ The public contract has no creation timestamp, sorting, or pagination parameters
 
 Bind the selection directly to the original record's `id + name + cover`. Display numbers belong to that displayed list, never to the API; do not reuse number mappings after reordering. Before submission, check `digital_human_id` against the selected record once, using the exact string instead of manually reconstructing a mapping. A unique match or existing permission to choose needs no repeated confirmation.
 
-Use `result` for the full catalog; `previews[]` includes only entries with usable covers. Before displaying covers, follow [image previews](../runtime/media-preview.md). Match each preview by `resource_id`; card image `src` must use its `preview_url`. If only raw records are available, convert each cover with `preview_url --url` first. Never embed or fall back to a direct URL from the specified OSS origin. Keep `result[].cover` as the source record. Do not download every cover just to list resources. The `avatar` field is not necessarily an image URL.
+Decode the actual task_result.result for the full catalog. Before displaying covers, follow [image previews](../runtime/media-preview.md) and convert each real cover URL locally. The OAuth MCP does not add previews[] or a preview_url command. Never embed or fall back to a direct URL from the specified OSS origin. Keep `result[].cover` as the source record. Do not download every cover just to list resources. The `avatar` field is not necessarily an image URL.
 
 A valid complete ID supplied by the user can be used directly. A uniquely matched name can be selected; resolve duplicates when they affect the choice. Preserve 64-bit IDs as strings. Use real resource previews when available.
 

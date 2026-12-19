@@ -6,14 +6,14 @@ Task type: `REDDIT_REVIEW_SEARCH`. Mode: `sync`; actual behavior and account acc
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
 | `query` | string | Yes |
 | `limit` | integer | No |
 
-Optional `limit` accepts integers from 1 to 5 and defaults to 5. Do not repeat paid requests to inflate sample size.
+Use limit=5 unless the user requests fewer results. Do not repeat paid queries to inflate sample size.
 
 Replace example URLs/IDs with real accessible assets and resources before submitting.
 
@@ -26,13 +26,9 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" reddit_reviews --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" reddit_reviews --input /absolute/path/request.json
-~~~
+Call the connector tool `submit_task_data` with `task_type: "REDDIT_REVIEW_SEARCH"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
 
 Keep links to the actual discussions. Separate quoted opinions from your interpretation and do not claim small samples represent the whole market.
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)

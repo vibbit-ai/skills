@@ -8,9 +8,9 @@ Task type: `SEEDANCE_VIDEO_GENERATION`. Mode: `async`; actual behavior and accou
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
-Construct requests under [paid video settings](../capabilities/generation/video-generation.md#paid-video-settings): explicitly send `resolution: "720p"` when unspecified, without inheriting 1080p/4k from source media or old requests. The client still requires `model` and `resolution`; this is an execution rule, not server-side automatic defaulting.
+Construct requests under [paid video settings](../capabilities/generation/video-generation.md#paid-video-settings): explicitly send `resolution: "720p"` when unspecified, without inheriting 1080p/4k from source media or old requests. Provide `model` and `resolution` explicitly as an execution rule; the MCP does not run the old CLI validator or apply its defaults.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -43,16 +43,12 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" seedance --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" seedance --input /absolute/path/request.json
-~~~
-
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
+Call the connector tool `submit_task_data` with `task_type: "SEEDANCE_VIDEO_GENERATION"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
 
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
 
 ## Models and cross-field constraints
 
@@ -81,10 +77,10 @@ The model guide requires adaptive for true 2.5 first/last-frame mode; the Vibbit
 - 2.5 audio: wav/mp3, each at most 15 MB, each 2-30 seconds, total at most 30 seconds.
 - 2.0 reference video: each 2-15 seconds, total at most 15 seconds, each below 50 MB. Audio: each 2-15 seconds, total below 15 seconds, each below 15 MB. Images: each below 30 MB.
 
-The CLI checks static fields, URL syntax and counts. Before generation, use [local reference checks](../runtime/media-inputs.md#seedance-25-product-reference-checks) with probe --profile seedance-2.5-image. Fix measured violations before submission.
+Check static fields, public URL syntax, mutually exclusive modes and counts before calling the generic MCP task tool. Before generation, use [local reference checks](../runtime/media-inputs.md#seedance-25-product-reference-checks) with probe --profile seedance-2.5-image. Fix measured violations before submission.
 
-Deliver the completed `video_url`. The result retains prompt, model, resolution, and reference URLs for review. Input references stay separate from the video artifact. The reported `duration_seconds` may fall back to the request value, including `-1` for automatic duration. Measure the media itself when exact timing matters. Poll at least five seconds apart. [Task results](https://vibbit.apifox.cn/514580841e0)
+Deliver the completed `video_url`. Keep the submitted prompt, model, resolution and references in your task notes. The MCP does not add request-derived result metadata. Input references stay separate from the video artifact; duration -1 in a request is not measured duration. Measure the media itself when exact timing matters. Poll at least five seconds apart. [Task results](https://vibbit.apifox.cn/514580841e0)
 
 [2.5 guide](../models/seedance-2.5/overview.md) · [2.0 differences](../models/seedance-2.0.md) · Examples: [text](../../examples/seedance-text.json), [references](../../examples/seedance-reference.json), [editing](../../examples/seedance-edit.json), [frames](../../examples/seedance-frames.json).
 
-Seedance outputs are registered automatically by the service. Completed responses expose `material_archive.mode=server_automatic` and `import_required=false`. Never reimport because a material ID is absent; retain the task/URL and query existing materials when an association is needed. Verify names, groups and analysis independently. A new locally composed file is a separate output under [material rules](../resources/materials.md).
+Seedance outputs are registered automatically by the service. The old CLI added material_archive/import_required metadata; the OAuth MCP returns raw task data without those fields. Never reimport because a material ID is absent; retain the task/URL and query existing materials when an association is needed. Verify names, groups and analysis independently. A new locally composed file is a separate output under [material rules](../resources/materials.md).

@@ -1,6 +1,6 @@
 # Vibbit 标准 Skill + MCP 组合包
 
-版本：`2.22.0`，包含标准 Skill、生产 MCP 和 Codex、WorkBuddy、Claude Code、OpenClaw 安装器。生产 MCP 为 `https://mcp.vibbit.cn/mcp`。业务脚本沿用正式 Skill 2.18.6。通过 GitHub 仓库 `vibbit-ai/skills` 的 Release 分发，无需 npm 账号。
+版本：`2.23.0`，包含标准 Skill、生产 MCP 和 Codex、WorkBuddy、Claude Code、OpenClaw 安装器。生产 MCP 为 `https://mcp.vibbit.cn/mcp`。在线业务统一使用客户端管理的 MCP OAuth。通过 GitHub 仓库 `vibbit-ai/skills` 的 Release 分发，无需 npm 账号。
 
 ## 安装
 
@@ -11,16 +11,16 @@
 Codex：
 
 ```bash
-npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.22.0/vibbit-ai-plugin-installer-2.22.0.tgz vibbit-install --host codex --restart
+npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.23.0/vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install --host codex --restart
 ```
 
 WorkBuddy：
 
 ```bash
-npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.22.0/vibbit-ai-plugin-installer-2.22.0.tgz vibbit-install --host workbuddy --restart
+npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.23.0/vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install --host workbuddy --restart
 ```
 
-同包还支持 `--host claude` 和 `--host openclaw`，省略 `--host` 自动识别，`--host all` 要求四端都存在。以上命令固定使用 2.22.0；加 `--update-channel stable` 才跟随之后的稳定版。不会从 npm registry 查找 `@vibbit-ai/plugin-installer`。
+同包还支持 `--host claude` 和 `--host openclaw`，省略 `--host` 自动识别，`--host all` 要求四端都存在。以上命令固定使用 2.23.0；加 `--update-channel stable` 才跟随之后的稳定版。不会从 npm registry 查找 `@vibbit-ai/plugin-installer`。
 
 完整解压 ZIP 后，自动识别已安装的客户端：
 
@@ -37,7 +37,7 @@ node install.cjs install
 也可使用同次构建的本地 npm 包，不需要先发布到 npm：
 
 ```bash
-npx --offline --yes --package ./vibbit-ai-plugin-installer-2.22.0.tgz vibbit-install install
+npx --offline --yes --package ./vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install install
 ```
 
 插件 ID：`vibbit@vibbit-local`；Skill：`vibbit-skills`。旧测试插件 `vibbit-test` 是另一插件，本安装器不会删除它或其他独立 Skill。测试时明确使用 `vibbit` 插件内的 Skill，并以实际加载路径定位脚本。
@@ -46,7 +46,7 @@ npx --offline --yes --package ./vibbit-ai-plugin-installer-2.22.0.tgz vibbit-ins
 
 完整插件包含数字人、素材与商品选择的 Skill 适配。素材可预览图片、视频、音频，视频详情沿用“素材信息 / 镜头拆分”两个 Tab，镜头内展示已有转录与内容分析；商品可查看详情并显式选择参考图。浏览、预览与选择均不会自行启动生成或素材分析。
 
-业务读取和账号凭据由本地 Skill 管理，公共 MCP 只展示白名单字段；选择与翻页保留精确 ID 和当前账号绑定。只在宿主发现相应 MCP 工具时使用交互组件；远端服务尚未提供该工具时沿用完整的文字／文件工作流。安装插件不会部署远端 MCP 服务。
+业务请求通过生产 MCP 完成。选择器绑定实际查询结果，客户端无法展示交互卡片时，使用同一连接返回的文字、文件和媒体供用户确认。安装成功后仍需在客户端完成授权。
 
 ## 不同客户端的生效方式
 
@@ -81,25 +81,18 @@ GitHub 短命令 `npx -y vibbit-ai/skills install` 安装的插件默认跟随�
 
 高级路径参数：`--codex-cli FILE`、`--workbuddy-cli FILE`、`--workbuddy-config DIR`、`--store DIR`。已有明确运行时地址时可用 `--codex-socket FILE` 或 `--workbuddy-url http://127.0.0.1:PORT`；不会把任意远程地址当作本机刷新接口。所有客户端完成安装后才安排重启，独立后台助手会写入重启回执。
 
-## 最快测试卡片
+## 首次使用与升级
 
-在新会话发送：
+1. 打开客户端中已安装插件的 MCP 连接，按提示信任并授权 Vibbit。保留原服务器标识 `vibbit-avatar-picker`，它承载全部在线业务。确认地址为 `https://mcp.vibbit.cn/mcp`，选择国内站账号和工作空间。客户端负责 OAuth 登录和续期。
+2. 首次验证可说「列出我素材库里的第一条素材，不要上传或生成」。连接成功且返回空列表也表示读请求已完成。若未连接、授权回调不受支持或缺少业务工具，重新加载插件并检查客户端的远程 MCP OAuth 支持。安装检查只核对文件和配置。
+3. 插件不读取或删除旧版密钥，原登录不会自动迁移。切换工作空间后重新核实素材与任务，写入状态不明时先查原回执。请勿在对话中填写任何密钥或令牌。只做分镜和本地校验时无需登录。
 
-> 使用 vibbit 插件内的 vibbit-skills，只测试内嵌数字人选人卡片。用两个明确标为演示的虚构人物展示卡片，不查询真实账号、不生成视频；我确认后只回报选中的 ID。
+## 适用范围
 
-这项测试不需要业务 API Key。成功标准是会话内出现可交互卡片，选择并确认后对话收到正确 ID；工具 JSON、普通列表或独立网页不能代替内嵌卡片。部分宿主需要在确认后发送“继续”来处理回传上下文。
-
-真实账号测试可发送：
-
-> 使用 vibbit 插件内的 vibbit-skills，查询我的国内站数字人，用带封面的卡片让我选择，暂不生成视频。
-
-## 环境与账号
-
-- 本包只声明生产 MCP：`https://mcp.vibbit.cn/mcp`。测试入口 `https://demo.mcp.vibbit.cn/mcp` 不启用，也不自动回退。
-- 业务 API 保留标准 Skill 的双站点：国内 `https://openapi.vibbit.cn/openapi/v1`、国际 `https://openapi.vibbit.ai/openapi/v1`。
-- 复用用户已选站点；全新未配置账号沿用标准版的国际站默认值。中文聊天不自动切换国内站，使用国内账号时明确说明或指定 `--region cn`。
-- 实际查询和生成使用正式业务凭据；MCP 展示服务不接收业务 Key。包内不包含任何账号凭据。
-- 插件内 Skill 通过完整插件升级，不执行独立 `npx skills add` / `skills update` 来覆盖插件内容。
+- 此版本仅连接国内站。国际站账号、积分和素材不能自动迁移。依赖国际站的用户请在升级前确认工作空间，或使用独立 Skill 的对应站点。
+- 主动查询原任务进度，插件不配置 Webhook。单独翻译询价、翻译后的 SRT 文件下载和画布数字节点查询取决于客户端实际提供的工具。
+- 需要客户端支持远程 MCP 和 OAuth。信任服务器、完成登录、成功调用工具与渲染组件是不同步骤。不要把安装成功当成授权完成。
+- 云任务及账号查询均经 OAuth 工具。签名上传由本地助手按临时存储指令传输文件。插件更新从 GitHub 取回完整发行包，独立 Skill 与市场包分别更新。
 
 ## 包结构与验证范围
 

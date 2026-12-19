@@ -2,6 +2,8 @@
 
 Read this to locate a module or explain capability boundaries. A listed module does not imply every platform feature is publicly available.
 
+For speaker transcripts, standalone SRT tasks, voice references, avatars and media intake, see [specialized operations](api/extended-operations.md). For ad openings, clips, bilingual captions or previous video settings see [local edits](workflows/local-edits.md).
+
 ## Creative methods
 
 Use creative methods when content needs design. Direct generation, processing, resource queries, and task recovery use their own capabilities. Records are local conventions, not platform APIs.
@@ -104,10 +106,8 @@ Official engine skills are separate dependencies. Select one engine and actual p
 
 Authentication, media, task recovery, local planning/rendering, limits, and troubleshooting.
 
-- [Vibbit API client](runtime/api-client.md)
+- [Connector tools and authorization](runtime/connector.md)
 - [External source data, candidate selection, and execution scope](runtime/external-content.md)
-- [Authentication and environment](runtime/authentication.md)
-- [Capabilities and execution conditions](runtime/capability-discovery.md)
 - [External rendering dependencies](runtime/external-render-dependencies.md)
 - [Limits, credits, and batches](runtime/limits-and-credits.md)
 - [Local production planning and reuse](runtime/local-production.md)

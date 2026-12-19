@@ -58,7 +58,7 @@ Store batches under `batches/<id>/` with `version: 1`, a local `batch_id`, the u
 - `template_ref`, `talent_ref`, and optional `scene_ref`, pinned by `id + revision`.
 - `product`: actual product ID/account scope when available, this variant's fact snapshot/file, and adopted images; not the original product hard-coded in a template.
 - Local `status`: `planned / needs_input / submitted / running / completed / failed / unknown`, updated only from actual evidence.
-- Prepared script/request paths, task journals, actual task IDs, results, and review records as they become available. For multi-step videos, record each operation; a local item ID is not a server ID.
+- Prepared script/request paths, actual task IDs, results, and review records as they become available. For multi-step videos, record each operation; a local item ID is not a server ID.
 
 Batch file paths are also library-root-relative; paths inside referenced project/run/receipt records retain their original conventions. Only selected pairings enter items. The total does not authorize extra shots, languages, or retries. Each item pins reference roles, prompt, and product evidence. Template/talent/scene revisions affect new runs or relevant items. Complex production references existing project/run/receipt records instead of duplicating adopted copy.
 

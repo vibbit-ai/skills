@@ -14,7 +14,7 @@ Use to assemble library footage, learn a reference edit, save/reuse a viral-styl
 
 For a new editing style, suggest one finished video the customer likes. Do not ask again for an existing reference or make references mandatory. Without one, design from the brief. Customer media, templates and task records stay in private storage outside the Skill.
 
-Reuse [authentication](../runtime/authentication.md) before actual API operations; planning/local record maintenance needs no key. Before paid intermediates, check that cloud composition can express required source ranges, placement, original sound, separate audio and captions. Follow the public [composition contract](../capabilities/processing/media-composition.md); website-only editing, TTS and timeline endpoints are not public OpenAPI. Preserve exact missing requirements and continue independent preparation without silently rendering locally, dropping original speech or changing presentation.
+Use the authorized connector for actual API operations; planning and local record maintenance need no connector. Before paid intermediates, check that cloud composition can express required source ranges, placement, original sound, separate audio and captions. Follow the public [composition contract](../capabilities/processing/media-composition.md); website-only editing, TTS and timeline endpoints are not public OpenAPI. Preserve exact missing requirements and continue independent preparation without silently rendering locally, dropping original speech or changing presentation.
 
 ## Reference edit to reusable template
 
@@ -24,7 +24,7 @@ Reuse [authentication](../runtime/authentication.md) before actual API operation
 4. **Save the template.** Use the [creative library](creative-library.md) and [editing records](../contracts/semantic-mixcut.md), keeping `kind=script_template` with new `payload.editing` rules. For an authorized save, persist the revision, update/read back the index, and report its name, ID, revision, location and completeness. Analysis-only requests do not automatically authorize long-term saving. A user's “viral” label is not verified performance data.
 5. **Make substitutions explicit.** Product facts, person, language, material pool and actual speech come from the new job. Store relationships such as “show the demonstration while explaining the benefit; cut after the action finishes.” Keep reference seconds as evidence, not new speech/caption timing. Preserve explicitly fixed rhythms separately. An editing template is distinct from a cloud typography/layout template and does not create a server template_id or editable project.
 
-Use the existing CLI: save the real video_url and `sub_tasks:["hot","transition","asr"]` in a request, then run `vibbit.js breakdown --input REQUEST.json`. Existing tasks resume through their original journals.
+Call `submit_task_data` with `task_type: "VIDEO_BREAKDOWN"` and `{"video_url": "...", "sub_tasks": ["hot","transition","asr"]}` using the real video URL. Read an existing task again with `get_task_status`.
 
 ## Plan speech and picture separately
 
@@ -64,16 +64,15 @@ Finalize timing from adopted audio, separating reference time, estimates and rea
 ```bash
 node "$VIBBIT_SKILL_DIR/scripts/mixcut.js" check --input /absolute/path/mixcut-plan.json
 node "$VIBBIT_SKILL_DIR/scripts/mixcut.js" compile --input /absolute/path/mixcut-plan.json --template /absolute/path/packing-template.json > /absolute/path/compose-request.json
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" compose --input /absolute/path/compose-request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" compose --input /absolute/path/compose-request.json --state /absolute/path/compose-task.json
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" resume --state /absolute/path/compose-task.json
 ```
 
-The compiler maps a checked plan to `packing_origin` and the resolved template, preserving source ranges, timeline positions, clip gains and ordinary captions. Supply a template with an explicit canvas. Put BGM, cover and end frames in the plan. Compilation rejects a global original volume and scrolling captions because they alter clip gain or timing. Use dry-run before submission and inspect actual output afterward. For adopted narration and a selected voice, prepare the real audio through [the audio workflow](audio-content.md).
+Check the compiled request, then call `submit_task_data` with `task_type: "MEDIA_PRODUCTION"` and the contents of `compose-request.json` as `input`. Poll the returned `task_id` with `get_task_status`.
+
+The compiler maps a checked plan to `packing_origin` and the resolved template, preserving source ranges, timeline positions, clip gains and ordinary captions. Supply a template with an explicit canvas. Put BGM, cover and end frames in the plan. Compilation rejects a global original volume and scrolling captions because they alter clip gain or timing. Review the compiled request before submission and inspect the actual output afterward. For adopted narration and a selected voice, prepare the real audio through [the audio workflow](audio-content.md).
 
 When essential track support is missing, preserve the plan/media and identify the precise gap and available deliverables. Do not submit an approximation that loses original sound or doubles speech, or switch to private website endpoints. Local JSON calculations and template files do not require local rendering. Honor an explicit local route through [production paths](hybrid-video.md), retaining the same audiovisual intent.
 
-Resume the original cloud journal through completion. Inspect the final video for semantic fit, original speech continuity, avatar sync, B-roll cuts, captions, levels, black frames and duplicate voices. Task completion is not quality acceptance. Archive adopted versions through [material reuse](../resources/materials.md) without reimporting already registered media.
+Follow the original task through completion with `get_task_status`. Inspect the final video for semantic fit, original speech continuity, avatar sync, B-roll cuts, captions, levels, black frames and duplicate voices. Task completion is not quality acceptance. Archive adopted versions through [material reuse](../resources/materials.md) without reimporting already registered media.
 
 For requested Jianying drafts, check the actual composition receipt for a valid Job ID and use [desktop draft handoff](jianying-draft.md). Retain the adopted output and plan when an ID is unavailable. Track the template, cloud output and local draft separately.
 

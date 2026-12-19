@@ -8,7 +8,7 @@ Generate speech, BGM, sound effects or a combined audio track through text_promp
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -35,16 +35,12 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" generate_audio --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" generate_audio --input /absolute/path/request.json
-~~~
-
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
+Call the connector tool `submit_task_data` with `task_type: "AI_GENERATE_AUDIO"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
 
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
 
 ## Voice, music, effects, and controls
 
@@ -64,7 +60,7 @@ Optional values are not automatically filled by the CLI. Omit unused reference a
 
 ## Audio reference requirements
 
-After `upload_info --file`, put the actual `object_url` in `reference_audio_urls`. Reuse accessible URLs that meet the input limits. Material-library registration is optional. Replace the example URL with a real one:
+After `request_upload_info` plus the local `upload.js` helper, put the actual `object_url` in `reference_audio_urls`. Reuse accessible URLs that meet the input limits. Material-library registration is optional. Replace the example URL with a real one:
 
 ~~~json
 {
@@ -89,23 +85,23 @@ For example, an ID resolves to audio A and the URL array contains A's URL follow
 Use an existing `ffprobe` to check for a local file's audio stream, duration, and size before upload.
 
 ~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" probe --file /absolute/path/voice-reference.mp3 --profile audio-reference
+node "$VIBBIT_SKILL_DIR/scripts/probe.js" --file /absolute/path/voice-reference.mp3 --profile audio-reference
 ~~~
 
 If the sample is too large, check a separately compressed copy or choose a different sample. Check actual media metadata for remote samples, including `preview_url`. Leave an unknown duration or size pending service validation.
 
-The CLI checks URL syntax, ID types, and numeric ranges, and rejects more than three distinct audio URLs. It preserves the reference arrays and prompt text. The server resolves materials, deduplicates across IDs and URLs, and validates final counts, tokens, reachability, duration, and size. A local path, object URL, or voice ID is not a library material ID. Prompt-only generation can proceed without references.
+Before calling `submit_task_data`, check URL syntax, exact IDs, and documented numeric ranges. Use at most three distinct audio URLs and preserve reference order and prompt text. The server resolves materials, deduplicates across IDs and URLs, and validates final counts, tokens, reachability, duration, and size. A local path, object URL, or voice ID is not a library material ID. Prompt-only generation can proceed without references.
 
 For voice-only, specify no music/effects; for music, specify whether vocals are wanted; for an effect, specify its source/action/duration. Do not add sounds merely to exercise the API.
 
-Preserve task_id/journal, query to completion, and inspect the actual audio/metadata. Pass an accessible resulting audio_url directly to [digital-human video](digital_human_video.md); no download/reupload is needed. See [audio capability](../capabilities/generation/audio-generation.md) and [voices](../resources/voices.md).
+Keep the task_id, read it to completion, and inspect the actual audio/metadata. Pass an accessible resulting audio_url directly to [digital-human video](digital_human_video.md); no download/reupload is needed. See [audio capability](../capabilities/generation/audio-generation.md) and [voices](../resources/voices.md).
 
 ### Prepare a platform voice preview
 
 Reuse a verified, accessible `preview_url` when it meets the limits. Clip any preview over 30 seconds before submitting generation. Use the host's available media access to save the selected preview to a task-local file. When duration is unknown and a local copy is available, use the same command to inspect it and clip it if needed.
 
 ~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" probe --file /absolute/path/voice-preview.mp3 --profile audio-reference --trim-output /absolute/path/voice-reference.wav
+node "$VIBBIT_SKILL_DIR/scripts/probe.js" --file /absolute/path/voice-preview.mp3 --profile audio-reference --trim-output /absolute/path/voice-reference.wav
 ~~~
 
 Use an existing `ffprobe` installation and `ffmpeg` for clipping. For an overlong sample, the command saves and checks a separate WAV containing the first 30 seconds. On `trimmed: true`, upload the returned `file` through [media upload](upload_info.md) and put its actual `object_url` in the same `reference_audio_urls` position. On `trimmed: false`, reuse the accessible original URL. If clipping or verification is unavailable, use a verified shorter sample of the same voice or explain what is missing and request a suitable sample.

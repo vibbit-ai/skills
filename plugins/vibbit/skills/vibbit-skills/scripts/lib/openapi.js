@@ -1,6 +1,6 @@
 'use strict'
 
-const { VibbitError } = require('./client')
+const { VibbitError } = require('./upload')
 const { long, validateTargets, validateFile } = require('./translation')
 
 function check(valid, message) {

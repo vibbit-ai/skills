@@ -4,7 +4,7 @@ Use for a Jianying draft, continued editing in Jianying, or opening/installing t
 
 ## Establish the real Job ID
 
-Take a candidate Job ID from the actual composition receipt or from the user. Preserve its string value, source, and associated output version for desktop validation. The CLI retains `job_id` when composition returns it. The timing and export coverage of production responses still need integration verification. [Composition contract](../api/compose.md)
+Take a candidate Job ID from the actual composition receipt or from the user. Preserve its string value, source, and associated output version for desktop validation. Retain the actual `job_id` from the composition result or private task note. Never substitute a task ID for it. The timing and export coverage of production responses still need integration verification. [Composition contract](../api/compose.md)
 
 If the original task completes without a valid Job ID, mark draft export as blocked. Keep the output, OpenAPI task_id, adopted assets and production records for recovery. A verified official work page containing this exact output and a Save to Jianying entry can provide a manual route.
 

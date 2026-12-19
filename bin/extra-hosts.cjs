@@ -53,7 +53,7 @@ function prepareBundle(source, store, version, common) {
     if (fs.existsSync(path.join(source, 'update-source.json'))) fs.copyFileSync(path.join(source, 'update-source.json'), path.join(temp, 'update-source.json'))
     common.writeJson(path.join(temp, '.claude-plugin', 'plugin.json'), {
       name: pluginId, version,
-      description: 'Vibbit content creation Skill with an interactive digital-human picker',
+      description: 'Vibbit video generation, translation and editing through MCP OAuth',
       author: { name: 'Vibbit' }, skills: './skills/', mcpServers: './.mcp.json',
     })
     common.writeJson(path.join(temp, '.claude-plugin', 'marketplace.json'), {

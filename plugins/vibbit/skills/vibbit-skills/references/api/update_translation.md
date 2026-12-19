@@ -8,19 +8,20 @@ Requires real review context. Saves text only and clears previous audio/render c
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
+| `task_id` | string (`task-` plus digits) | Yes |
 | `sub_task_id` | id | Yes |
 | `target_language` | string | Yes |
 | `segments` | objects | Yes |
-| `confirmed` | boolean | No |
 
 Replace example URLs/IDs with real accessible assets and resources before submitting.
 
 ~~~json
 {
+  "task_id": "task-2100065567327711231",
   "sub_task_id": "2100065567327711232",
   "target_language": "en",
   "segments": [
@@ -35,16 +36,13 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_translation --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_translation --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/request.json
-~~~
+Call the Vibbit connector tool `update_video_translation` with the fields above. Its result is returned directly; there is no local client, request file or journal.
 
-Method: `PUT /openapi/v1/tasks/{taskId}/translation`. Send the operation body directly, without task_type/input_info wrappers.
+Use the connector arguments directly without an input_info wrapper.
 
 
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
 
 ## Review requirements
 
@@ -54,6 +52,6 @@ Example IDs are placeholders. Parent IDs must be complete task-<digits>; sub_tas
 
 segments must contain 1-1000 objects with from >= 0, to > from (seconds), and nonempty translated_text. Optional fields: id (stable ASR segment ID), source_text, confidence, speaker_id, confirmed, audio_url, audio_duration, over_duration, audio_group_id, audio_fingerprint, lip_sync, lip_sync_video_url. Historical lip_sync_video_url is not a delivered-media replacement field. Provide only real existing values; do not invent confidence/speakers or add historical audio fields unnecessarily.
 
-Saving clears old audio, group/fingerprint, and render checkpoints. Top-level confirmed is compatibility-only: service saves false and client rejects true. Segment confirmed does not approve review. This operation neither starts rendering nor changes templates.
+Saving clears old audio, group/fingerprint, and render checkpoints. The MCP tool does not accept a top-level `confirmed` field. Segment confirmed does not approve review. This operation neither starts rendering nor changes templates.
 
-Each mutation has a separate new journal. Uncertain PUT responses must not be replayed; resume queries the parent without proving the edit succeeded. Verify actual task state. After a definite save, query review/phase again before [storyboard approval](confirm_translation.md). See [translation inputs](translate_video.md).
+Uncertain write responses must not be replayed; reading the parent does not prove the edit succeeded. Verify actual task state. After a definite save, query review/phase again before [storyboard approval](confirm_translation.md). See [translation inputs](translate_video.md).

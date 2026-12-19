@@ -43,6 +43,6 @@ plan_valid only reports basic consistency of supplied data and lists required_cl
 
 ## Cloud handoff and versions
 
-Construct supported packing_origin and video_packing_template separately, preserving official field casing. Check required_cloud_features against actual fields or applicable validated requests, retaining the evidence and scope. A valid local plan does not establish cloud executability. Dry-run, submit compose within the existing scope, and query the original journal until actual media is available.
+Construct supported packing_origin and video_packing_template separately, preserving official field casing. Check required_cloud_features against actual fields or applicable validated requests, retaining the evidence and scope. A valid local plan does not establish cloud executability. Review the request, submit compose within the existing scope, and read the original task until actual media is available.
 
 Retain template revision, adopted script/speech, media/segments, source/final times, observation evidence, cloud request and task/render references. Preserve durable IDs and recoverable sources; URLs can refresh. A B-roll change does not invalidate unchanged audio; a voice change affects captions, lip sync and downstream placement. Save reusable template revisions separately from production instances.

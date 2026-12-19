@@ -8,7 +8,7 @@ Default to gpt-image-2.5-sunburst at 1024x1024. Pass an ordered reference_image_
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -29,35 +29,25 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --input /absolute/path/request.json
-~~~
-
-The client sends a native object in `input_info.input`. Do not change encoding and automatically resubmit after an error.
+Call the connector tool `submit_task_data` with `task_type: "AIGC_IMAGE_GENERATION"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
 
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
 
 ## Defaults and supported inputs
 
-Use gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst or gemini-2.5-flash-image. Omit size for Gemini.
+The API requires prompt/model/size. Send model `gpt-image-2.5-sunburst` and size `1024x1024` when the user gave none, preserving explicit choices. Models: gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst. Reject empty or unsupported values and unknown fields.
 
 Verify dimensions and the rendered result before delivery.
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --prompt 'A blue ceramic cup on a white background' --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --input /absolute/path/image.json --wait
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" gen_image --prompt 'Edit the reference background' --ref-url 'https://example.com/reference.png' --dry-run
-~~~
+For an edit with one reference, send `reference_image_urls` with a single URL.
 
-Choose JSON input or inline fields, without mixing overrides. --ref-url maps to a one-element reference_image_urls array. No --allow-legacy is required.
-
-Query the returned task ID using GET. Client polling starts conservatively at 5 seconds with a 50-second wait; no image-specific rate is documented. At completion parse the JSON string task_result.result and extract image_url. Resume timeouts without resubmitting.
+Query the returned task ID with `get_task_status`, at least 5 seconds apart; no image-specific rate is documented. At completion parse the JSON string task_result.result and extract image_url. Resume timeouts without resubmitting.
 
 Output count, quality, transparency toggles, masks, and exact pricing parameters are not defined. Check the actual image and metadata.
 
 [Image capability](../capabilities/generation/image-generation.md) · [GPT Image guide](../models/gpt-image.md) · [Result reference](https://vibbit.apifox.cn/517413731e0).
 
-See [image archiving](../runtime/image-archiving.md) for completed output `image_archive` and the private `STATE.images.json` record. The default retains pending registration; explicitly associated image IDs are verified through public detail and reused. `--archive-name`/`--archive-group` record local intent without changing the generation request or cloud metadata. `--no-archive` skips Skill archiving without deleting server assets; do not combine it with naming/group options. These flags also apply to `status`/`wait`/`resume`. Dry-run performs no record writes or queries.
+See [image archiving](../runtime/image-archiving.md) for keeping generated images.

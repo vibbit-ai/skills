@@ -6,19 +6,19 @@
 
 Turn product photos into videos, dub a demo, cut interview highlights, or export bilingual captions in your agent.
 
-**[Vibbit 2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0)** · 2026-12-20 · [Changelog](CHANGELOG.md)
+**[Vibbit 2.23.0](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0)** · 2026-12-20 · [Changelog](CHANGELOG.md)
 
-The standard plugin includes the Skill and interactive MCP pickers. For the standalone Skill with CLI browser sign-in, see [standalone setup and updates](LEGACY-INSTALL.md#english).
+**China workspace only.** The standard plugin runs all Vibbit operations through MCP OAuth. The [standalone Skill 2.22.0](LEGACY-INSTALL.md#english) still uses CLI browser sign-in.
 
 ## Install Skill + interactive MCP
 
-Run one command to install the **complete Vibbit plugin**, including the Skill and the MCP for interactive avatar, material and product selection:
+Install or update the complete plugin, including the Skill and its OAuth MCP connection.
 
 ```bash
 npx -y vibbit-ai/skills install
 ```
 
-The installer detects **Codex, WorkBuddy, Claude Code and OpenClaw**, then installs or updates the complete **2.22.0 Skill + MCP** in every detected client. It registers `https://mcp.vibbit.cn/mcp` automatically. All four clients use the same published Skill and production MCP configuration.
+The installer detects **Codex, WorkBuddy, Claude Code and OpenClaw**, then installs or updates the complete **2.23.0 Skill + MCP** in every detected client. It registers `https://mcp.vibbit.cn/mcp` automatically. All four clients use the same published Skill and production MCP configuration.
 
 Requires **Node.js 20+** with npm/npx, **Git**, and at least one supported client. Also satisfy your client's own Node.js requirements; the tested OpenClaw 2026.10.8 requires Node.js 24.22.1–24.x or 26.12.1+. Finish active tasks before installation.
 
@@ -30,16 +30,16 @@ The command runs directly from this public GitHub repository. No npm account, np
 
 To install only in one client, append `--host codex`, `--host workbuddy`, `--host claude` or `--host openclaw`. The default `auto` selects detected clients; `--host all` requires all four. `--check` performs a read-only preflight and `--status` verifies installed files and enablement. `--no-restart` disables the Codex/WorkBuddy restart fallback; `--no-reload` skips the installer's additional refresh step. For nonstandard locations, use `--codex-cli FILE`, `--workbuddy-cli FILE`, `--claude-cli FILE` or `--openclaw-cli FILE`.
 
-The launcher uses the current release content in [`plugins/vibbit/`](plugins/vibbit/). For Claude Code and OpenClaw, it adds host manifests in a verified persistent copy; the Skill and MCP files remain identical. The [2.22.0 TGZ/ZIP assets](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0) contain the four-client installer and self-updater. The short command opts into stable automatic updates; fixed assets remain pinned unless `--update-channel stable` is supplied.
+The launcher uses the current release content in [`plugins/vibbit/`](plugins/vibbit/). For Claude Code and OpenClaw, it adds host manifests in a verified persistent copy; the Skill and MCP files remain identical. The [2.23.0 TGZ/ZIP assets](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0) contain the four-client installer and self-updater. The short command opts into stable automatic updates; fixed assets remain pinned unless `--update-channel stable` is supplied.
 
-After installation, ask your Agent to guide you through connecting your Vibbit account, then tell it what you want to create.
+To verify access, ask Vibbit to list one library item without uploading or generating anything. A successful empty result counts. [Sign-in and recovery](plugins/vibbit/skills/vibbit-skills/references/runtime/connector.md)
 
-## What's new in 2.22.0
+## Upgrading to MCP OAuth
 
-- Estimate translation costs, review a translation before dubbing, and apply a subtitle layout based on the video's display dimensions.
-- Translate SRT files, identify speakers, register library assets, and resume a canvas video from its node ID.
-- The standalone Skill adds browser sign-in through the CLI, timestamped interview transcripts, bilingual caption tools and alternative ad openings. The standard plugin keeps its existing API key setup and interactive pickers.
-- Fixed an installation error on Node.js 26 when saving a persistent copy of the plugin.
+- All Vibbit account and production requests use MCP OAuth. In your client, connect the existing Vibbit server, sign in and choose the China workspace. The plugin leaves old API keys on disk and ignores them.
+- The service uses `https://mcp.vibbit.cn/mcp`. Online work requires a host with remote MCP OAuth and a supported callback. Installation alone does not verify sign-in. International accounts, credits and assets do not transfer. Check workspace access before switching from [2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0).
+- Poll the original task for updates. The current workflow cannot configure Webhooks. Separate translation quotes, translated SRT downloads without a result link and numeric canvas lookups depend on tools the connector exposes.
+- Planning, local subtitle editing and timestamped speaker exports work offline. Use the original receipt after reconnecting. Never resubmit an uncertain write just to check its status.
 
 ## What you can do
 
@@ -81,7 +81,7 @@ Run `npx -y vibbit-ai/skills install` to update the standard plugin. For a fixed
 
 ## Published plugin source
 
-The complete [2.22.0 plugin source](plugins/vibbit/) is tracked in this repository. Its 248 files match the published Release package byte for byte, including the installer, MCP manifests and adapted Skill. See [verification and packaging](plugins/README.md) and the [file checksum manifest](plugins/release-2.22.0.json).
+The complete [2.23.0 plugin source](plugins/vibbit/) is tracked in this repository. Its 239 files match the published Release package byte for byte, including the installer, MCP manifests and adapted Skill. See [verification and packaging](plugins/README.md) and the [file checksum manifest](plugins/release-2.23.0.json).
 
 The historical 2.18.7 tag, assets and checksum manifest remain unchanged. Its matching source is available in [commit 28dc67a](https://github.com/vibbit-ai/skills/tree/28dc67ae4463ec36002d982b3e1912803449589f/plugins/vibbit).
 
@@ -92,4 +92,3 @@ The historical 2.18.7 tag, assets and checksum manifest remain unchanged. Its ma
 - [Standalone Skill installation and updates](LEGACY-INSTALL.md#english)
 - [Vibbit](https://vibbit.ai/)
 - [API documentation](https://vibbit.apifox.cn/)
-

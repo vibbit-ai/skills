@@ -6,13 +6,14 @@ Choose the entry point from the actual input:
 | --- | --- |
 | Audio URL, including completed adopted speech | [transcribe_audio](../../api/transcribe_audio.md) with `url`; full text, sentences, and words |
 | Local audio | [Upload](../../runtime/media-inputs.md) to obtain an `object_url`, then use `transcribe_audio`; do not reupload an accessible URL |
+| Video interview with speakers | [Speaker recognition](../../api/extended-operations.md) with the verified video material ID. Preserve speaker labels and millisecond timings. |
 | Supported video/share URL | [breakdown](../../api/breakdown.md) with `sub_tasks: ["asr"]`; segment `from/to/content` |
 
 Preserve audio `transcripts[].text`, `sentences[]`, and each sentence's `words[]`. `begin_time/end_time` are milliseconds; follow [timestamp interpretation](../../api/transcribe_audio.md#timestamp-interpretation) for conversion and zero-duration words. Channels are not speaker identities, and recognized emotion does not establish performance quality.
 
 Preserve actual segment `from`, `to`, and `content` values. A continuous script, formatted subtitles, and a translation are derived outputs and should retain their relation to the source. Check task state before treating an empty response as silence.
 
-Audio transcription uses `transcribe_audio` (`ASR`, only `url`); video transcription uses `breakdown` with `sub_tasks: ["asr"]`, without unrelated analysis. Captions and speech checks share the same applicable result. Reuse earlier timing only after establishing that the adopted soundtrack and its offset, trimming, and speed are unchanged; the same video duration alone is insufficient. New audio needs new timing evidence.
+Audio transcription uses `transcribe_audio` (`ASR`, only `url`); ordinary video transcription uses `breakdown` with `sub_tasks: ["asr"]`, without unrelated analysis. Captions and speech checks share the same applicable result. Reuse earlier timing only after establishing that the adopted soundtrack and its offset, trimming, and speed are unchanged; the same video duration alone is insufficient. New audio needs new timing evidence.
 
 Preserve raw recognition, the adopted script, and actual speech separately. For mixed languages, numbers, names, or background music, listen to flagged passages before attributing errors to audio generation. Agreement between recognizers cannot replace listening evidence.
 

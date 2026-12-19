@@ -6,6 +6,8 @@ For switching between original speech, narration, avatar footage, and library B-
 
 For existing talking-head footage, audio or supporting visuals, use [material reuse](../resources/materials.md) to restore adopted assets and find inserts matching the speech. Changes to supporting visuals retain the main footage and voice. Audio detail can supply audio_url, but image/video material IDs cannot replace digital_human_id. Sufficient direct-drive inputs need no search.
 
+For a new reusable avatar or an editable broadcast session, follow [avatar creation and broadcast](../api/extended-operations.md). Stop at the requested artifact.
+
 ## Enter from the available input
 
 - Topic only: establish the message and voice, then check audio/avatar/final-assembly dependencies.
@@ -42,7 +44,7 @@ For new writing, use [creative direction](../creation/creative-direction.md) and
 
 ## Generate and resume
 
-Check downstream avatar and media requirements before paying for audio. To read the adopted script with a platform voice, use [TTS](../resources/voices.md) with its `voice_id`. For prompt-directed sound or audio-reference speech, use [audio generation](../capabilities/generation/audio-generation.md) with the adopted script. [Prepare the selected platform voice's preview](../api/generate_audio.md#prepare-a-platform-voice-preview) before passing the reference URL in `reference_audio_urls`. Prompt-directed avatar narration defaults to speech, continuous background music and restrained effects, with explicit speech-only and separate-track requests taking precedence.
+Check downstream avatar and media requirements before paying for audio. To read the adopted script with a platform voice, use [TTS](../resources/voices.md) with its `voice_id`. For a verbatim reading with an authorized MP3, use `reference_audio_material_id` instead of `voice_id`. For prompt-directed sound or speech, use [audio generation](../capabilities/generation/audio-generation.md) with the adopted script. [Prepare the selected platform voice's preview](../api/generate_audio.md#prepare-a-platform-voice-preview) before passing the reference URL in `reference_audio_urls`. Prompt-directed avatar narration defaults to speech, continuous background music and restrained effects, with explicit speech-only and separate-track requests taking precedence.
 
 Wait for actual completed audio and adopt it before avatar generation; resolve known audio defects before paying for dependent lip sync. Pass its existing URL directly with a real `digital_human_id` to [digital_human_video](../api/digital_human_video.md). Check that ID against the selected original record once, preserving it as a string. A valid ID or unique name match can proceed without repeated selection.
 

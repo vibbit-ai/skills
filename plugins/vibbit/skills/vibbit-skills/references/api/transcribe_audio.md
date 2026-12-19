@@ -17,24 +17,17 @@ Replace the example URL with the actual adopted audio:
 ```json
 {
   "task_type": "ASR",
-  "input_info": {
-    "input": "{\"url\":\"https://example.com/speech.mp3\"}"
+  "input": {
+    "url": "https://example.com/speech.mp3"
   }
 }
 ```
 
-POST `/openapi/v1/tasks`. `input_info` is an object containing a JSON string in `input`. The client input file contains only `{ "url": "ACTUAL_AUDIO_URL" }`; the script supplies the task envelope.
-
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" transcribe_audio --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" transcribe_audio --input /absolute/path/request.json --wait
-```
-
-Alternatively use `transcribe_audio --url "ACTUAL_AUDIO_URL"`. Save the returned `task_id` and journal. Query GET `/openapi/v1/tasks/{task_id}`; after a wait deadline, continue querying or resume the original task without submitting again.
+Call `submit_task_data` with `task_type: "ASR"` and `input: {"url": "ACTUAL_AUDIO_URL"}`. Keep the returned `task_id` and query it with `get_task_status`; after a long wait keep querying the same task and never submit it again.
 
 ## Query result
 
-A completed task has `task_info.task_type: "ASR"`. `task_result.result` is a JSON string, decoded and preserved by the client as `result`:
+A completed task has `task_info.task_type: "ASR"`. `task_result.result` is a JSON string, decode it once as the result object:
 
 | Path | Meaning |
 | --- | --- |
@@ -52,4 +45,4 @@ Audio ASR sentence and word `begin_time/end_time` values are milliseconds. Prese
 
 Some example words have `begin_time == end_time`. Preserve these values and flag uncertain boundaries rather than stretching intervals, distributing time, or deleting words to fabricate alignment. Valid sentence timing can still produce SRT/VTT or ordinary captions. Word highlighting needs actual boundaries, matching speech text, and final synchronization checks. Transcript tools export seconds-based input for [local production](../runtime/local-production.md) only when complete word evidence is valid; the raw API shape is not directly importable.
 
-[Replaceable input example](../../examples/transcribe-audio.json) · [Transcription and speech checks](../capabilities/analysis/speech-transcription.md) · [Authentication](../runtime/authentication.md) · [Task waiting and recovery](../runtime/task-lifecycle.md)
+[Replaceable input example](../../examples/transcribe-audio.json) · [Transcription and speech checks](../capabilities/analysis/speech-transcription.md) · [Task waiting and recovery](../runtime/task-lifecycle.md)

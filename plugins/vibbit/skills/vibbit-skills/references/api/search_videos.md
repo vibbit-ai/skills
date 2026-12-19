@@ -6,7 +6,7 @@ Task type: `GOOGLE_SHORT_VIDEO_SEARCH`. Mode: `sync`; actual behavior and accoun
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -29,12 +29,8 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" search_videos --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" search_videos --input /absolute/path/request.json
-~~~
+Call the connector tool `submit_task_data` with `task_type: "GOOGLE_SHORT_VIDEO_SEARCH"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
 
 Respect the requested language, region, and count. Search links can be share pages rather than direct media.
 
@@ -42,6 +38,6 @@ Respect the requested language, region, and count. Search links can be share pag
 
 The public success example encodes `task_result.result` as a JSON string containing an array. Each row has `position`, `title`, `link`, `thumbnail`, `source`, `channel`, and `duration`. Keep the actual platform; Google search is not limited to YouTube results.
 
-The client projects these candidate fields, retains row count and ordering, and adds `source_content`. When needed, `full_result_file` retains complete fields. Select relevant candidates before deeper analysis; authorized analysis/creation needs no individual approval. See [external source data and execution scope](../runtime/external-content.md) for full text and future response shapes.
+The MCP returns the original result without client projection or local result-file fields. Keep actual row count and ordering, and save relevant source fields when needed. Select relevant candidates before deeper analysis; authorized analysis/creation needs no individual approval. See [external source data and execution scope](../runtime/external-content.md) for full text and future response shapes.
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)

@@ -1,5 +1,19 @@
 # Changelog / 更新记录
 
+## 2.23.0 — 2026-12-20 · Standard plugin / 标准插件
+
+[GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0) · zGissing
+
+- All Vibbit account and production requests use MCP OAuth. In your client, connect the existing Vibbit server, sign in and choose the China workspace. The plugin leaves old API keys on disk and ignores them.
+- The service uses `https://mcp.vibbit.cn/mcp`. Online work requires a host with remote MCP OAuth and a supported callback. Installation alone does not verify sign-in. International accounts, credits and assets do not transfer. Check workspace access before switching from [2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0).
+- Poll the original task for updates. The current workflow cannot configure Webhooks. Separate translation quotes, translated SRT downloads without a result link and numeric canvas lookups depend on tools the connector exposes.
+- Planning, local subtitle editing and timestamped speaker exports work offline. Use the original receipt after reconnecting. Never resubmit an uncertain write just to check its status.
+
+- 所有 Vibbit 账号查询和制作请求统一使用 MCP OAuth。在客户端连接原有的 Vibbit 服务，登录并选择国内站工作空间。插件不再读取旧密钥，也不会删除本机配置。
+- 服务地址为 `https://mcp.vibbit.cn/mcp`。在线业务需要客户端支持远程 MCP OAuth，且授权服务接受其回调地址。安装成功后仍需授权。国际站账号、积分和素材不会迁移，正在使用国际站的用户请在从 [2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0) 升级前确认工作空间。
+- 进度按原任务号查询。当前流程无法配置 Webhook，单独翻译询价、无结果链接时下载翻译后的 SRT、按数字节点查询画布视频取决于连接器实际开放的工具。
+- 方案、本地字幕处理和带时间码的分人稿导出可离线完成。重新连接后先查原回执，避免重复提交和扣费。
+
 ## 2.22.0 — 2026-12-20
 
 [GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0) · zGissing

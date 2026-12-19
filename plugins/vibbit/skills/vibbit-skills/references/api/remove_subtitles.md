@@ -10,7 +10,7 @@ Subtitle removal may affect scene details. Compare the source and output for rem
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -26,13 +26,9 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" remove_subtitles --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" remove_subtitles --input /absolute/path/request.json
-~~~
+Call the connector tool `submit_task_data` with `task_type: "SUBTITLE_REMOVAL"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
 
 One video per task; no documented batch, cancellation, or callback. Poll at least 10 seconds apart. Read progress_percent where present and result.video_url after completion. Compare original/output for damage. [Result reference](https://vibbit.apifox.cn/514584526e0) · [Example](../../examples/remove-subtitles.json)
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)

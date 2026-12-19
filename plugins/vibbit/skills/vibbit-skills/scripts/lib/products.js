@@ -2,7 +2,7 @@
 
 const { publicUrl } = require('./media')
 const { long } = require('./translation')
-const { VibbitError } = require('./client')
+const { VibbitError } = require('./upload')
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 const assert = (condition, message) => { if (!condition) throw new Error(message) }

@@ -8,11 +8,13 @@ Set auto_translate explicitly. With auto_translate=false, query the returned tas
 
 Ordinary packaging and dynamic subtitles can be configured on the task or individual videos. Dynamic subtitles use `template_type=1` and a verified `subtitle_template_id`. See [subtitle templates](../resources/subtitle-templates.md).
 
+Summarize the user’s original request once in `input.user_request_context` when available. Omit unrelated conversation, credentials, private links and personal details. This field is stored on the parent task. Put actual translation instructions in `default_prompt` or the item’s `prompt`.
+
 ## Default subtitle packaging
 
 Subtitles are on by default and need packaging to appear in a translated video. Unless the user chose ordinary packaging or dynamic subtitles, use one public template per video. Use landscape `2118288853112102912` when the display width exceeds the height and portrait `2099455559711567872` otherwise. Each item needs `template_type: 0` and a single `template_id` in `template_configs`. Never combine the two IDs as candidates. Skip automatic packaging when subtitles are off. This also applies to subtitle-only video output. Standalone SRT translation needs no packaging.
 
-The client applies this rule for estimates and creation. For a direct URL, supply measured `source_video.width` and `source_video.height`. Use rotation-aware `display_dimensions` from `probe --file` for local videos. Existing dimensions in `source_video.metadata` are a fallback. For library videos supply only `material_id`. Offline previews show `material_pending` in `subtitle_packaging` until the client reads material details before a live estimate or submission. Missing dimensions produce a `portrait_fallback` warning. For a known landscape video supply measured dimensions or select the landscape template explicitly.
+When calling the connector, select the template explicitly for each video before submission. Use measured display dimensions for direct URLs and read material details for library videos. If the dimensions are unavailable, use portrait and tell the user.
 
 ## Prepare the source video
 
@@ -24,7 +26,7 @@ For automatic, review-first and subtitle-only translation, supply exactly one so
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -46,6 +48,9 @@ Client fields and minimum requirements follow; the server may impose additional 
 | `template_type` | integer | No |
 | `template_configs` | objects | No |
 | `default_digital_human_id` | id | No |
+| `audio_model` | `vibbit-audio-pro` or `vibbit-audio-flash` | No |
+| `audio_mode` | `keep_all`, `remove_bgm` or `voice_only` | No |
+| `user_request_context` | string | No |
 | `default_prompt` | string | No |
 | `default_voice` | object or null | No |
 | `settings` | object | No |
@@ -55,30 +60,42 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ~~~json
 {
-  "auto_translate": true,
+  "auto_translate": false,
+  "mode": "VOICE_OVER",
   "target_language": "en",
+  "audio_model": "vibbit-audio-pro",
+  "audio_mode": "keep_all",
+  "subtitle_enabled": true,
+  "user_request_context": "Review the English translation before rendering. Keep the ambience and add English subtitles.",
+  "default_prompt": "Keep model numbers unchanged.",
   "items": [
     {
-      "material_id": "2100065567327711232"
+      "source_video": {
+        "url": "https://example.com/demo.mp4",
+        "width": 1920,
+        "height": 1080
+      },
+      "template_type": 0,
+      "template_configs": [
+        {
+          "template_id": "2118288853112102912"
+        }
+      ]
     }
   ]
 }
 ~~~
 
-For dubbing select audio_mode from keep_all, remove_bgm or voice_only. Use vibbit-audio-pro or vibbit-audio-flash for audio_model. Traditional Chinese dubbing requires pro. See [specialized operations](extended-operations.md) for quotes, languages and standalone captions.
+For dubbing select audio_mode from keep_all, remove_bgm or voice_only. Use vibbit-audio-pro or vibbit-audio-flash for audio_model. Traditional Chinese dubbing requires pro. For standalone SRT tasks see [subtitle translation](extended-operations.md).
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" translate_video --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" translate_video --input /absolute/path/request.json
-~~~
-
-The client sends a native object in `input_info.input`. Do not change encoding and automatically resubmit after an error.
+Call `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"` and the fields above as a JSON object in `input`. Keep the returned `task_id` and report the actual submission state. Read status, details, failures and outputs with `get_task_status`. Poll the same ID only while `PENDING` or `RUNNING`, even at 0% or no phase. Stop on a terminal status and report the result or failure. Use `get_task` only if tool discovery shows `get_task_status` is absent. See [task lifecycle](../runtime/task-lifecycle.md#waiting) for polling and resuming.
 
 
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
 
 ## Input constraints and defaults
 
@@ -103,7 +120,7 @@ The client sends a native object in `input_info.input`. Do not change encoding a
 | template_configs | Ordinary template candidates, each with template_id only |
 | subtitle_template_configs | Dynamic subtitle candidates, each with subtitle_template_id only |
 
-Use canonical fields from describe, not aliases, embedded task_id, or retired subtitle_template_ids. Offline validation does not prove account access, target-language support, or media reachability/encoding.
+Use the documented operation fields, not aliases, embedded task_id, or retired subtitle_template_ids. Offline validation does not prove account access, target-language support, or media reachability/encoding.
 
 Each source_video may supply real file_name, file_size (bytes), file_type, mime_type, upload_time, duration (seconds), width, height, frame_rate, video_codec, audio_codec, container_format. Omit unavailable metadata; do not insert zero placeholders.
 
@@ -144,15 +161,13 @@ Use template_type=0 and template_configs for ordinary packaging, with at most 10
 
 To choose an alternative style, use [translation template selection](../resources/packaging-templates.md#translation-template-selection) to query `mixed_cut` / `video-editor`, include the account's visible scopes, paginate as needed, and inspect actual details. Query a supplied real ID directly. The list query's string template_type is not this operation's numeric template_type.
 
-Supply large IDs as decimal strings, e.g. "2100065567327711232" (example only). The client preserves precision and sends exact JSON integer tokens for long fields. It also preserves large numeric tokens in input files. Do not round them in another parser.
-
-Dry-run body keeps large IDs as safe display strings; body_json contains exact wire serialization. Do not re-encode the display object to replace the client request.
+Supply large IDs as decimal strings, e.g. "2100065567327711232" (example only). Keep long IDs as exact strings when constructing tool arguments. The MCP preserves oversized integer tokens as strings in responses; it does not run the old CLI integer serializer. Do not round them in another parser.
 
 ## Results and review
 
 Public results also expose speaker_voice_mappings, resynthesis_by_language and per-language delivered media, voice_over_clips, subtitle_asr_sentences and translated_segments_snapshot. Current drafts can differ from old deliveries. from/to are seconds; subtitle begin_time/end_time are milliseconds. voice_reference_audio_url is the original voice reference, not a newly bound voice. Internal snapshots, vendor checkpoints and audio fingerprints are excluded from projected output.
 
-For existing-video speech corrections, use [segment retries and language rendering](translation-revision.md) to reuse visuals and valid unaffected speech. Resume the operation journal to verify its exact business receipt; a plain parent status or old URL does not verify a new render.
+For existing-video speech corrections, use [segment retries and language rendering](translation-revision.md) to reuse visuals and valid unaffected speech. Verify the exact business receipt with `get_task_status`; a plain parent status or old URL does not verify a new render.
 
 Query the original ID every 5-10 seconds, with 50-second waits by default. Creation is not automatically retried. Progress counts both successful and failed items; 100% does not mean all succeeded.
 
@@ -160,9 +175,9 @@ Decode `task_result.result`. For an ordinary video, prefer `results_by_language[
 
 Read `rendering_warning_code` and `rendering_warning_message`, prioritizing the language result. `NO_SUBTITLE_VERSION_UNAVAILABLE` means the subtitled version is available. `SUBTITLED_VERSION_UNAVAILABLE` means the subtitle-free version is available. Use the returned `output_video_url` and report the missing version.
 
-FAILED/INSUFFICIENT_POINTS parents retain successful videos. Partial success exits 5; no deliverable/all failed exits 1. Journals keep source-URL hashes and expected languages, not raw URLs, translations, or keys. Resume checks coverage. Direct status lacks original expectations; ambiguous/duplicate sources may produce requested_languages_checked=false, requiring comparison to the original request.
+FAILED/INSUFFICIENT_POINTS parents retain successful videos. Report partial success as partial. Compare the returned languages and sources with the original request, because a plain status does not remember what was requested.
 
-Manual mode returns the required review context rather than blindly polling for human approval. Review phases/details become review when returned by the task query. Allowed fields include phase, languages, video items, sub_task_id, child status, source URLs, ASR, translations, storyboards, and errors. review_visibility=available means actual details were returned; unavailable means query later or obtain review context. It does not mean review passed.
+For `auto_translate=false` read `task_result.result.phase` and the actual translated segments. Pause for approval when review is required. If review details are unavailable, preserve the task ID and request the missing details. Never infer approval from a status code. For review workflows, check for `update_video_translation` and `confirm_video_storyboard` before submission. Explain missing steps before spending credits.
 
 Use [translation review](../capabilities/processing/video-translation.md), [edit](update_translation.md), and [approve](confirm_translation.md). Invalid JSON is a protocol error, not something to silently repair into success. Inspect final language, media availability, and quality.
 
@@ -170,13 +185,13 @@ Use [translation review](../capabilities/processing/video-translation.md), [edit
 
 ## Recovering a source-duration probe failure
 
-When the service reports that it cannot obtain the audio-separation source-video duration, the CLI adds source_video_recovery to the error or failed result while retaining the original error, task and journal. It does not automatically resubmit or redo a batch. The issue has been observed with a generated permanent URL; that does not establish that all permanent URLs fail. Server-side probing compatibility remains a business-backend issue.
+When the service reports that it cannot obtain the audio-separation source-video duration, keep the original error and task ID. Do not automatically resubmit or redo a batch. The issue has been observed with a generated permanent URL; that does not establish that all permanent URLs fail. Server-side probing compatibility remains a business-backend issue.
 
-First query the original task and establish an explicit failure. Resolve uncertain acceptance or a running task and preserve any successful results. Download the same affected source once into a private local file and probe its video/audio streams and duration. Create upload-request.json containing {"is_temporary":true}, then run:
+First query the original task and establish an explicit failure. Resolve uncertain acceptance or a running task and preserve any successful results. Download the same affected source once into a private local file and probe its video/audio streams and duration. Follow [media upload](upload_info.md) to request upload instructions with `{"is_temporary":true}`, save the result privately, then run:
 
 ```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" probe --file /absolute/task/source.mp4
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" upload_info --file /absolute/task/source.mp4 --input /absolute/task/upload-request.json
+node "$VIBBIT_SKILL_DIR/scripts/probe.js" --file /absolute/task/source.mp4
+node "$VIBBIT_SKILL_DIR/scripts/upload.js" --signature /absolute/private/signature.json --file /absolute/task/source.mp4
 ```
 
-Use only the actual uploaded object_url for the affected item's source_video.url; do not rewrite a perm hostname or path into temp. Preserve languages, voices, subtitles and other settings. After the old task is confirmed failed and the replacement is within the authorized scope, use a new submission ID for the new task and retain the old journal and successful media. Upload credentials alone do not prove upload completion. Reuploading is a reported workaround, not a universal repair for damaged or silent media.
+Use only the actual uploaded object_url for the affected item's source_video.url; do not rewrite a perm hostname or path into temp. Preserve languages, voices, subtitles and other settings. After the old task is confirmed failed and the replacement is within the authorized scope, submit it as a new task and keep the old task ID and successful media. Upload credentials alone do not prove upload completion. Reuploading is a reported workaround, not a universal repair for damaged or silent media.

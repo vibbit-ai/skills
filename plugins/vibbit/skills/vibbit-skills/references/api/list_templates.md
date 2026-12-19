@@ -8,7 +8,7 @@ Query the list directly and use returned detail; template application must match
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required | Usage |
 | --- | --- | --- | --- |
@@ -32,19 +32,15 @@ Query ordinary translation packaging templates visible to the current account:
 
 Omit `scope` unless the user restricts it, so team and personal templates remain discoverable. Do not send the undefined value `scope: "all"`. `scrolling_subtitle` is a separate business category, not the default for ordinary translation packaging. Use the relevant actual category for other workflows; do not force `mixed_cut` onto every template query.
 
-The raw API returns a JSON-encoded string at `data.task_result.result`. The CLI already decodes it into its output `result` object; read `result.content`, `result.totalElements`, and `result.totalPages` directly without parsing the object again. Follow `totalPages` when listing all templates or building a complete candidate set; the first page is not the whole library. An unparseable response is an error, not evidence of zero templates.
+The raw API returns a JSON-encoded string at `data.task_result.result`. Decode that string once, then read its content, totalElements and totalPages fields. The MCP does not decode this inner string for you. Follow `totalPages` when listing all templates or building a complete candidate set; the first page is not the whole library. An unparseable response is an error, not evidence of zero templates.
 
 If a user-named template is missing from this category, omit `business_type` while retaining `template_type: "video-editor"` and the name filter to search all visible categories. Check the actual configuration against the destination operation. See [translation template selection](../resources/packaging-templates.md#translation-template-selection) for selection and application.
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" list_templates --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" list_templates --input /absolute/path/request.json
-~~~
+Call the connector tool `submit_task_data` with `task_type: "VIDEO_PACKING_TEMPLATE_LIST"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
 
 Use returned detail directly; when only an ID or incomplete detail is available, query [get_template](get_template.md).
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)

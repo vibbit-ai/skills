@@ -6,19 +6,19 @@
 
 用商品图做带货视频，给演示视频翻译配音，从访谈中剪出高光，或导出双语字幕。
 
-**[Vibbit 2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0)** · 2026-12-20 · [更新记录](CHANGELOG.md)
+**[Vibbit 2.23.0](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0)** · 2026-12-20 · [更新记录](CHANGELOG.md)
 
-标准插件包含 Skill 与交互 MCP。使用 CLI 浏览器授权的独立 Skill 请看[独立安装与更新](LEGACY-INSTALL.md#中文)。
+**标准插件仅连接国内站。** 在线业务统一走 MCP OAuth。[独立 Skill 2.22.0](LEGACY-INSTALL.md#中文) 继续使用 CLI 浏览器授权。
 
 ## 安装 Skill + 交互 MCP
 
-执行一条命令，安装 **Vibbit 完整插件**，包含 Skill 和支持数字人、素材和商品选择的交互 MCP：
+安装或更新包含 Skill 和 OAuth MCP 连接的完整插件。
 
 ```bash
 npx -y vibbit-ai/skills install
 ```
 
-安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.22.0 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
+安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.23.0 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
 
 需要 **Node.js 20+**（含 npm/npx）、**Git** 和至少一个受支持的客户端，同时满足客户端自身的 Node.js 要求；本次验证的 OpenClaw 2026.10.8 要求 Node.js 24.22.1–24.x 或 26.12.1+。安装前请先结束活动任务。
 
@@ -30,16 +30,16 @@ npx -y vibbit-ai/skills install
 
 只安装到指定客户端时，加 `--host codex`、`--host workbuddy`、`--host claude` 或 `--host openclaw`。默认 `auto` 选择检测到的客户端，`--host all` 要求四种客户端都存在。`--check` 只读预检查，`--status` 核对已安装文件和启用状态；`--no-restart` 禁用 Codex/WorkBuddy 重启兜底，`--no-reload` 跳过安装器的额外刷新步骤。非标准位置可用 `--codex-cli FILE`、`--workbuddy-cli FILE`、`--claude-cli FILE` 或 `--openclaw-cli FILE` 指定。
 
-该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.22.0 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
+该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.23.0 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
 
-安装后，让 Agent 引导你连接 Vibbit 账户，再告诉它你想创作什么。
+首次授权后，可说「查看素材库里的第一条素材，不上传也不生成」。成功返回空列表也表示读请求已完成。[授权与任务恢复](plugins/vibbit/skills/vibbit-skills/references/runtime/connector.md)
 
-## 2.22.0 更新
+## 升级到 MCP OAuth 的影响
 
-- 视频翻译支持先询价、先审稿再配音，并按画面宽高选择字幕包装。
-- 支持翻译 SRT、识别说话人、登记素材，以及用节点 ID 查询画布视频。
-- 独立 Skill 改用 CLI 浏览器授权，新增带时间码的访谈稿、双语字幕工具和多版广告片头。标准插件沿用 API Key 连接和数字人、素材、商品选择器。
-- 修复 Node.js 26 下安装器保存插件副本时报目录已存在的问题。
+- 所有 Vibbit 账号查询和制作请求统一使用 MCP OAuth。在客户端连接原有的 Vibbit 服务，登录并选择国内站工作空间。插件不再读取旧密钥，也不会删除本机配置。
+- 服务地址为 `https://mcp.vibbit.cn/mcp`。在线业务需要客户端支持远程 MCP OAuth，且授权服务接受其回调地址。安装成功后仍需授权。国际站账号、积分和素材不会迁移，正在使用国际站的用户请在从 [2.22.0](https://github.com/vibbit-ai/skills/releases/tag/v2.22.0) 升级前确认工作空间。
+- 进度按原任务号查询。当前流程无法配置 Webhook，单独翻译询价、无结果链接时下载翻译后的 SRT、按数字节点查询画布视频取决于连接器实际开放的工具。
+- 方案、本地字幕处理和带时间码的分人稿导出可离线完成。重新连接后先查原回执，避免重复提交和扣费。
 
 ## 可以做什么
 
@@ -81,7 +81,7 @@ npx -y vibbit-ai/skills install
 
 ## 发布源码
 
-仓库已纳入完整的 [2.22.0 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。248 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.22.0.json)。
+仓库已纳入完整的 [2.23.0 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。239 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.23.0.json)。
 
 历史 2.18.7 标签、附件和校验清单保持不变，对应源码仍可在[原提交](https://github.com/vibbit-ai/skills/tree/28dc67ae4463ec36002d982b3e1912803449589f/plugins/vibbit)查阅。
 
@@ -92,4 +92,3 @@ npx -y vibbit-ai/skills install
 - [独立 Skill 安装与更新](LEGACY-INSTALL.md#中文)
 - [Vibbit 官网](https://vibbit.ai/)
 - [API 文档](https://vibbit.apifox.cn/)
-

@@ -5,7 +5,16 @@ const fsp = require('node:fs/promises')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const https = require('node:https')
-const { VibbitError } = require('./client')
+
+// Local error type; uploads no longer depend on an API client.
+class VibbitError extends Error {
+  constructor(kind, message, details = {}) {
+    super(message)
+    this.name = 'VibbitError'
+    this.kind = kind
+    Object.assign(this, details)
+  }
+}
 
 const MAX_UPLOAD_BYTES = 1024 * 1024 * 1000
 // Storage endpoints used by Vibbit's China and international deployments.
@@ -312,4 +321,4 @@ function summarizeInstructions(signature) {
   return Object.fromEntries(['host', 'dir', 'bucket', 'region', 'expire'].filter(key => signature?.[key] !== undefined).map(key => [key, signature[key]]))
 }
 
-module.exports = { MAX_UPLOAD_BYTES, normalizeRegion, regionFromHost, repairSigningRegion, prepareUpload, uploadLocalFile, validateReferenceAudioFile, summarizeInstructions, contentTypeFor }
+module.exports = { VibbitError, MAX_UPLOAD_BYTES, normalizeRegion, regionFromHost, repairSigningRegion, prepareUpload, uploadLocalFile, validateReferenceAudioFile, summarizeInstructions, contentTypeFor }

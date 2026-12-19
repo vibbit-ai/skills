@@ -6,4 +6,4 @@ A generated revision is new media. Do not claim the platform's current work has 
 
 ## Continue a project
 
-If the original task ID is unknown, run `vibbit.js list_local_tasks --limit 20` from the original project directory. Optionally add `--command compose` and `--since 2026-11-01T00:00:00+08:00`. This lists local journals for the selected API environment, newest first. Use `resume --state` or `status --task-id` to retrieve the selected task and its actual output.
+If the original task ID is unknown, ask the user for it or look for it earlier in the conversation. There is no listing of past tasks. With the ID, call `get_task_status` to read its state and actual output.

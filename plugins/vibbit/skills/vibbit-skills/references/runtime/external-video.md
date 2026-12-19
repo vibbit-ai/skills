@@ -35,7 +35,7 @@ Only use `--cookies-file /absolute/private/cookies.txt` after explicit authoriza
 
 ## Continue production and library storage
 
-Reuse the returned file/metadata and upload once with [upload_info --file](../api/upload_info.md). Retain the actual object_url. Translation uses source_video.url; ASR, breakdown and generation use their documented inputs. A local path or share page is not a direct media URL. Reuse trustworthy caption timing without forcing another ASR solely because the acquisition route changed.
+Reuse the returned file/metadata and upload once with [request_upload_info and local upload](../api/upload_info.md). Retain the actual object_url. Translation uses source_video.url; ASR, breakdown and generation use their documented inputs. A local path or share page is not a direct media URL. Reuse trustworthy caption timing without forcing another ASR solely because the acquisition route changed.
 
 When storage is requested, import that same object_url through [video import](../api/import_material_videos.md), carrying names, existing groups and the requested analysis option. Confirm the real material_id through the import query. Reuse existing material IDs and upload records. Archive source references only when requested; keep existing default archiving for reusable generated videos.
 

@@ -18,10 +18,7 @@ Input for `update_speaker_voices`; replace example IDs and URLs with actual valu
 }
 ```
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_speaker_voices --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/voices.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_speaker_voices --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/voices.json --submission-id SAVED_VOICE_OPERATION
-```
+Call `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"` and `input` containing `operation: "update_speaker_voices"`, the parent `task_id` and the payload above.
 
 The array **replaces all bindings**, with 0–100 entries. Preserve every existing binding still needed; a one-speaker change is not an array patch. `[]` clears dedicated bindings. It restores source voices only when no default_voice exists; otherwise speakers fall back to that global voice. Use real, unique ASR speaker_id values; null is reserved for a historical unnumbered default group. Each entry chooses either an accessible voice asset audio_id or an HTTP(S) reference_audio_url whose path ends in `.mp3`; query parameters are allowed. Material IDs and an avatar's voice field are not interchangeable with voice asset IDs.
 
@@ -33,13 +30,15 @@ Saving does not run TTS or render. A real configuration change invalidates old p
 
 Reuse an accessible MP3 URL directly. For a local file:
 
+Call `get_reference_audio_upload_signature` with the parent `task_id`, save the result to a private file, then upload the MP3:
+
 ```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" upload_reference_audio --task-id task-RETURNED_NUMERIC_ID --file /absolute/path/reference.mp3
+node "$VIBBIT_SKILL_DIR/scripts/upload.js" --signature /absolute/private/signature.json --file /absolute/path/reference.mp3 --reference-audio
 ```
 
-The client GETs `/tasks/{taskId}/reference-audio/upload-signature`, uploads to OSS using the returned directory/policy, sets success_action_status=200 and puts the file last in multipart. Bind the returned reference_audio_url separately. Size and expiry follow the actual policy. Local extension/file checks do not verify codec, duration, sound or identity quality.
+The script uploads to OSS using the returned directory/policy, sets success_action_status=200 and puts the file last in multipart and prints `object_url`. Bind the returned reference_audio_url separately. Size and expiry follow the actual policy. Local extension/file checks do not verify codec, duration, sound or identity quality.
 
-Uploading does not save a binding, generate speech or create a reusable voice asset. Without --file, only a non-sensitive instruction summary is returned, without temporary credentials. The signature GET uses the selected site's Key; OSS never receives the OpenAPI Bearer token. Existing exact storage-host, TLS, directory, policy and size checks remain enforced.
+Uploading does not save a binding, generate speech or create a reusable voice asset. Without --file, only a non-sensitive instruction summary is returned, without temporary credentials. The signature tool uses the authorized Vibbit workspace. The upload helper sends only the returned storage policy and the file to OSS. Existing exact storage-host, TLS, directory, policy and size checks remain enforced.
 
 ## Retry only incorrect speech segments
 
@@ -54,11 +53,9 @@ Input for `retry_segments`:
 }
 ```
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" retry_segments --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/retry.json --submission-id SAVED_RETRY_OPERATION
-```
+Call `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"` and `input` containing `operation: "retry_segments"`, the parent `task_id` and the payload above.
 
-Send 1–100 existing, unique IDs and nonempty text; only id and translated_text belong in each entry. Timing, source text, speakers and lip-sync settings inherit the server draft. This synchronously generates preview speech without rendering; short sentences may be retried as an audio group. Split larger changes into language-specific batches, retaining separate journals and business IDs.
+Send 1–100 existing, unique IDs and nonempty text; only id and translated_text belong in each entry. Timing, source text, speakers and lip-sync settings inherit the server draft. This synchronously generates preview speech without rendering; short sentences may be retried as an audio group. Split larger changes into language-specific batches, each with its own business request_id.
 
 For unchanged voices, retry only incorrect speech and reuse valid unaffected audio/visuals. Voice changes require all actually affected speech to be retried. Preview real available audio for text, pronunciation and timing; disclose when listening was unavailable.
 
@@ -84,10 +81,7 @@ Re-query the draft, then send the target language's **complete already voiced se
 }
 ```
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" resynthesize_language --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/render.json --submission-id SAVED_RENDER_OPERATION --wait
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" resume --state /absolute/path/returned-render-journal.json
-```
+Call `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"` and `input` containing `operation: "resynthesize_language"`, the parent `task_id` and the payload above. Then poll with `get_task_status` until the matching receipt below reaches a final state.
 
 The single segment is only a format example: send all 1–10000 actual segments. The map has exactly one key, equal to target_language. Preserve the complete server ID set, times, speakers and voiced text. lip_sync may change as requested. Do not submit audio_url, fingerprints or internal fields; do not alter timing to hide duration issues.
 
@@ -119,23 +113,21 @@ Use `retry_sub_task` when the user wants the entire target language redone for a
 }
 ```
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" retry_sub_task --task-id task-RETURNED_NUMERIC_ID --input /absolute/path/retry-video.json --submission-id SAVED_VIDEO_RETRY --wait
-```
+Call `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"` and `input` containing `operation: "retry_sub_task"`, the parent `task_id` and the payload above.
 
-Resume the original operation journal. The client compares the selected language's status and video with the pre-submit result and waits for evidence of an update. For split videos, verify the complete merged result. When the service has yet to expose verifiable progress or a new delivery, report the observed status and keep the original task ID for the next query.
+Read the original task with `get_task_status` before the write and keep the selected subtask, language, and prior video. After acceptance, compare that language's status and actual video with the prior result. A different signed query string alone does not identify a new video. For split videos, verify the complete merged result. Report the observed status and keep querying the original task when the new delivery is still unverified.
 
 ## Requests, receipts, and recovery
 
-These revisions POST `/tasks` with task_type=VIDEO_VOICE_OVER_TASK and a native input_info.input object. The CLI supplies operation and task_id from the command and --task-id. Quote large long IDs to preserve precision. speaker_id is an integer.
+These revisions use `submit_task_data` with `task_type: "VIDEO_VOICE_OVER_TASK"`. Put the operation, public task_id, and documented payload in `input`. Quote large long IDs to preserve precision. speaker_id is an integer.
 
-Retries/renders require a business request_id, up to 128 characters. It differs from the response tracing data.request_id and local --submission-id. Retain the same business ID for one intent; recent identical requests only reuse speech when it is still valid, and changing IDs may charge again. Journals retain the minimal scope/business ID without text, reference URLs or credentials. Never automatically resend an uncertain write; recover the original journal first.
+Retries/renders require a business request_id, up to 128 characters. It differs from the response tracing data.request_id. Retain the same business ID for one intent; recent identical requests only reuse speech when it is still valid, and changing IDs may charge again. Keep the business request_id and parent task_id in the conversation. Never automatically resend an uncertain write; query the task first.
 
-For rendering, match the **current request_id, status and error_message** in items[].resynthesis_by_language[target language]. The parent can remain COMPLETED and keep old URLs while the new operation runs. `resume` checks the journal's exact subtask and receipt, waits for a matching receipt, and retains previous_artifacts on failure. Only a successful matching receipt sets delivery_current=true and returns that language's final output_video_url plus its available subtitle-free version.
+For rendering, match the **current request_id, status and error_message** in items[].resynthesis_by_language[target language]. The parent can remain COMPLETED and keep old URLs while the new operation runs. Check the exact subtask and receipt with `get_task_status`, wait for a matching receipt, and keep the previous videos as previous artifacts on failure. Treat the delivery as current only after a successful matching receipt, and then use that language's final output_video_url plus its available subtitle-free version.
 
-Voice/segment updates return render_performed=false; prior videos are previous_artifacts, never a new delivery. A plain status --task-id has no per-operation intent; resume the render journal instead. Current draft text can differ from old delivered media. Use each result's subtitle_asr_sentences and translated_segments_snapshot when checking delivered captions, without mandatory extra ASR. from/to are seconds; begin_time/end_time are milliseconds.
+Voice/segment updates do not themselves render a new video. Treat prior videos as previous outputs, never a new delivery; the MCP does not add render_performed or previous_artifacts metadata. A plain task status carries no per-operation intent; match the request_id instead. Current draft text can differ from old delivered media. Use each result's subtitle_asr_sentences and translated_segments_snapshot when checking delivered captions, without mandatory extra ASR. from/to are seconds; begin_time/end_time are milliseconds.
 
-For TXT/SRT/VTT, use [transcript tools](../runtime/transcript-tools.md): normalize the real --sub-task-id and --language delivery, then export. Do not substitute an edited draft for delivered speech captions.
+For TXT/SRT/VTT, use [transcript tools](../runtime/transcript-tools.md): normalize the real sub-task and language delivery, then export. Do not substitute an edited draft for delivered speech captions.
 
 Split-part captions refer to the selected section. For a full-video transcript, use the completed video from `split_outputs`.
 

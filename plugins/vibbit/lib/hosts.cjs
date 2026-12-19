@@ -24,7 +24,11 @@ function validatePackage(root) {
     const catalog = readJson(path.join(root, name))
     if (catalog.name !== 'vibbit-local' || catalog.plugins?.length !== 1 || catalog.plugins[0].name !== 'vibbit' || JSON.stringify(catalog.plugins[0].source) !== JSON.stringify(source)) throw new Error('插件源声明不匹配')
   }
-  for (const file of ['SKILL.md', 'scripts/vibbit.js', 'scripts/avatar-picker.js', 'agents/openai.yaml']) {
+  const skill = path.join(root, 'skills/vibbit-skills')
+  for (const file of ['scripts/vibbit.js', 'scripts/lib/auth-store.js', 'scripts/lib/client.js', 'scripts/cli', 'scripts/webhook-receiver.js']) {
+    if (fs.existsSync(path.join(skill, file))) throw new Error('OAuth 插件中发现旧版业务客户端：' + file)
+  }
+  for (const file of ['SKILL.md', 'references/runtime/connector.md', 'scripts/prepare-task.js', 'scripts/task-note.js', 'scripts/plugin-update.cjs', 'agents/openai.yaml']) {
     if (!fs.statSync(path.join(root, 'skills/vibbit-skills', file)).isFile()) throw new Error(`缺少 Skill 文件：${file}`)
   }
   files(root)

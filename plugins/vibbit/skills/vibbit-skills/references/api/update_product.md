@@ -4,9 +4,9 @@ Task type: `ECOM_PRODUCT_UPDATE`. [Public API](https://vibbit.apifox.cn/51968885
 
 ## Input
 
-These are accepted client fields and minimum requirements; the server may validate actual data further. Unknown fields and null values are not silently discarded.
+These are documented workflow fields and minimum requirements. Check service validation before claiming success.
 
-| Field | Type | Required by client |
+| Field | Type | Required by workflow |
 | --- | --- | --- |
 | `product_id` | id | Yes |
 | `name` | string | Yes |
@@ -37,13 +37,10 @@ The URLs, product facts, and IDs below are placeholders; replace them with actua
 
 ## Call and result
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_product --input /absolute/path/product.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" update_product --input /absolute/path/product.json
-```
+Call the connector tool `submit_task_data` with `task_type: "ECOM_PRODUCT_UPDATE"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-POST /openapi/v1/tasks with input_info.input as a native object, not a JSON-encoded string. Public examples return data.request_id and data.task_result.result (a JSON string) synchronously. The client parses and preserves it. Do not invent polling/resume IDs when no task_id exists. Preserve uncertain write records and investigate the original operation rather than automatically issuing another POST.
+Read the returned task_result.result once if it is a JSON string. Keep the actual receipt. Do not repeat uncertain writes.
 
-The CLI checks current detail and product ID before updating, retaining unspecified replacement fields. Supply the current or intended name. Explicit arrays replace prior values. product_profile accepts product_type, target_audience, usage_scenario, emotional_appeal, brand_tone, market_language, marketing_suggestion and string arrays selling_points, visual_hooks and competitor_list. Dry runs skip the lookup. Recheck after saving because concurrent changes remain possible.
+Read current product detail, retain all writable values the user wants to keep and verify the returned ID after the write.
 
-[Product library and creative inputs](../resources/products.md) · [Task records and recovery](../runtime/task-lifecycle.md) · [Authentication](../runtime/authentication.md)
+[Product library and creative inputs](../resources/products.md) · [Task records and recovery](../runtime/task-lifecycle.md)

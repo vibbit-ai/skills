@@ -1,8 +1,10 @@
 # Material import and reuse
 
-When browsing or choosing library materials, use the [material picker](../runtime/material-picker.md) if the host exposes `vibbit_show_material_picker`. The Skill retrieves real pages and previews and validates selections; the MCP only displays them. Existing exact selections continue directly. The resource and source-interval rules below still apply.
+For browsing and user selection, prefer the [OAuth interactive component](../runtime/interactive-resources.md) attached to the existing business tool.
 
-The client supports [upload](../api/upload_info.md), [video import](../api/import_material_videos.md) and [import queries](../api/get_material_import.md). OSS transfer and library import are separate: manual imports require an IMPORTED item with a real material_id. Seedance service registration follows the rule below without an extra import. Material listing, batch lookup, detail and search are available below.
+When browsing or choosing library materials, list or search through the connector, show real candidates, and let the user choose by name or ID. Existing exact selections continue directly. The resource and source-interval rules below still apply.
+
+The connector supports [upload](../api/upload_info.md), [video import](../api/import_material_videos.md) and [import queries](../api/get_material_import.md). OSS transfer and library import are separate: manual imports require an IMPORTED item with a real material_id. Seedance service registration follows the rule below without an extra import. Material listing, batch lookup, detail and search are available below.
 
 Final semantic matching for mixcuts and B-roll belongs to the Agent; see [Agent semantic mixcut](../workflows/semantic-mixcut.md). search_materials is optional candidate retrieval; list, batch, and detail reads can serve a bounded pool directly. Search has no material_ids filter: intersect with the allowed pool, and inspect unindexed pool assets after misses without widening scope. Pair descriptions with actual viewing/listening and retain selected source intervals and evidence.
 
@@ -44,7 +46,7 @@ Keep structured scripts, template revisions, identity definitions, story state, 
 | Seedance generated video | Already registered by the service; retain task/output and reuse existing materials without importing again |
 | Save for content search or analysis | Explicitly use auto_ingest=true and check analysis when downstream work needs it |
 | Store only or retrieve later by name | auto_ingest=false; stop after a real material ID is obtained |
-| Register a local image/audio file | Use register_material after permanent upload. Verify the returned ID. |
+| Register a local image/audio file | Use [register_material](../api/extended-operations.md) after permanent upload and verify the actual material ID. |
 
 ## Generated results, names and groups
 
@@ -52,7 +54,7 @@ Seedance API video outputs are automatically registered by the service, includin
 
 New adopted videos produced by repairs, composition, dubbing or burned-in captions are separate outputs. Archive adopted final videos and reusable shots by default; retain candidates/history according to user requirements. Reuse a processing service's automatic registration when available. Only upload once and import a new output when archiving is needed and it is confirmed not registered. Exclude temporary trims, masks, caches and intermediate transcodes. Renaming, refreshing signed URLs and downloading the same bytes again do not create new materials. Compression or container-only variants remain delivery records unless cloud reuse requires separate storage. Check other capabilities for server registration instead of generalizing from Seedance or a missing ID. Honor no-archive requests for extra Skill actions without promising to disable server retention.
 
-Use shared [image archiving](../runtime/image-archiving.md) for reusable generated images, requested metadata and versions. Verify existing image IDs first. With authorization use register_material for permanent uploads or import_material_urls for external images. Keep pending records until verified. Exclude technical masks, caches and debug files. Never regenerate to resolve an archive problem.
+Use [keeping generated images](../runtime/image-archiving.md) for reusable generated images, requested metadata and versions. Verify and reuse explicitly associated image IDs; use [URL imports for images or permanent registration for uploaded images and audio](../api/extended-operations.md). Exclude technical masks, caches and debug files. Never regenerate to resolve an archive problem.
 
 For videos requiring a new import, use the user's name, otherwise derive a meaningful product/work, purpose and version name for each item. Pass collection_name for an explicitly selected existing group; otherwise omit it. For an explicit product association, use [product binding](products.md#linked-product-materials) once the import returns a verified material ID.
 
@@ -60,6 +62,6 @@ Keep the relationship between generation task, local work/artifact version, actu
 
 Use actual material IDs, registration receipts and local hashes to identify an existing output. Private version records link sources, processing/adopted intervals and new output/material IDs. Confirm cloud product associations from the lookup or binding response.
 
-Track generation, import and analysis independently. Preserve generated video and the original import journal when archiving is blocked; do not regenerate. Handle failed batch items separately and never replace an uncertain import with another POST.
+Track generation, import and analysis independently. Preserve the generated video and the original import task ID when archiving is blocked; do not regenerate. Handle failed batch items separately and never replace an uncertain import with another request.
 
 Structured scripts, talent and scenes remain in the [private creative library](../workflows/creative-library.md). Saving a local script template does not automatically upload its source reference; archive user-provided references only when cloud storage is requested. Material IDs, avatar IDs, voice IDs and local template IDs are distinct.

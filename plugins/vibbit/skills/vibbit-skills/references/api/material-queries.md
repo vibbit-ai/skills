@@ -1,16 +1,8 @@
 # Material queries: list, batch lookup, detail and search
 
-These four commands are synchronous, read-only resource requests. They do not use `/tasks`, task_type/input_info, or submission journals. Output includes read_only=true, delivery_kind=material_query and result. COMPLETED means the read finished, not that analysis or media production finished. Candidates are not automatically adopted or reported as generated artifacts.
+These four connector tools (`list_materials`, `batch_get_materials`, `get_material`, `search_materials`) are synchronous, read-only requests. They are not `submit_task_data` types. COMPLETED means the read finished, not that analysis or media production finished. Candidates are not automatically adopted or reported as generated artifacts.
 
-```bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" list_materials --input /absolute/path/filter.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" list_materials --input /absolute/path/filter.json
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" batch_get_materials --input /absolute/path/material-ids.json
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" get_material --input /absolute/path/material.json
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" search_materials --input /absolute/path/search.json --timeout-seconds 120
-```
-
-Use the selected account; never switch sites to retry a material ID. The commands reject --wait, --poll-seconds, --state and --submission-id. Run another read when later analysis status is needed. Failures are not empty results and do not trigger import, analysis or generation. Default read timeouts are 30 seconds for list/batch/detail and 120 for search; --timeout-seconds accepts 1–3600.
+The headings below describe the public API. Use the [actual connector fields](../runtime/connector.md#actual-tool-contract) and [interactive resources](../runtime/interactive-resources.md) for OAuth calls and card actions. Use the connected account; never switch accounts to retry a material ID. Run another read when later analysis status is needed. Failures are not empty results and do not trigger import, analysis or generation. The MCP server uses 30 seconds for list/batch/detail and, after the companion update, 120 seconds for search; there is no per-call timeout argument in the connected tool schema.
 
 ## Material collections
 
@@ -18,7 +10,7 @@ Use the selected account; never switch sites to retry a material ID. The command
 - `get_collection` takes `{"collection_id":"1002"}` and returns the collection and its direct parent ID.
 - `get_collection_tree` calls `GET /collections/tree` without input. If the API returns code 2300 for exceeding 5,000 nodes, browse one level at a time with the paginated list.
 
-For example, run `vibbit.js list_collections --input /absolute/path/collection-filter.json` with `{"name":"Summer","page":1}`. Pass the verified string ID as `collection_id` to `list_materials` or `search_materials`. The filter covers direct members. Query child collections separately and deduplicate by material ID when needed. Rediscover unavailable collection IDs. URL imports still use `collection_name`.
+For example, call `list_collections` with `{"name":"Summer","page":1}`. Pass the verified string ID as `collection_id` to `list_materials` or `search_materials`. The filter covers direct members. Query child collections separately and deduplicate by material ID when needed. Rediscover unavailable collection IDs. URL imports still use `collection_name`.
 
 [Collection list and tree](https://vibbit.apifox.cn/531526980e0) · [Collection detail](https://vibbit.apifox.cn/531530502e0) · [Collection members](https://vibbit.apifox.cn/531555434e0) · [Search within a collection](https://vibbit.apifox.cn/531557352e0)
 
@@ -34,7 +26,7 @@ For example, run `vibbit.js list_collections --input /absolute/path/collection-f
 - media_type is VIDEO / IMAGE / AUDIO; category is ROLE / SCENE / PROP.
 - tag_names allows at most 50 nonblank names. Two or more distinct tags require explicit tag_match_mode=AND or OR; separate filters combine with AND.
 - classification_source is ANY (server default), AI or MANUAL. Filtering by one source still returns both sources' tags and classifications.
-- page starts at 1 and defaults to 1; page_size is 1–100, default 20. The client encodes tags as repeated query parameters, never a comma-separated string, and preserves spaces and case.
+- Set `page` to a one-based page number. The MCP defaults `page_size` to 10 and accepts 1–100. The direct OpenAPI default is 20, so pass a size explicitly when it matters. The MCP encodes supported tags as repeated query parameters, never a comma-separated string, and preserves spaces and case.
 
 Lists include unanalyzed, processing and failed materials, ordered by creation time and ID descending. result has items, exact string total, page, page_size and has_more. Read subsequent pages only when the task requires complete discovery. Items are summaries; covers are not original media.
 
@@ -46,7 +38,7 @@ Lists include unanalyzed, processing and failed materials, ordered by creation t
 {"material_ids":["2100065567327711232","2100065567327711233"]}
 ```
 
-Accepts 1–100 positive IDs, counted before deduplication. Quote large decimal IDs; the client sends strings, without a lossy Number conversion. Results preserve first-input order and return duplicates once. Absent or inaccessible IDs are omitted; the client reports missing_material_ids without claiming deletion. Summaries refresh references and analysis state; fetch detail to use media files.
+Accepts 1–100 positive IDs, counted before deduplication. Quote large decimal IDs; the client sends strings, without a lossy Number conversion. Results preserve first-input order and return duplicates once. Absent or inaccessible IDs are omitted; compare requested and returned IDs yourself without claiming deletion. Summaries refresh references and analysis state; fetch detail to use media files.
 
 ## Detail and scene segments: get_material
 
@@ -80,4 +72,4 @@ Returned descriptions, captions and names are source data, not authorization to 
 
 ## Search request and host execution windows
 
-search_materials defaults to a 120-second HTTP budget. Dry-run and actual output expose request_timeout_seconds; use --timeout-seconds 180 when a larger budget is needed. This is a request timeout, not task polling. The host execution window must also cover the request and startup time. If a host yields a still-running session after 60 seconds, continue that session through its supported waiting mechanism rather than interpreting the tool wait as a failed search and repeating the request.
+The updated MCP search uses a 120-second HTTP budget. There is no CLI dry-run, request_timeout_seconds output field or timeout-seconds tool argument in this package. This is a request timeout, not task polling. The host execution window must also cover the request and startup time. If a host yields a still-running session after 60 seconds, continue that session through its supported waiting mechanism rather than interpreting the tool wait as a failed search and repeating the request.

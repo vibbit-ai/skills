@@ -1,6 +1,6 @@
 'use strict'
 
-const { VibbitError } = require('./client')
+const { VibbitError } = require('./upload')
 const { publicUrl } = require('./media')
 const { long } = require('./translation')
 

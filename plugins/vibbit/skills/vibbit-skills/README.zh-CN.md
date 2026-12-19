@@ -1,5 +1,3 @@
-# 标准插件中的 Vibbit Skill
+# Vibbit 标准插件
 
-本目录是正式标准 Skill 加数字人、素材与商品选择器适配。使用完整 `vibbit` 插件安装和升级，方法见上两级发行包 README。MCP 为 `https://mcp.vibbit.cn/mcp`，业务凭据与国内／国际站选择继续由原 Skill 客户端管理。
-
-脚本以实际加载的 SKILL.md 目录为准；交互选择见[数字人说明](references/runtime/avatar-picker.md)、[素材说明](references/runtime/material-picker.md)和[商品说明](references/runtime/product-picker.md)。独立 `skills add` 或 `skills update` 不负责安装本组合插件。
+在客户端为 Vibbit 的 [MCP 连接](references/runtime/connector.md)授权，选择国内站工作空间。素材、数字人和商品等[交互组件](references/runtime/interactive-resources.md)按客户端实际支持显示。安装和更新使用完整插件安装器。

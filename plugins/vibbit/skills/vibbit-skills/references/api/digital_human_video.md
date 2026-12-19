@@ -6,7 +6,7 @@ Task type: `DIGITAL_HUMAN_VIDEO_GENERATION`. Mode: `async`; actual behavior and 
 
 ## Inputs
 
-Client fields and minimum requirements follow; the server may impose additional checks.
+Workflow fields and minimum requirements follow; the server may impose additional checks.
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -24,13 +24,9 @@ Replace example URLs/IDs with real accessible assets and resources before submit
 
 ## Call
 
-~~~bash
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" digital_human_video --input /absolute/path/request.json --dry-run
-node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" digital_human_video --input /absolute/path/request.json
-~~~
+Call the connector tool `submit_task_data` with `task_type: "DIGITAL_HUMAN_VIDEO_GENERATION"` and the fields above as `input` (a JSON object, not a JSON string). Synchronous types return the result in the response; asynchronous types return a `task_id` for `get_task_status`.
 
-The client uses `input_info.input = JSON.stringify(input)` inside the input_info object. Do not change encoding and automatically resubmit after an error.
 
 Use an actual selected avatar ID and readable audio URL. Preserve large IDs as strings. A local audio path must be uploaded first. See [digital-human video](../capabilities/generation/digital-human-video.md).
 
-[Authentication](../runtime/authentication.md) · [Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)
+[Task lifecycle](../runtime/task-lifecycle.md) · [Troubleshooting](../runtime/troubleshooting.md)

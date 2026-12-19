@@ -1,0 +1,32 @@
+{
+  "command": "seedance",
+  "variable": "opening",
+  "revision": "example-v1",
+  "base": {
+    "model": "doubao-seedance-2-5-260628",
+    "duration_seconds": 5,
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "omni_reference_task_type": "reference",
+    "generate_audio": false
+  },
+  "shared": "商品外观和机位不变，仅制作首镜备选，正文使用同一条实拍。",
+  "items": [
+    {
+      "id": "v1",
+      "evidence": "同一杯子正面照",
+      "change": "以提问开场"
+    },
+    {
+      "id": "v2",
+      "evidence": "同一杯子正面照",
+      "change": "以产品细节开场"
+    },
+    {
+      "id": "v3",
+      "evidence": "同一杯子正面照",
+      "change": "用杯盖打开的动作开场"
+    }
+  ],
+  "image": "https://example.com/blue.jpg"
+}

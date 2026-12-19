@@ -10,7 +10,7 @@ Record what is relevant and known:
 - The reviewed file/version, actual viewing/listening coverage, probe results, issues, and unchecked areas.
 - Intended delivery or cloud subtitle/packaging step, placement, audio handling, and subtitle time basis.
 - Real uploaded URL, actual library material ID only if registration succeeded, and relevant expiry.
-- Real cloud task ID, redacted journal, state, and final result.
+- Real cloud task ID, state, and final result.
 
 Local artifact IDs, material-library IDs, and server task IDs are distinct. Do not save temporary upload credentials. Handle credential-bearing URLs according to the service's privacy requirements.
 

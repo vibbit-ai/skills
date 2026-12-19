@@ -4,7 +4,7 @@
 
 ## Save once and reuse by purpose
 
-Save a completed query response or CLI result as `completed-asr.json`. Task journals support query recovery and do not contain full transcripts. Continue querying the original task when unfinished; pending or failed output is not caption evidence.
+Save a completed `get_task_status` response as `completed-asr.json`. Continue querying the original task when unfinished; pending or failed output is not caption evidence.
 
 ```bash
 node "$VIBBIT_SKILL_DIR/scripts/transcript.js" normalize \
@@ -83,3 +83,7 @@ words exports only complete, positive-duration, ordered word evidence matching e
 Import valid word files with `production.js import-timing` under [local production](local-production.md), then bind word events. Usually record adopted speech as its own `kind: "audio"` output and import timing for that same file. The run's timing references this audio output, with `at_seconds` defining its program placement; verify the avatar video's soundtrack and synchronization relationship separately.
 
 `media_sha256` belongs to the file associated during normalize. Speech audio and an avatar video have different file hashes; never replace the audio hash with a video hash or remove the check to force import. To use a video as the timing source, obtain/verify evidence for that actual video and its soundtrack relationship. File identity and range checks are not acoustic verification.
+
+## Timestamped speaker transcript
+
+After normalizing a `SPEAKER_ASR` result, run `node "$VIBBIT_SKILL_DIR/scripts/speaker-text.js" --input NORMALIZED.json --out NEW.txt`. Preserve original millisecond timestamps, channel and speaker IDs. Never infer names.

@@ -1,8 +1,10 @@
 # Vibbit plugin release source
 
-`vibbit/` contains the complete 2.22.0 Skill + MCP package, the four host adapters, and the installed Skill's self-updater. Its 248 files and executable flags match the release package. `latest.json` points to the stable archive, SHA-256 and content revision.
+`vibbit/` contains the complete 2.23.0 Skill + MCP package, the four host adapters, and the installed Skill's self-updater. Its 239 files and executable flags match the release package. `latest.json` points to the stable archive, SHA-256 and content revision.
 
-Install or update with:
+The plugin uses [host-managed MCP OAuth](vibbit/skills/vibbit-skills/references/runtime/connector.md) for the China workspace. The existing server ID identifies all business tools. The host manages tokens. Installation checks do not grant workspace access.
+
+Install or update with the following command.
 
 ```bash
 npx -y vibbit-ai/skills install
@@ -18,7 +20,7 @@ mkdir -p build
 npm pack ./plugins/vibbit --ignore-scripts --pack-destination ./build
 ```
 
-[Package inventory](release-2.22.0.json) records file hashes, modes and archive checksums. The package is private and has no npm dependencies or lifecycle hooks. Keep local builds outside Git.
+[Package inventory](release-2.23.0.json) records file hashes, modes and archive checksums. The package is private and has no npm dependencies or lifecycle hooks. Keep local builds outside Git.
 
 The previous [WorkBuddy OAuth connector inventory](release-2.20.1-workbuddy.json) and [Doubao OAuth plugin inventory](release-2.20.1-doubao.json) list the files in the platform import ZIPs. The platform handles updates for these packages.
 

@@ -22,7 +22,7 @@ Check languages, terminology/brand names, caption choices, original-caption remo
 
 Deliver source → language → final video mappings. Check every requested child/language/final URL, preserve successes, and report failures separately. Only authorized missing portions need new tasks. Review accuracy, pronunciation, timing, lip sync, readability, and visuals; completion state is not quality acceptance.
 
-For a revised render, resume its operation journal and match the exact child, language and business request_id receipt. A completed parent or old video is not a new delivery. Continue authorized review/postproduction after the new final output arrives. Use delivered language captions/snapshots rather than an edited draft as evidence for old media.
+For a revised render, read the operation again with `get_task_status` and match the exact child, language and business request_id receipt. A completed parent or old video is not a new delivery. Continue authorized review/postproduction after the new final output arrives. Use delivered language captions/snapshots rather than an edited draft as evidence for old media.
 
 For a Meta ad's market/persuasion adaptation, use [VB-07](../platforms/meta/localization.md) to establish evidence and a change table before choosing translation or recreation. Plain language replacement does not require the full advertising method suite.
 

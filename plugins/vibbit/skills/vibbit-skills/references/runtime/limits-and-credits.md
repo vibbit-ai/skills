@@ -6,7 +6,7 @@ A clear request for one result normally authorizes its generation. Clarify scope
 
 Read [Seedance parameters](../api/seedance.md) for model/duration/resolution/reference limits. Separate API limits from creative quality advice.
 
-Subtitle removal handles one video per task, without a public batch, callback, or cancellation contract. Client batches default to sequential execution and retain each ID. Independent comic pages may use [bounded concurrency](comic-batching.md); its client limit is not a service quota. Missing pricing/rate-limit details do not imply free use.
+Subtitle removal handles one video per task, without a public batch, callback, or cancellation contract. Batches default to one item at a time, and you keep each task ID. Independent comic pages may use [bounded concurrency](comic-batching.md); that limit is a working rule, not a service quota. Missing pricing/rate-limit details do not imply free use.
 
 [Seedance billing](https://vibbit.apifox.cn/514565013e0) · [Subtitle removal](https://vibbit.apifox.cn/514584287e0)
 

@@ -43,7 +43,7 @@ This is the default for ordinary editing and semantic mixcuts, including when lo
 
 Reuse accessible URLs, or use the supported [upload path](../runtime/media-inputs.md) for local files. Do not require local transcoding first when installation was declined. Use an available client or host API tool.
 
-Cloud selection does not itself solve missing authentication, upload access, or nested track contracts. The CLI checks only part of the payload. Upload credentials alone are not a completed transfer; `upload_info --file` transfers bytes but does not register a library object. A template list provides candidates, not guaranteed application configuration.
+Cloud selection does not itself solve missing authentication, upload access, or nested track contracts. The generic MCP tool does not validate the editing payload. Upload credentials alone are not a completed transfer; `request_upload_info` plus the local `upload.js` helper transfers bytes but does not register a library object. A template list provides candidates, not guaranteed application configuration.
 
 Cloud composition cannot substitute for missing complex animation without an appropriate capability. Identify the exact gap and retain existing work. Do not silently replace a requested effect with generative video or a local imitation of a specific Vibbit style.
 

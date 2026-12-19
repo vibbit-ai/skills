@@ -1,12 +1,12 @@
 # Voices
 
-For an authorized MP3 library reference, use reference_audio_material_id in place of voice_id for text_to_speech. Send exactly one of these fields.
+For an authorized MP3 library reference, use reference_audio_material_id in place of voice_id for [text to speech](../api/extended-operations.md). Send exactly one of these fields.
 
 ## Select a platform voice and read the supplied text
 
-1. Run `vibbit.js list_voices` to get each available voice with its `name`, string `voice_id`, and `preview_url`. Play the supplied audio URL when available. An unconfigured preview is `null`. Reuse an explicitly selected ID. Ask the user to choose if several voices match the same name.
-2. Put the adopted script verbatim in a JSON file, for example `{"text":"Welcome to the show.","voice_id":"1234567890123456789"}`, replacing the example ID. Run `vibbit.js text_to_speech --input /absolute/path/speech.json --submission-id <unique-submission-id>`. Text can contain up to 10,000 characters. The platform voice settings control speech rate and volume.
-3. The synchronous result contains the MP3 `audio_url` and optional `duration_seconds`. After review, use the URL directly for [avatar video](../api/digital_human_video.md) or editing. The request defaults to a 120-second budget, adjustable with `--timeout-seconds`. Repeated submissions incur another charge. Keep the submission record and check the outcome after a timeout.
+1. Call `submit_task_data` with `task_type: "VOICE_LIST"` and `input: {}` to get each available voice with its `name`, string `voice_id`, and `preview_url`. Play the supplied audio URL when available. An unconfigured preview is `null`. Reuse an explicitly selected ID. Ask the user to choose if several voices match the same name.
+2. Call `submit_task_data` with `task_type: "TEXT_TO_SPEECH"` and the adopted script verbatim, for example `{"text":"Welcome to the show.","voice_id":"1234567890123456789"}`, replacing the example ID. Text can contain up to 10,000 characters. The platform voice settings control speech rate and volume.
+3. The synchronous result contains the MP3 `audio_url` and optional `duration_seconds`. After review, use the URL directly for [avatar video](../api/digital_human_video.md) or editing. Synthesis can take up to about two minutes. Repeated submissions incur another charge, so after a timeout do not resubmit; say the outcome is uncertain.
 
 [Voice list](https://vibbit.apifox.cn/532562398e0) · [Text to speech](https://vibbit.apifox.cn/532562427e0)
 

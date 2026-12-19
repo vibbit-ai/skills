@@ -1,6 +1,6 @@
 # Cloud media composition
 
-Use [compose](../../api/compose.md), task type `MEDIA_PRODUCTION`, for supported cloud assembly. Preserve the exact nested field names and mixed casing in `packing_origin`, tracks, and `video_packing_template`. The CLI's top-level validation does not validate every nested track field.
+Use [compose](../../api/compose.md), task type `MEDIA_PRODUCTION`, for supported cloud assembly. Preserve the exact nested field names and mixed casing in `packing_origin`, tracks, and `video_packing_template`. The generic MCP task tool does not validate nested editing tracks; validate the plan before submission.
 
 This is the default execution path for ordinary editing and [Agent semantic mixcut](../../workflows/semantic-mixcut.md). The Agent’s [audio/picture plan](../../contracts/semantic-mixcut.md) is not a request body: map only verified source intervals, placements, audio choices, and captions to supported fields. Verify per-clip muting, video-source sound, independent audio placement, and gain against the real contract; global original_volume does not establish per-clip control. Neither mixcut.js nor compose dry-run proves complex edits executable. Retain the plan and identify missing fields rather than using private website endpoints or silently rendering locally.
 
