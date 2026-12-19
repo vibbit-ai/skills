@@ -1,5 +1,21 @@
 # Changelog / 更新记录
 
+## 2.24.0 — 2026-12-20 · Standard plugin / 标准插件
+
+[GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.24.0) · zGissing
+
+- **China (`app.vibbit.cn`)** uses the existing Vibbit MCP connection. Authorize the China workspace in your client. The host handles OAuth and renewal at `https://mcp.vibbit.cn/mcp`. China operations ignore saved API keys. Available tools and interactive cards depend on host support.
+- **International (`app.vibbit.ai`)** uses an international API Key. Reuse a previously saved international key or verify one in the local form. You can also set `VIBBIT_GLOBAL_API_KEY` in your host's credential settings. International requests go to `https://openapi.vibbit.ai/openapi/v1` and do not require China OAuth.
+- If using `VIBBIT_API_KEY` or `VIBBIT_OPENAPI_KEY`, confirm the key belongs to the international account and set `VIBBIT_REGION=global` or the official international `VIBBIT_BASE_URL` in the host. Unscoped legacy variables are ignored. Keep keys out of chat.
+- Tell the assistant which account to use. Credits, private assets and tasks stay with their original site. Authentication failures never trigger retries on the other site. Check the original receipt before repeating any uncertain submission.
+
+- **国内站（`app.vibbit.cn`）** 沿用现有 MCP 连接。在客户端授权国内站工作空间，由客户端管理 `https://mcp.vibbit.cn/mcp` 的 OAuth 登录和续期。国内站不读取旧 API Key。可用工具和交互卡片取决于客户端支持。
+- **国际站（`app.vibbit.ai`）** 使用国际站 API Key。可以复用已保存的国际站密钥、在本机页面验证新密钥，或在宿主凭据设置中配置 `VIBBIT_GLOBAL_API_KEY`。国际站业务直接访问 `https://openapi.vibbit.ai/openapi/v1`，无需授权国内站 MCP。
+- 使用旧变量 `VIBBIT_API_KEY` 或 `VIBBIT_OPENAPI_KEY` 时，请先确认密钥属于国际站，并在宿主中指定 `VIBBIT_REGION=global` 或国际站官方 `VIBBIT_BASE_URL`。未指定站点的旧变量会被忽略。不要在对话中粘贴密钥。
+- 首次使用可告诉助手使用哪个站点。积分、私有素材和任务归属原站。授权失败不会换站重试，提交结果不明时先查原站回执。
+
+The standalone Skill remains on 2.22.0 with CLI sign-in. 独立 Skill 保持 2.22.0 和 CLI 授权。
+
 ## 2.23.0 — 2026-12-20 · Standard plugin / 标准插件
 
 [GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.23.0) · zGissing

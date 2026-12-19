@@ -23,7 +23,7 @@ async function readPrivate(file) {
     )
       throw new Error('Journal must be a private regular file')
     const value = parseJson(await handle.readFile('utf8'))
-    if (value.version !== 1 || value.kind !== 'oauth_task_note')
+    if (value.version !== 1 || value.kind !== 'oauth_task_note' || (value.site !== undefined && value.site !== 'cn'))
       throw new Error('Unexpected journal format')
     return value
   } finally {
@@ -97,6 +97,7 @@ async function main(argv) {
     const record = {
       version: 1,
       kind: 'oauth_task_note',
+      site: 'cn',
       phase: 'PREPARED',
       request,
       request_sha256: crypto.createHash('sha256').update(stringifyJson(request)).digest('hex'),

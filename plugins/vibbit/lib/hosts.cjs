@@ -28,7 +28,9 @@ function validatePackage(root) {
   for (const file of ['scripts/vibbit.js', 'scripts/lib/auth-store.js', 'scripts/lib/client.js', 'scripts/cli', 'scripts/webhook-receiver.js']) {
     if (fs.existsSync(path.join(skill, file))) throw new Error('OAuth 插件中发现旧版业务客户端：' + file)
   }
-  for (const file of ['SKILL.md', 'references/runtime/connector.md', 'scripts/prepare-task.js', 'scripts/task-note.js', 'scripts/plugin-update.cjs', 'agents/openai.yaml']) {
+  for (const file of ['SKILL.md', 'references/runtime/connector.md', 'scripts/prepare-task.js', 'scripts/task-note.js', 'scripts/plugin-update.cjs', 'agents/openai.yaml',
+    'global/guide.md', 'global/references/runtime/authentication.md', 'global/scripts/vibbit.js',
+    'global/scripts/lib/client.js', 'global/scripts/lib/auth-store.js', 'global/scripts/lib/auth-setup.js']) {
     if (!fs.statSync(path.join(root, 'skills/vibbit-skills', file)).isFile()) throw new Error(`缺少 Skill 文件：${file}`)
   }
   files(root)

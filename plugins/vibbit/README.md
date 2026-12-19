@@ -1,6 +1,6 @@
 # Vibbit 标准 Skill + MCP 组合包
 
-版本：`2.23.0`，包含标准 Skill、生产 MCP 和 Codex、WorkBuddy、Claude Code、OpenClaw 安装器。生产 MCP 为 `https://mcp.vibbit.cn/mcp`。在线业务统一使用客户端管理的 MCP OAuth。通过 GitHub 仓库 `vibbit-ai/skills` 的 Release 分发，无需 npm 账号。
+版本：`2.24.0`，包含标准 Skill、生产 MCP 和 Codex、WorkBuddy、Claude Code、OpenClaw 安装器。生产 MCP 为 `https://mcp.vibbit.cn/mcp`。国内站使用客户端管理的 MCP OAuth，国际站使用 API Key。通过 GitHub 仓库 `vibbit-ai/skills` 的 Release 分发，无需 npm 账号。
 
 ## 安装
 
@@ -11,16 +11,16 @@
 Codex：
 
 ```bash
-npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.23.0/vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install --host codex --restart
+npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.24.0/vibbit-ai-plugin-installer-2.24.0.tgz vibbit-install --host codex --restart
 ```
 
 WorkBuddy：
 
 ```bash
-npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.23.0/vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install --host workbuddy --restart
+npx -y --package=https://github.com/vibbit-ai/skills/releases/download/v2.24.0/vibbit-ai-plugin-installer-2.24.0.tgz vibbit-install --host workbuddy --restart
 ```
 
-同包还支持 `--host claude` 和 `--host openclaw`，省略 `--host` 自动识别，`--host all` 要求四端都存在。以上命令固定使用 2.23.0；加 `--update-channel stable` 才跟随之后的稳定版。不会从 npm registry 查找 `@vibbit-ai/plugin-installer`。
+同包还支持 `--host claude` 和 `--host openclaw`，省略 `--host` 自动识别，`--host all` 要求四端都存在。以上命令固定使用 2.24.0；加 `--update-channel stable` 才跟随之后的稳定版。不会从 npm registry 查找 `@vibbit-ai/plugin-installer`。
 
 完整解压 ZIP 后，自动识别已安装的客户端：
 
@@ -37,16 +37,16 @@ node install.cjs install
 也可使用同次构建的本地 npm 包，不需要先发布到 npm：
 
 ```bash
-npx --offline --yes --package ./vibbit-ai-plugin-installer-2.23.0.tgz vibbit-install install
+npx --offline --yes --package ./vibbit-ai-plugin-installer-2.24.0.tgz vibbit-install install
 ```
 
 插件 ID：`vibbit@vibbit-local`；Skill：`vibbit-skills`。旧测试插件 `vibbit-test` 是另一插件，本安装器不会删除它或其他独立 Skill。测试时明确使用 `vibbit` 插件内的 Skill，并以实际加载路径定位脚本。
 
-## 交互选择
+## 国内站交互选择
 
 完整插件包含数字人、素材与商品选择的 Skill 适配。素材可预览图片、视频、音频，视频详情沿用“素材信息 / 镜头拆分”两个 Tab，镜头内展示已有转录与内容分析；商品可查看详情并显式选择参考图。浏览、预览与选择均不会自行启动生成或素材分析。
 
-业务请求通过生产 MCP 完成。选择器绑定实际查询结果，客户端无法展示交互卡片时，使用同一连接返回的文字、文件和媒体供用户确认。安装成功后仍需在客户端完成授权。
+国内站业务通过生产 MCP 完成。国际站通过国际站 API 获取可用资源，直接展示可选项。选择器绑定实际查询结果，客户端无法展示交互卡片时，使用同一连接返回的文字、文件和媒体供用户确认。安装成功后仍需在客户端完成授权。
 
 ## 不同客户端的生效方式
 
@@ -83,16 +83,15 @@ GitHub 短命令 `npx -y vibbit-ai/skills install` 安装的插件默认跟随�
 
 ## 首次使用与升级
 
-1. 打开客户端中已安装插件的 MCP 连接，按提示信任并授权 Vibbit。保留原服务器标识 `vibbit-avatar-picker`，它承载全部在线业务。确认地址为 `https://mcp.vibbit.cn/mcp`，选择国内站账号和工作空间。客户端负责 OAuth 登录和续期。
-2. 首次验证可说「列出我素材库里的第一条素材，不要上传或生成」。连接成功且返回空列表也表示读请求已完成。若未连接、授权回调不受支持或缺少业务工具，重新加载插件并检查客户端的远程 MCP OAuth 支持。安装检查只核对文件和配置。
-3. 插件不读取或删除旧版密钥，原登录不会自动迁移。切换工作空间后重新核实素材与任务，写入状态不明时先查原回执。请勿在对话中填写任何密钥或令牌。只做分镜和本地校验时无需登录。
+请告诉助手你使用的账号站点。只做分镜和本地校验时无需登录。安装检查只核对文件和配置。
+
+- **国内站**（`app.vibbit.cn`）在客户端信任并授权 `https://mcp.vibbit.cn/mcp`，选择国内账号和工作空间。原连接标识仍为 `vibbit-avatar-picker`。客户端负责 OAuth 登录和续期。国内站不读取旧密钥。需要客户端支持远程 MCP OAuth，交互卡片和具体工具以客户端实际提供为准。
+- **国际站**（`app.vibbit.ai`）可复用已保存的国际站密钥。首次使用按[国际站授权说明](skills/vibbit-skills/global/references/runtime/authentication.md)在本机页面验证，或在宿主凭据设置中配置 `VIBBIT_GLOBAL_API_KEY`。仅在已明确指定国际站环境时才识别旧版通用密钥变量。国际站业务无需授权国内 MCP。
+- 首次验证可说「用国际站列出第一条素材，不要上传或生成」或「用国内站列出第一条素材，不要上传或生成」。不要在对话中填写密钥或令牌。
 
 ## 适用范围
 
-- 此版本仅连接国内站。国际站账号、积分和素材不能自动迁移。依赖国际站的用户请在升级前确认工作空间，或使用独立 Skill 的对应站点。
-- 主动查询原任务进度，插件不配置 Webhook。单独翻译询价、翻译后的 SRT 文件下载和画布数字节点查询取决于客户端实际提供的工具。
-- 需要客户端支持远程 MCP 和 OAuth。信任服务器、完成登录、成功调用工具与渲染组件是不同步骤。不要把安装成功当成授权完成。
-- 云任务及账号查询均经 OAuth 工具。签名上传由本地助手按临时存储指令传输文件。插件更新从 GitHub 取回完整发行包，独立 Skill 与市场包分别更新。
+两站的账号、积分、素材和任务相互独立。切换后重新核实可用资源，任务状态不明时先查原站回执。授权失败时不会跨站重试。国内站按回执查询任务进度，不配置 Webhook。国际站按国际站 Open API 的支持范围执行。插件更新从 GitHub 取回完整发行包，独立 Skill 与市场包分别更新。
 
 ## 包结构与验证范围
 

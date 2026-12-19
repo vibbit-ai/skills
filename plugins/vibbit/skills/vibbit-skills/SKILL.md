@@ -2,14 +2,23 @@
 name: vibbit-skills
 description: "Create, translate and edit videos with Vibbit. Animate photos, make ads from product links, dub a clip, remove burned-in captions, transcribe speakers, edit subtitles, cut highlights or make an avatar read a script. Use for product images, comics, voiceovers, audio separation, media libraries and existing Vibbit tasks. Keep requests for ideas or prompts in planning. Skip ordinary text translation and ad placement. 适用于图生视频、带货广告、视频翻译配音、去字幕、访谈分人转写、双语字幕、高光剪辑、数字人口播和素材管理。"
 metadata:
-  version: "2.23.0"
+  version: "2.24.0"
 ---
 
 # Vibbit Video Generator & Editor
 
-Use the [Vibbit MCP connection](references/runtime/connector.md) for every business operation. The host handles OAuth for the selected China workspace. Never use local credentials, another Skill or a direct API call. No sign-in is needed for local work or planning.
+## Choose the account site before going online
 
-Before the first online operation in a conversation, follow the [complete plugin update check](references/runtime/skill-updates.md) once. Skip active production and disabled updates. After an update, reread this entry and retain original task receipts.
+Planning and local checks need no sign-in. Reply in the user's language. Use the requested language for the deliverable. Neither language, sales market nor a product link selects an account.
+
+1. For an existing task or asset, use its original site and workspace. For new work follow the user's explicit choice, a confirmed account URL or the confirmed site in this conversation. If unclear or conflicting, ask which account they use (国内站 or 国际站) before contacting either service. Never probe both.
+2. Before the first online operation in a conversation, follow the [complete plugin update check](references/runtime/skill-updates.md) once. Skip active production and disabled updates. After an update, reread this entry and retain original task receipts.
+3. **International / 国际站 (`app.vibbit.ai`)** — follow only the [international API Key guide](global/guide.md) and its own references. No MCP connection, tool discovery, picker or OAuth login is required on this route. Stop reading the China workflow here.
+4. **China / 国内站 (`app.vibbit.cn`)** — continue below. Use the [Vibbit MCP connection](references/runtime/connector.md) for every business operation. The host handles OAuth. Never run the international client or use local credentials, another Skill or direct API calls here.
+
+Keep the site, workspace and original IDs with receipts. Never move secrets, private IDs, uploads or jobs between sites. Never switch sites on an authorization error, timeout or missing capability. Resolve uncertain writes at the original site first. On an explicit site or workspace change, recheck available resources before new work. Never request secrets in chat.
+
+## China workspace only · 以下为国内站流程
 
 Inspect the host's tool list before submitting. Where these guides say `submit_task_data`, if only `submit_task` is available with the same `task_type` and `input` schema, choose it before the first attempt. Never retry a write by switching tools. After a timeout or expired session, check the original task first. If a tool is unavailable, keep progress and explain the specific missing capability.
 

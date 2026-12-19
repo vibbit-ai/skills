@@ -121,7 +121,7 @@ async function main(argv = process.argv.slice(2), deps = {}) {
     }
   }
   if (!opts.check && !opts.status && !opts.automatic && !opts['reload-only']) {
-    log('首次在线使用请在客户端授权 Vibbit MCP，选择国内站工作空间。安装检查不会登录或生成内容。')
+    log('国内站在客户端授权 Vibbit MCP，国际站使用国际站 API Key。安装检查不会登录或生成内容。')
   }
   if (opts['result-file'] && !opts.check && !opts.status) common.writeJson(path.resolve(opts['result-file']), { version, hosts: reports })
   return code

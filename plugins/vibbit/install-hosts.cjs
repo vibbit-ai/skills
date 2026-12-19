@@ -100,7 +100,7 @@ async function main(argv = process.argv.slice(2)) {
     const state = report.reload.activeClientVerified ? '已请求实际运行时重新加载' : ['restarted', 'started'].includes(restart) ? '客户端已重新启动，待会话确认工具可用' : opts['no-reload'] ? '已按参数跳过刷新' : '安装完成，刷新尚未完成'
     console.log(`${report.host}：${state}。`)
   }
-  console.log('首次使用请按客户端提示信任并授权 Vibbit MCP，选择国内工作空间。安装器不会改写信任记录。')
+  console.log('国内站请在客户端授权 Vibbit MCP。国际站使用国际站 API Key，请勿在对话中粘贴。安装器不会改写信任记录。')
   console.log('测试：使用 vibbit 插件内的 vibbit-skills，只展示数字人选择卡片，暂不生成视频。')
   const pending = reports.some(report => !report.reload.activeClientVerified && !['restarted', 'started'].includes(report.reload.restart?.state))
   if (pending && !opts['no-reload']) console.log('可在任务结束后用同一命令加 --restart --reload-only 重试；完整原因见安装报告。')

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibbit",
-  "version": "2.23.0",
-  "description": "Generate, translate and edit videos with Vibbit through MCP OAuth",
+  "version": "2.24.0",
+  "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)",
   "author": {
     "name": "Vibbit"
   },
@@ -19,7 +19,7 @@
       "interface": {
         "displayName": "Vibbit",
         "shortDescription": "视频生成、翻译、剪辑和素材管理",
-        "longDescription": "视频、配音、数字人和素材库通过客户端的 MCP OAuth 访问所选国内工作空间。",
+        "longDescription": "生成和翻译视频、制作数字人口播、管理素材。国内站使用 MCP OAuth，国际站使用 API Key。",
         "developerName": "Vibbit",
         "category": "Productivity",
         "capabilities": [
@@ -28,7 +28,7 @@
           "Write"
         ],
         "defaultPrompt": [
-          "使用 vibbit 插件内的 $vibbit-skills，查询我的数字人并展示选人卡片，暂不生成视频。"
+          "使用 vibbit 插件内的 $vibbit-skills，列出我的数字人供选择，暂不生成视频。"
         ]
       }
     }

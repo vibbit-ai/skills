@@ -7,7 +7,7 @@
     {
       "name": "vibbit",
       "source": "./",
-      "description": "Generate, translate and edit videos with Vibbit through MCP OAuth"
+      "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)"
     }
   ]
 }

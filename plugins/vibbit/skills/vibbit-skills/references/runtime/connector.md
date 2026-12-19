@@ -1,6 +1,6 @@
-# Using Vibbit with MCP OAuth
+# China workspace with MCP OAuth
 
-All Vibbit business calls use the production MCP at `https://mcp.vibbit.cn/mcp` and its authorized China workspace. The historical server name `vibbit-avatar-picker` identifies this connection even for generation and editing. Tool names may have a host prefix. Never use the standalone CLI, local account files, a different connector, or direct HTTP for Vibbit business requests. Never request a password, key, token, callback URL or browser cookie. The host manages OAuth, including refresh. Installation, trust and successful authorization are separate states.
+All China workspace business calls use the production MCP at `https://mcp.vibbit.cn/mcp` and its authorized China workspace. The historical server name `vibbit-avatar-picker` identifies this connection even for generation and editing. Tool names may have a host prefix. Never use the standalone CLI, local account files, a different connector, or direct HTTP for Vibbit business requests. Never request a password, key, token, callback URL or browser cookie. The host manages OAuth, including refresh. Installation, trust and successful authorization are separate states.
 
 ## Connect and resume
 

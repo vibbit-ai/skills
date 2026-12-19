@@ -1,7 +1,7 @@
 {
   "name": "vibbit",
-  "version": "2.23.0",
-  "description": "Generate, translate and edit videos with Vibbit through MCP OAuth",
+  "version": "2.24.0",
+  "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)",
   "author": {
     "name": "Vibbit"
   },
