@@ -1,6 +1,6 @@
 ## Load only what the task needs
 
-For translation quotes, standalone SRT translation and downloads, speaker recognition, avatar creation, broadcast sessions, material registration, industry formulas or canvas videos, read [specialized operations](api/extended-operations.md).
+For translation quotes, standalone SRT translation and downloads, speaker recognition, avatar creation, broadcast sessions, material registration or canvas videos, read [specialized operations](api/extended-operations.md).
 
 If installation fails or the installed copy cannot load, follow [installation fallback](runtime/api-client.md#installation-fallback) to continue the authorized Vibbit installation through a marketplace supported by the current platform.
 

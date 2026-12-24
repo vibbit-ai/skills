@@ -1,13 +1,17 @@
 {
   "name": "vibbit",
-  "version": "2.24.0",
-  "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)",
+  "version": "2.25.0",
+  "description": "Remake ads, clone digital avatars, generate videos and dub them in multiple languages with Vibbit",
   "author": {
     "name": "Vibbit"
   },
   "keywords": [
     "vibbit",
     "digital-avatar",
+    "video-translation",
+    "voice-cloning",
+    "seedance",
+    "ad-remakes",
     "materials",
     "products",
     "mcp-apps"

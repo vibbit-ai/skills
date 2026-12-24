@@ -1,6 +1,10 @@
 # Interactive creative resources through OAuth MCP
 
-Interactive tools provide the avatar, material, product, separated-audio, workspace-formula and batch-remake components. Use the current OAuth connector; no extra connection, local picker script or API Key is needed. Card support requires the updated MCP service and a host that supports MCP Apps. Never infer successful display or selection just from a tool returning data.
+Use the current OAuth connector. One business call supplies both the data and the requested card. The host may render the card while you see only JSON.
+
+When the user wants to choose, call once and wait for their selection. Omit `ui` for the default picker or include `ui.action="open"` with options in that same call. If the read already succeeded, reuse it even if you read this guide later. Do not repeat it to check display, fetch covers or build another gallery. Do not claim the user saw a card or made a choice from a tool result alone.
+
+If the user asks to choose again, open a fresh card without the previous `picker_id`. Requested changes to filters, pages, details or refreshes are separate reads. Keep the original task ID for audio. Never repeat a generation or separation to show a card.
 
 ## Open a component
 
@@ -13,7 +17,7 @@ Interactive tools provide the avatar, material, product, separated-audio, worksp
 | One material with metadata and scene clips | `get_material`, with material_id and optional segment_page/segment_page_size |
 | Product library | `submit_task` with task_type ECOM_PRODUCT_LIST, input `{"page":0,"size":12}` |
 | Product detail | `submit_task` with task_type ECOM_PRODUCT_DETAIL, input `{"product_id":"ACTUAL_ID"}` |
-| Digital humans | `submit_task` with task_type QUERY_DIGITAL_HUMAN_LIST, input `{}` |
+| Digital humans | `submit_task` with `{"task_type":"QUERY_DIGITAL_HUMAN_LIST","input":{}}` |
 | Completed separated tracks | `open_audio_tracks` with the original task_id; retain the submitted model |
 
 Each component combines the queries it needs. Material browsing includes collections, filters and pagination. Preview has two video tabs: material information and shot breakdown; content analysis belongs to its scene/shot. Product detail includes its own reference images and linked materials. Reading details, changing a filter or opening a preview does not select resources or authorize production.
@@ -26,11 +30,11 @@ For audio tasks, the server temporarily remembers an explicit model from the ori
 
 In a supported host, card actions call the existing tools through the host bridge and update the same component. Tokens stay with the host/server. The card resolves selections on the server before sending `type:"vibbit.selection"` to the conversation. Use its verified selected data in the already authorized workflow:
 
-- materials: exact material_ids and fresh original media detail;
+- materials: use the confirmed `selected.records[].file_info.url` originals in selection order. Skip further reads unless required details are missing or a URL has expired. Use `get_material_data` for just the affected ID without opening a card.
 - products: product_id, its selected original image_urls and selected linked material_ids;
 - avatars: digital_human_id and its real record; its voice field does not prove a standalone TTS voice ID;
 - audio: original task_id, submitted model and selected exact stems with refreshed audio URLs;
-- formulas: exact workspace structure_ids and fresh records. These are not industry formula_id values.
+- formulas: exact workspace structure_ids and fresh records.
 
 The service binds short-lived snapshots to the current authorization. Detail/browse replaces the previous snapshot, invalidating old card events. Authorization changes, token refresh, expiry or service restart may require opening the original read again. Never recreate production to restore a card or refresh an audio download.
 
@@ -40,7 +44,7 @@ A rejected or uncertain message delivery is not retried through a second channel
 
 ## Fallback
 
-If tools return no vibbit_ui or mark it unavailable, preserve and read the original JSON business result, then offer real names/IDs and host-supported media previews. A component rendering failure never invalidates a successful submission or justifies repeating it. Use business tools for these pickers. The optional ad studio cannot replace a business tool. Do not run removed local picker adapters or install a duplicate connector.
+If the host lacks card support, the result explicitly marks the view unavailable, or the user reports a missing card or asks for a list, offer names, IDs and supported previews from the successful result. A text-only tool log alone does not establish a display failure. Use business tools for these pickers. The optional ad studio cannot replace a business tool. Do not run local picker adapters or install another connector.
 
 [Connector](connector.md) · [Material queries](../api/material-queries.md) · [Task recovery](task-lifecycle.md)
 
@@ -48,7 +52,7 @@ If tools return no vibbit_ui or mark it unavailable, preserve and read the origi
 
 Use the batch panel when the user wants to remake multiple scripts, generate variants or assign products/models across videos. It follows the main canvas configuration: scripts on the left, selected scripts and generation arrangements on the right; per-script structure/original-video mode; optional products and models; per-product quantities and per-output model assignment; model, resolution, ratio, duration, audio and basic requirements. At most 20 videos and eight reference images per person are allowed. One person's images preserve general/face/body purposes. Material images can be grouped as views of the same product; different canonical products cannot be merged. Canvas-only graph selection and file upload are not simulated in this card.
 
-The workspace gallery searches names and structure steps, retains multiple selections across pages and exposes original video, readable steps and transcript. Search is bounded to the first 1,000 records and labels incomplete coverage. Only ANALYZED/PUBLISHED workspace structures are selectable. Industry formulas remain available through list_viral_formulas/list_viral_formula_industries as their existing JSON data.
+The workspace gallery searches names and structure steps, retains multiple selections across pages and exposes original video, readable steps and transcript. Search is bounded to the first 1,000 records and labels incomplete coverage. Only ANALYZED/PUBLISHED workspace structures are selectable.
 
 Browsing, previews and nested asset selection keep the parent configuration and do not authorize generation. The final panel event is `type:"vibbit.batch-remake"`. Its server-resolved plan has `kind:"batch-remake"`, plan_id, execution_mode, requested_count, submitted=false, media_validation_required=true, configuration, verified products/roles/formulas and per-output variants. It is a configuration receipt, not a backend task or completed output.
 

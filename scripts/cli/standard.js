@@ -10,8 +10,8 @@ const { accountLinks, recoveryAction } = require('../lib/account-actions')
 const { VibbitError } = require('../lib/client')
 
 const utilities = {
-  auth: 'login [--no-open] | status [--check] | logout [--region cn|global | --site OFFICIAL_WEB_URL]',
-  account_select: '--region cn|global (verify and remember an existing login)',
+  auth: 'login [--no-open] | status [--check] | logout [--region cn | --site https://app.vibbit.cn]',
+  account_select: '--region cn (verify and remember an existing login)',
   account_links: 'Offline avatar, pricing and billing links for the selected site',
 }
 const environment = {
@@ -23,9 +23,8 @@ const environment = {
     'scripts/captions.js': 'Merge bilingual subtitles or prepare a render',
     'scripts/video-settings.js': 'Read recorded video settings without submitting a task',
   },
-  env: ['VIBBIT_REGION (cn or global)', 'VIBBIT_STATE_DIR (local task journals)'],
-  account_selection:
-    'Explicit region, saved site, installation site hint, then global. Sign in separately at each site.',
+  env: ['VIBBIT_REGION (cn)', 'VIBBIT_STATE_DIR (local task journals)'],
+  account_selection: 'The standalone CLI currently supports Vibbit China only.',
 }
 const flags = { account_select: [], account_links: [] }
 
@@ -43,15 +42,14 @@ async function resolveAccount({ region, site } = {}) {
       (await readPrivate('standard-site.json', preferences())) ??
       (await readPrivate('account.json', {}))
     if (saved && (saved.version !== 1 || typeof saved.region !== 'string' || !saved.region))
-      throw new VibbitError(
-        'configuration',
-        'Select your Vibbit site with --region cn or --region global'
-      )
-    region = saved?.region || hint || 'global'
+      throw new VibbitError('configuration', 'Select Vibbit China with --region cn')
+    region = saved?.region || hint || 'cn'
     source = saved ? 'saved' : hint ? 'site' : 'default'
   }
+  if (region !== 'cn' || (hint && hint !== 'cn'))
+    throw new VibbitError('configuration', 'This CLI only supports Vibbit China. Use --region cn.')
   const { apiBase } = getProfile(region)
-  const environment = region + '-prd'
+  const environment = 'cn-prd'
   const config = {
     host: 'standard',
     ...clients.standard,
@@ -112,8 +110,7 @@ async function handle(command, flags, account, clientFor) {
   const { links } = accountLinks(base)
   const result = { ok: true, base, region, selection_source, links }
   if (command === 'account_select') {
-    if (!flags.region)
-      throw new VibbitError('input', 'account_select requires --region cn or --region global')
+    if (!flags.region) throw new VibbitError('input', 'account_select requires --region cn')
     if (process.env.VIBBIT_REGION && process.env.VIBBIT_REGION !== region)
       throw new VibbitError(
         'configuration',

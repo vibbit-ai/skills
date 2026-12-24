@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "repository": "vibbit-ai/skills",
-  "version": "2.24.0",
-  "revision": "1ab288836dd4d759c7b6b496255aae43b35a5ecf41ed30180087f09fa9b76d30",
+  "version": "2.25.0",
+  "revision": "da47fe251178b866da4f3ba75d7f960e280c76b45ce8d99387a88bdaff8e9273",
   "archive": {
-    "url": "https://github.com/vibbit-ai/skills/releases/download/v2.24.0/vibbit-ai-plugin-installer-2.24.0.tgz",
-    "sha256": "7d48de0ebfe0753725e0b94d43de3d273ffc44f50bb040b718fada4776e80867"
+    "url": "https://github.com/vibbit-ai/skills/releases/download/v2.25.0/vibbit-ai-plugin-installer-2.25.0.tgz",
+    "sha256": "73f15132240c616c00964ac02fe296e2580adcebd3e2e2f35431e2b27b407863"
   }
 }

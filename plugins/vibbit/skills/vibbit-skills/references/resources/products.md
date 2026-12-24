@@ -2,8 +2,7 @@
 
 For browsing and user selection, prefer the [OAuth interactive component](../runtime/interactive-resources.md) attached to the existing business tool.
 
-For browsing and reference-image selection, list real products, read the selected detail, and let the user choose by name or ID; existing selected IDs continue directly.
-
+The product list opens the picker, including access to reference images. Reuse the verified selection. Read product details separately only if requested or if required information is missing.
 
 Query, select, parse, save, update and delete products, supplying real inputs for marketing images, videos and research. Use the connector as described in [connector](../runtime/connector.md); reuse the same workspace and selected product.
 

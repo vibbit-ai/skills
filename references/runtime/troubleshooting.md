@@ -27,3 +27,10 @@ Subtitle removal can damage scene details. Compare source/output; retain the ori
 Example: "The task is still processing. I saved its ID so we can continue checking." For uncertainty: "I saved the request record and will verify acceptance before creating another task."
 
 [Recovery](task-lifecycle.md) · [Capabilities](capability-discovery.md)
+
+
+## Reads, service errors and stalled tasks
+
+- Search matches only COMPLETED analysis with indexed text. An empty search does not establish absence. On a bare error retain the tool, time and available trace ID. Check the name or ID in the library. Never cycle through keywords to diagnose a service failure.
+- Inspect the business code even when HTTP is 200. For a synchronous 500 from TikTok, Google short video, Reddit, Amazon or 1688 research, mark that source unavailable for this run. Do not infer a permission or quota issue, change the request to resubmit, or present unrelated web results as connector data. Keep successful sections and cite their actual sources.
+- For FAILED, including SPEAKER_ASR, stop even if the message suggests retrying. Preserve the receipt, reported reason and available error code. Do not invent a cause. For unchanged progress, including 10%, respect the polling budget and return the original ID for later status checks. Never submit a second job automatically.

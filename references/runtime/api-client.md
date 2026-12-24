@@ -6,8 +6,6 @@ The client and read-only environment checker use Node.js 18+ with no npm depende
 
 Check and reuse [authentication](authentication.md) before network operations. If setup needs user action, preserve progress and provide a real entry using [account continuation](account-continuation.md). Dry runs need no sign-in. Never put credentials in command arguments, request files, the skill, or task records. For avatar covers/images use [image previews](media-preview.md); `preview_url --url IMAGE_URL` converts eligible URLs offline.
 
-Select the account site independently using [authentication](authentication.md). `--region cn|global` scopes a single call; `--site` supplies a website hint for an unconfigured user. Language never changes the API destination.
-
 ## Installation fallback
 
 If first installation fails, or missing files or an unrecognized installation directory prevent loading, the Agent handling installation may use a marketplace supported by the current platform, within the user's authorized Vibbit installation and the host's execution permissions:

@@ -7,7 +7,7 @@
     {
       "name": "vibbit",
       "source": "./",
-      "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)"
+      "description": "Remake ads, clone digital avatars, generate videos and dub them in multiple languages with Vibbit"
     }
   ]
 }

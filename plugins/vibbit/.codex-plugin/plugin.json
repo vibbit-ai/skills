@@ -1,13 +1,17 @@
 {
   "name": "vibbit",
-  "version": "2.24.0",
-  "description": "Generate, translate and edit videos with Vibbit (China MCP OAuth / international API Key)",
+  "version": "2.25.0",
+  "description": "Remake ads, clone digital avatars, generate videos and dub them in multiple languages with Vibbit",
   "author": {
     "name": "Vibbit"
   },
   "keywords": [
     "vibbit",
     "digital-avatar",
+    "video-translation",
+    "voice-cloning",
+    "seedance",
+    "ad-remakes",
     "materials",
     "products",
     "mcp-apps"
@@ -17,8 +21,8 @@
   "requires_local_executor": true,
   "interface": {
     "displayName": "Vibbit",
-    "shortDescription": "视频生成、翻译、剪辑和素材管理",
-    "longDescription": "生成和翻译视频、制作数字人口播、管理素材。国内站使用 MCP OAuth，国际站使用 API Key。",
+    "shortDescription": "数字人口播、爆款拆解与换品复刻、视频翻译配音",
+    "longDescription": "用自拍视频克隆数字人分身和音色，拆解参考视频并换成自己的商品，制作多语种配音和字幕。解析视频分享链接，用 Seedance 生成或续写短片，用 GPT Image 或 Nano Banana 制作商品图。国内站使用 MCP OAuth，国际站使用 API Key。",
     "developerName": "Vibbit",
     "category": "Productivity",
     "capabilities": [
@@ -27,7 +31,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "使用 vibbit 插件内的 $vibbit-skills，列出我的数字人供选择，暂不生成视频。"
+      "拆解这条爆款视频，用我的商品图改编。先给我看分镜。",
+      "用这段自拍视频克隆我的数字人分身和音色。",
+      "把这条视频翻成英语，保留原音色并加英文字幕。"
     ]
   }
 }

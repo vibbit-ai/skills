@@ -90,7 +90,9 @@ function validate(name, input) {
   return { spec, input, warnings: [
     ...(spec.note ? [spec.note] : []),
     ...(spec.validation === 'example_fields_only' ? ['Local checks cover the listed field types only; inspect the service response and actual output before reporting completion.'] : []),
-    ...(name === 'seedance' ? ['URL syntax and reference counts are validated. Remote reachability, redirects, codec, dimensions, file size and duration are not probed. Before using a Seedance 2.5 reference image, inspect its local copy with probe --file IMAGE --profile seedance-2.5-image; each side must be 300..6000 pixels. Prefer the original image over product thumbnails.'] : []),
+    ...(name === 'seedance' ? ['URL syntax and reference counts are validated. Remote reachability, redirects, codec, dimensions, file size and duration are not probed. ' +
+      (models[input.model].omni ? 'For this model, inspect reference images locally' : 'Before using a Seedance 2.5 reference image, inspect its local copy') +
+      ' with probe --file IMAGE --profile seedance-2.5-image; each side must be 300..6000 pixels. Prefer the original image over product thumbnails.'] : []),
     ...(name === 'translate_video' && input.default_voice ? ['Explicit voice replacement: default_voice applies to ALL videos and target languages in this batch. Every speaker without a dedicated binding uses this one voice. Explain the scope before submission; do not infer permission to replace voices from speaker detection.'] : []),
   ] }
 }
@@ -141,10 +143,12 @@ function validateSeedance(input) {
     }
   }
   const is25 = input.model.startsWith('doubao-seedance-2-5-')
-  assert(is25 || !refs[2].length || refs[0].length || refs[1].length, 'Seedance 2.0 audio references require an image or video reference')
+  // New models can opt into omni modes independently of the 2.5 frame guide.
+  const supportsOmni = is25 || model.omni === true
+  assert(supportsOmni || !refs[2].length || refs[0].length || refs[1].length, 'Seedance 2.0 audio references require an image or video reference')
   const mode = input.omni_reference_task_type
   if (mode !== undefined) {
-    assert(is25, 'omni_reference_task_type applies only to Seedance 2.5')
+    assert(supportsOmni, 'The selected model does not support omni_reference_task_type')
     assert(['auto', 'reference', 'edit', 'extend'].includes(mode), 'Invalid omni_reference_task_type')
     assert(hasRefs && !input.image_url && !input.first_frame_image_url, 'Explicit omni mode requires reference_* media only')
     if (['edit', 'extend'].includes(mode)) assert(refs[1].length, `${mode} requires a reference video`)

@@ -21,6 +21,7 @@ function sourcePlan(value) {
   const native = ['douyin.com', 'iesdouyin.com', 'xiaohongshu.com', 'xhslink.com',
     'bilibili.com', 'b23.tv', 'tiktok.com', 'channels.weixin.qq.com', 'finder.video.qq.com']
     .some(domain => onHost(host, domain)) ||
+    (onHost(host, 'weixin.qq.com') && /^\/sph\/[^/]+/.test(url.pathname)) ||
     (['instagram.com', 'facebook.com'].some(domain => onHost(host, domain)) && /^\/(?:reels?|share\/r)\//i.test(url.pathname))
   return { ok: true, route: direct ? 'direct_url' : native ? 'native_parser_candidate' : 'yt_dlp',
     source_url: value, native_support_verified: false,

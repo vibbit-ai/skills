@@ -1,8 +1,8 @@
 {
   "name": "vibbit-skills",
-  "version": "2.22.0",
+  "version": "2.25.0",
   "private": true,
-  "description": "Generate videos, dub clips, edit captions and cut highlights",
+  "description": "Remake ads, clone avatars and dub videos with Vibbit",
   "type": "commonjs",
   "engines": {
     "node": ">=18"

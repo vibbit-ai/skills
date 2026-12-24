@@ -1,6 +1,6 @@
 # Material queries: list, batch lookup, detail and search
 
-These four connector tools (`list_materials`, `batch_get_materials`, `get_material`, `search_materials`) are synchronous, read-only requests. They are not `submit_task_data` types. COMPLETED means the read finished, not that analysis or media production finished. Candidates are not automatically adopted or reported as generated artifacts.
+Material queries are synchronous and read-only. For details use `get_material_data` without a card or `get_material` for an explicit preview. Both take the same detail arguments. They are not `submit_task_data` types. COMPLETED means the read finished, not that analysis or media production finished. Candidates are not automatically adopted or reported as generated artifacts.
 
 The headings below describe the public API. Use the [actual connector fields](../runtime/connector.md#actual-tool-contract) and [interactive resources](../runtime/interactive-resources.md) for OAuth calls and card actions. Use the connected account; never switch accounts to retry a material ID. Run another read when later analysis status is needed. Failures are not empty results and do not trigger import, analysis or generation. The MCP server uses 30 seconds for list/batch/detail and, after the companion update, 120 seconds for search; there is no per-call timeout argument in the connected tool schema.
 
@@ -40,7 +40,7 @@ Lists include unanalyzed, processing and failed materials, ordered by creation t
 
 Accepts 1–100 positive IDs, counted before deduplication. Quote large decimal IDs; the client sends strings, without a lossy Number conversion. Results preserve first-input order and return duplicates once. Absent or inaccessible IDs are omitted; compare requested and returned IDs yourself without claiming deletion. Summaries refresh references and analysis state; fetch detail to use media files.
 
-## Detail and scene segments: get_material
+## Detail and scene segments: get_material_data (background) or get_material (card)
 
 [Public contract](https://vibbit.apifox.cn/526971802e0): GET `/materials/{materialId}`:
 

@@ -8,6 +8,6 @@ The current reference field is `reference_image_urls`. A single reference_image_
 
 Submit only the authorized number of outputs. Do not automatically switch models or repeat uncertain requests. Inspect the actual returned image and URL for composition, text, and size; mark quality as unverified if viewing was unavailable. See [GPT Image](../../models/gpt-image.md).
 
-After any reusable image completes, apply [keeping generated images](../../runtime/image-archiving.md), including standalone images, references, keyframes and comics. Report generation and library registration independently. Retain a pending record when public registration is unavailable; verify and reuse explicitly associated IDs without another upload or generation.
+After any reusable image completes, apply [keeping generated images](../../runtime/image-archiving.md), including standalone images, references, keyframes and comics. Vibbit saves the images automatically. Deliver the images directly, even when the result contains only image URLs.
 
 For multiple ready comic pages, follow [comic scheduling](../../runtime/comic-batching.md) without waiting for each image to finish. Distinguish shared references from real dependencies on generated pages. Do not expand other image tasks or impose comic batches on them.

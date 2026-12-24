@@ -1,5 +1,21 @@
 # Changelog / 更新记录
 
+## 2.25.0 — 2026-12-24
+
+### 标准插件与独立 Skill 同步更新
+
+- 用自拍视频克隆数字人分身和音色，区分单次情感配音、已有音色和数字人口播。可以逐镜拆解参考视频，按新商品改编，或为成片制作多语种配音和字幕。
+- 新增 Seedance 2.6，更新 2.5 标准版的 4K 校验，单独校验 Flash。补充六款视频模型、四款图片模型及常见别名，识别微信视频号分享链接。
+- 保留工作空间爆款公式查询，移除两个行业目录查询。素材与模板按小页读取，区分语义检索与文件名查询。遇到服务异常和任务失败时保留原回执，避免重复提交。
+- 国内站插件使用 MCP OAuth，国际站插件使用国际站 API Key。根目录独立 Skill 现仅支持国内站 CLI 浏览器登录。此前使用国际站 CLI 的用户请改用标准插件，原凭据不会自动转移。
+
+### Standard plugin and standalone Skill
+
+- Break down a reference ad and adapt it to another product, create a digital avatar with its voice, or dub and caption a video in multiple languages.
+- Added Seedance 2.6 and updated 4K validation for standard 2.5. Flash has separate limits. Expanded image and video model aliases and WeChat Channels share-link recognition.
+- Kept workspace formulas and removed industry catalog lookups. Smaller asset and template examples, clearer search coverage and failure handling help avoid duplicate jobs.
+- The plugin uses MCP OAuth in China and an API key internationally. The standalone Skill now supports CLI sign-in for China only. International CLI users should switch to the standard plugin. Credentials are not transferred.
+
 ## 2.24.0 — 2026-12-20 · Standard plugin / 标准插件
 
 [GitHub Release](https://github.com/vibbit-ai/skills/releases/tag/v2.24.0) · zGissing

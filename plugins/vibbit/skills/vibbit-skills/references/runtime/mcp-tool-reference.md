@@ -7,8 +7,9 @@ Authorize Vibbit in the current host and choose the workspace before calling its
 | Tool | Use | Arguments | Result |
 | --- | --- | --- | --- |
 | `list_materials` | Browse materials using names, filters and pages. | Optional `name` (up to 200 characters), `media_type`, [shared filters](#material-filters), `page` (one-based), `page_size` (integer 1–100, MCP default 10). | Material summaries, page information and `has_more`. Use detail for original media and analysis. |
-| `get_material` | Read file information, analysis and video clips for one material. | Required `material_id` (decimal ID string). Optional `segment_page` (one-based) and `segment_page_size` (integer 1–100). | Summary, original media in `file_info`, and available analysis. Each video scene has its own clip page and `has_more`. |
-| `search_materials` | Search existing material analysis by description. | Required `query` (1–2,000 characters). Optional `media_types` (up to 3 types), [shared filters](#material-filters), `top_k` (integer 1–100, default 20). | Ranked material summaries and available matches. This tool uses `top_k` instead of page arguments, with up to 120 seconds of upstream request time. |
+| `get_material_data` | Fetch a selected record without a card when exposed by the host. | Required `material_id` as a decimal string. Optional `segment_page` and `segment_page_size` (1–100). | File details, analysis and scene clips. |
+| `get_material` | Show a detail card or read detail when no data tool is available. | Required `material_id` (decimal ID string). Optional `segment_page` (one-based) and `segment_page_size` (integer 1–100). | Summary, original media in `file_info`, and available analysis. Each video scene has its own clip page and `has_more`. |
+| `search_materials` | Search only COMPLETED analysis with indexed descriptions or transcripts. For names or empty results check `list_materials` with `page_size: 2`. | Required `query` (1–2,000 characters). Optional `media_types` (up to 3 types), [shared filters](#material-filters), `top_k` (integer 1–100, default 20). | Ranked material summaries and available matches. This tool uses `top_k` instead of page arguments, with up to 120 seconds of upstream request time. |
 | `batch_get_materials` | Refresh summaries for known materials. | Required `material_ids` (1–100 decimal ID strings). | Material summaries for accessible IDs. Compare requested and returned IDs. |
 | `list_collections` | Browse accessible material collections or the direct children of a parent. | Optional `parent_id` (`root` or a decimal ID string), `name` (up to 255 characters), `page` (one-based), `page_size` (integer 1–100). | Paginated collection records with real IDs. Omitted page arguments use the backend defaults. |
 | `get_collection` | Read one collection. | Required `collection_id` (decimal ID string). | Collection details and direct parent ID when present. |
@@ -20,18 +21,17 @@ Authorize Vibbit in the current host and choose the workspace before calling its
 
 Media types are `VIDEO`, `IMAGE`, and `AUDIO`. For list/search, choose either `collection_id` (positive decimal ID string) or `collection_name` (up to 255 characters). Other optional filters are `tag_names` (up to 50 nonblank strings of at most 300 characters each), `tag_match_mode` (`AND` or `OR`, required for multiple distinct tags), `category` (`ROLE`, `SCENE` or `PROP`), and `classification_source` (`ANY`, `AI` or `MANUAL`).
 
-Example for a first read after authorization: `list_materials({"page":1,"page_size":5})`. Read further pages only as needed. For scene details, use `segment_page` instead of `page`. See [material queries](../api/material-queries.md) for result handling and [video import](../api/import_material_videos.md) for write behavior.
+Example for a first read after authorization: `list_materials({"page":1,"page_size":2})`. Read further pages only as needed. For scene details, use `segment_page` instead of `page`. See [material queries](../api/material-queries.md) for result handling and [video import](../api/import_material_videos.md) for write behavior.
 
-## Viral structures and platform formulas
+## Workspace viral formulas
 
 | Tool | Use | Arguments | Result |
 | --- | --- | --- | --- |
 | `list_viral_structures` | Browse the workspace's saved video structures and open the formula gallery or batch remake panel. | Optional `page_no` (one-based), `page_size` (integer 1–50). See [card arguments](interactive-resources.md) for `ui`. | Workspace structure records and pagination. Use the returned structure `id` for a workspace selection. |
 | `create_viral_structure` | Submit a public video for analysis and save a structure in the workspace. | Required `video_url` (HTTP(S), up to 4,096 characters). Optional `name`, `cover_url`, `category`, `tags`, `scene`, `remark`, `request_idempotency_key`. | Creation receipt with a structure ID. Query the same ID through `list_viral_structures` to check analysis status. |
-| `list_viral_formula_industries` | Find industry filters for the platform formula catalog. | Optional `video_type` (integer 1 or 2). Omit it when no video type was selected. | Industry records. Use a returned industry ID to filter the formula list. |
-| `list_viral_formulas` | Browse the platform formula catalog. | Optional `industry_id` (nonempty string), `video_type` (integer 1 or 2), `page` (one-based), `page_size` (integer 1–50). | Formula records and page information. Preserve returned catalog IDs as formula IDs. |
 
-For an industry filter, first run `list_viral_formula_industries({})` and choose a returned ID. Then call `list_viral_formulas` with that ID, `page: 1` and `page_size: 10`. Keep the same `video_type` across both reads if set. The workspace gallery uses `page_no`; the platform catalog uses `page`. A catalog formula ID cannot select a workspace structure. See [reference structures](../resources/viral-structures.md).
+Choose a saved workspace formula with `list_viral_structures` using `{"page_no":1,"page_size":12}`. Keep the returned structure ID. See [reference structures](../resources/viral-structures.md).
+
 
 ## Tasks and translation
 

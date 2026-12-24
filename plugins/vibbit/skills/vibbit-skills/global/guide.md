@@ -117,6 +117,14 @@ For an actual Vibbit analysis, resource query, or production task, check [authen
 
 External engines have separately installed official skills. Load only the selected engine and necessary modules from the [engine index](references/engines/index.md).
 
+## Match the asset and the requested output
+
+- For a viral ad remake, [analyze the reference](references/workflows/reference-remake.md) shot by shot. Separate the source timing, camera motion and spoken copy from verified facts about the new product. For a saved formula use `list_viral_structures` and its workspace ID. Stop at a shot list if that is all the user asked for.
+- For a new digital double, confirm permission for the likeness and voice. Use a stable MP4 with clear speech for `create_digital_human`. Omit `selected_voice` to clone from that recording or select a verified existing voice. Wait for review and a usable avatar ID. For verbatim narration choose exactly one of `voice_id` and `reference_audio_material_id` with `text_to_speech`. For expressive one-off narration describe emotion and pace to `generate_audio`. Do not promise a reusable voice from a one-off recording.
+- For a share link, distinguish a playable video from a product page. Resolve or download the requested clip only. Check access and rights before reuse. A link request does not authorize import, publication or paid production.
+- Match Seedance2.6 to Seedance 2.6. Preserve Fast, Flash and Mini variants. A platform name alone does not select a version. For Nano Banana use Gemini 2.5 Flash Image. Clarify an ambiguous GPT Image variant before spending credits.
+- Start list and template reads at page 1 with two items. Follow actual totals only as needed. Search by description only for completed analysis with indexed text. For names or missing results use `list_materials`, then fetch detail for the selected ID. See [recovery](references/runtime/troubleshooting.md) on an error.
+
 ## Decision rules
 
 1. Distinguish creation, continuation, revision, and discussion. Verify an existing task before continuing. Revisions target the selected asset/result version.

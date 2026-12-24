@@ -22,10 +22,11 @@ Use the [MCP tool reference](mcp-tool-reference.md) for inputs, results and exam
 
 | Tool | Use |
 | --- | --- |
-| `list_materials`, `get_material`, `search_materials`, `batch_get_materials` | Read the material library. See [material queries](../api/material-queries.md) |
+| `list_materials`, `search_materials`, `get_material` | Open a library picker, search results or a requested detail card. See [material queries](../api/material-queries.md) |
+| `batch_get_materials`, `get_material_data` | Read summaries in bulk or fetch missing details for one material without a card. Reuse confirmed records first. |
 | `list_collections`, `get_collection`, `get_collection_tree` | Read material collections |
 | `import_materials_from_urls`, `get_material_import_task` | Import videos, images or SRT by URL and check each result |
-| `list_viral_structures`, `create_viral_structure` | Read and create cloud viral structures. Also `list_viral_formulas`, `list_viral_formula_industries` |
+| `list_viral_structures`, `create_viral_structure` | Browse saved workspace formulas. Create a new structure only when explicitly requested. |
 | `submit_task_data` | Submit non-interactive tasks such as image/video generation and translation without a UI resource |
 | `submit_task` | Open interactive product and avatar pickers; use for audio separation when track selection is needed |
 | `request_upload_info` | Get upload instructions for a local file. Use [media upload](../api/upload_info.md) to send the bytes |

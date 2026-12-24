@@ -45,8 +45,6 @@ Confirm the user wants library storage. Check existing IDs first. For local file
 
 For external image, SRT or video links use `import_material_urls` with 1 to 20 items, for example `{"items":[{"url":"https://example.com/demo.srt"}],"auto_ingest":false}`. Check get_material_import with the original ID. Require IMPORTED and a material_id per item. Retain failures and retry only confirmed failures.
 
-## Industry formulas and canvas video
-
-Read `list_formula_industries` first. Keep leading zeros. Call `list_viral_formulas` with a real four- or six-digit industry code, for example `{"industry_id":"0101","video_type":1,"page":1,"page_size":20}`. Check each page and distinguish patterns from measured outcomes.
+## Canvas video
 
 For `get_canvas_video`, use the original numeric node ID as a string, for example `{"node_id":"123"}`. Check the same node until completion. Never add a task- prefix or regenerate after a query error.

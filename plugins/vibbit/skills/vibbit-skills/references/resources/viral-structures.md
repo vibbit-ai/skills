@@ -2,7 +2,7 @@
 
 ## Cloud viral structures
 
-- Call `list_viral_structures` to browse, with `{"page_no":1,"page_size":20}` to page through results, up to 50 at a time. Match names and categories locally. Keep a tenant structure `id` distinct from a platform `formula_id`.
+- For selection, open the [gallery or batch panel](../runtime/interactive-resources.md) directly with one `list_viral_structures` call. For data queries, use one-based pages of up to 50 items. Match names and categories locally. Select only saved workspace records using the returned structure `id`.
 - To save a reference video as a cloud structure, call `create_viral_structure`. Example input is `{"video_url":"https://example.com/source.mp4","name":"Unboxing","request_idempotency_key":"unboxing-001"}`. Optional metadata includes a cover, category, tags, scene, and notes. Use a unique idempotency key per new analysis and keep the input and the returned structure `id`.
 - To check the same structure later, call `list_viral_structures`, match the structure `id` and read its state. New items can shift pages, so keep paging if it is not on the first one. For analysis without saving, use [video breakdown](../capabilities/analysis/video-breakdown.md).
 

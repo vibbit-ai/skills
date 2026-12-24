@@ -7,12 +7,9 @@
   },
   "environments": {
     "cn-prd": {
+      "webBase": "https://app.vibbit.cn",
       "issuer": "https://api.vibbit.cn",
       "resource": "https://openapi.vibbit.cn/openapi/v1"
-    },
-    "global-prd": {
-      "issuer": "https://api.vibbit.ai",
-      "resource": "https://openapi.vibbit.ai/openapi/v1"
     }
   }
 }

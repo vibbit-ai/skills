@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "vibbit-ai/skills",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "channel": "pinned",
-  "revision": "1ab288836dd4d759c7b6b496255aae43b35a5ecf41ed30180087f09fa9b76d30"
+  "revision": "da47fe251178b866da4f3ba75d7f960e280c76b45ce8d99387a88bdaff8e9273"
 }

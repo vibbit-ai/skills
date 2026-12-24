@@ -2,9 +2,9 @@
 
 For browsing and user selection, prefer the [OAuth interactive component](../runtime/interactive-resources.md) attached to the existing business tool.
 
-When browsing or choosing library materials, list or search through the connector, show real candidates, and let the user choose by name or ID. Existing exact selections continue directly. The resource and source-interval rules below still apply.
+A list or search already supplies the material picker. Let the user choose there. Confirmed `selected.records` already contain original file details. Reuse each valid `file_info.url` without another lookup. The resource and source-interval rules below still apply.
 
-The connector supports [upload](../api/upload_info.md), [video import](../api/import_material_videos.md) and [import queries](../api/get_material_import.md). OSS transfer and library import are separate: manual imports require an IMPORTED item with a real material_id. Seedance service registration follows the rule below without an extra import. Material listing, batch lookup, detail and search are available below.
+The connector supports [upload](../api/upload_info.md), [video import](../api/import_material_videos.md) and [import queries](../api/get_material_import.md). OSS transfer and library import are separate: manual imports require an IMPORTED item with a real material_id. Material listing, batch lookup, detail and search are available below.
 
 Final semantic matching for mixcuts and B-roll belongs to the Agent; see [Agent semantic mixcut](../workflows/semantic-mixcut.md). search_materials is optional candidate retrieval; list, batch, and detail reads can serve a bounded pool directly. Search has no material_ids filter: intersect with the allowed pool, and inspect unindexed pool assets after misses without widening scope. Pair descriptions with actual viewing/listening and retain selected source intervals and evidence.
 
@@ -14,7 +14,7 @@ For platforms outside native parsing, use [shared external video acquisition](..
 
 | Current input or goal | Capability |
 | --- | --- |
-| One explicit material ID | get_material for its source file and existing analysis; retain the adopted version |
+| Material ID with missing details or an expired URL | Use `get_material_data` for that ID only. Retain the adopted version. |
 | Restore several references or check analysis | batch_get_materials, at most 100 IDs per call; handle missing entries individually |
 | Find by name, group, type, tags, role/scene/prop category | list_materials, including unanalyzed items; paginate as needed |
 | Find shots or speech by description/content | search_materials over searchable existing analysis, then fetch selected details |
@@ -43,18 +43,18 @@ Keep structured scripts, template revisions, identity definitions, story state, 
 | Use a local reference without requesting cloud storage | Upload only when needed and pass its URL directly to generation/processing |
 | Save a local video in the Vibbit material library | Upload, save its credential-free receipt, then import object_url |
 | Save an external video URL or new local edit | Check for an existing material first, then import its URL without another upload or preliminary share-link call |
-| Seedance generated video | Already registered by the service; retain task/output and reuse existing materials without importing again |
+| Media produced by Vibbit OpenAPI | Reuse the automatically saved output directly. No manual import is needed. |
 | Save for content search or analysis | Explicitly use auto_ingest=true and check analysis when downstream work needs it |
 | Store only or retrieve later by name | auto_ingest=false; stop after a real material ID is obtained |
 | Register a local image/audio file | Use [register_material](../api/extended-operations.md) after permanent upload and verify the actual material ID. |
 
 ## Generated results, names and groups
 
-Seedance API video outputs are automatically registered by the service, including generated shots and candidates/revisions made by that API. Do not call video import again. Even when only video_url is returned without material_id, retain the task/output and recover the existing ID through real material queries. Missing IDs do not establish missing registration. Unconfirmed associations remain pending without reimport. Automatic registration does not prove analysis or applied names/groups.
+The service automatically saves all generated media, including images, videos, audio and translation outputs, to the Vibbit material library. A response may contain only the output URL. Keep the task ID and URL, and look up the material ID only if a later step requires it. Never reimport the output. Analysis, naming and grouping are separate operations.
 
-New adopted videos produced by repairs, composition, dubbing or burned-in captions are separate outputs. Archive adopted final videos and reusable shots by default; retain candidates/history according to user requirements. Reuse a processing service's automatic registration when available. Only upload once and import a new output when archiving is needed and it is confirmed not registered. Exclude temporary trims, masks, caches and intermediate transcodes. Renaming, refreshing signed URLs and downloading the same bytes again do not create new materials. Compression or container-only variants remain delivery records unless cloud reuse requires separate storage. Check other capabilities for server registration instead of generalizing from Seedance or a missing ID. Honor no-archive requests for extra Skill actions without promising to disable server retention.
+Only import external videos or new local edits when needed. Check for an existing material first. Exclude temporary trims, masks, caches and intermediate transcodes. Renaming, refreshing signed URLs and downloading the same bytes again do not create new materials. Honor no-archive requests for extra Skill actions without promising to disable server retention.
 
-Use [keeping generated images](../runtime/image-archiving.md) for reusable generated images, requested metadata and versions. Verify and reuse explicitly associated image IDs; use [URL imports for images or permanent registration for uploaded images and audio](../api/extended-operations.md). Exclude technical masks, caches and debug files. Never regenerate to resolve an archive problem.
+Use [keeping generated images](../runtime/image-archiving.md) for image versions and requested metadata. Use [URL import or permanent registration](../api/extended-operations.md) for external files and local edits. Exclude technical masks, caches and debug files.
 
 For videos requiring a new import, use the user's name, otherwise derive a meaningful product/work, purpose and version name for each item. Pass collection_name for an explicitly selected existing group; otherwise omit it. For an explicit product association, use [product binding](products.md#linked-product-materials) once the import returns a verified material ID.
 

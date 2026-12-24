@@ -17,7 +17,7 @@ Optional collection_name is the full name of an existing, uniquely matched group
 
 Send auto_ingest false for storage only, and true when content search or analysis is needed. The service defaults omission to true, so always send the choice explicitly. Tags, categories, product binding and collection_id are not creation fields.
 
-Call `import_materials_from_urls` with the object above. For a local video, first upload it as described in [upload_info](upload_info.md) and use the returned object_url in this request. Import an external video URL or confirmed unregistered new output directly without uploading it again. Seedance generation is registered by the service: do not import it again even when no material ID was returned; follow [material resources](../resources/materials.md). The import service resolves platform share links; do not pay for a separate parsing call first. Uploading a reference alone does not request library storage. Follow [material resources](../resources/materials.md) for intent rules.
+Call `import_materials_from_urls` with the object above. For a local video, first upload it as described in [upload_info](upload_info.md) and use the returned object_url in this request. Import an external video URL or confirmed unregistered new output directly without uploading it again. Vibbit automatically saves generated and translated videos. Never import those outputs again, even when no material ID was returned. The import service resolves platform share links; do not pay for a separate parsing call first. Uploading a reference alone does not request library storage. Follow [material resources](../resources/materials.md) for intent rules.
 
 ## Completion and recovery
 

@@ -34,4 +34,4 @@ Use real selected product images in the [example request](../../examples/product
 
 Reuse product and constraints for background, style, language or claim changes. Updating stored facts is a separate product operation. Inspected/adopted images can feed [product video](product-video.md) without reparsing, resaving or redrawing the product. For an image/video set, plan and deliver the explicitly requested counts separately.
 
-Retain product, purpose, revision and actual output relationships for adopted images, candidates and revisions using [keeping generated images](../runtime/image-archiving.md). Track registration as pending until a real material ID is verified. Product IDs are not material IDs, and local associations do not establish cloud product/material binding.
+Retain product, purpose, revision and actual output relationships for adopted images, candidates and revisions using [keeping generated images](../runtime/image-archiving.md). Product IDs are not material IDs, and local associations do not establish cloud product/material binding.

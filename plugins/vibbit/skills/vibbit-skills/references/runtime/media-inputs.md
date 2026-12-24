@@ -19,7 +19,7 @@ Temporary upload credentials must not enter user results or notes. Accessible UR
 
 To save a video in the library, reuse object_url with [video import](../api/import_material_videos.md) and verify a real material ID through [import queries](../api/get_material_import.md). User-supplied references are not archived automatically. Seedance outputs are registered by the service and must not be imported again even without a returned material ID. New local edits are separate outputs; no-archive requests govern extra Skill actions. Follow [materials](../resources/materials.md) for names, existing groups, analysis and recovery.
 
-For library IDs or discovery, follow [material reuse](../resources/materials.md) and read detail for original/clip URLs. Keep account and ID, refreshing expired URLs through detail. Existing files or valid URLs remain direct inputs; local-only work does not require library access.
+For [library materials](../resources/materials.md), use confirmed `records[].file_info.url` directly. If a required original or clip URL is missing or expired, use `get_material_data` with the same account and material ID. Existing files or valid URLs remain direct inputs; local-only work does not require library access.
 
 ## Local audio for avatars
 
@@ -33,7 +33,7 @@ See [Seedance constraints](../api/seedance.md) and [material resources](../resou
 
 Use the same process for HyperFrames/Remotion outputs; see [artifact handoff](../contracts/render-artifact.md). Local videos can be delivered directly. Upload for requested storage, default generated-video archiving, Vibbit captions/packaging or cloud editing under [hybrid production](../workflows/hybrid-video.md). Credentials, transfer, readable URL, and library registration remain distinct.
 
-Image upload and library registration are also separate. Use [keeping generated images](image-archiving.md) for reusable generated images, comics and keyframes, retaining actual sources and versions. Use [permanent registration or URL import](../api/extended-operations.md) for requested storage.
+Image upload and library registration are also separate. Use [keeping generated images](image-archiving.md) for reusable generated images, comics and keyframes, retaining actual sources and versions. Vibbit saves generated media automatically. Never use video import for images. For external files and local edits, see [permanent registration or URL import](../api/extended-operations.md).
 
 ## Seedance 2.5 product reference checks
 

@@ -16,7 +16,7 @@ For a new reusable avatar or an editable broadcast session, follow [avatar creat
 - Local audio: upload the actual file to a readable URL; accessible audio URL: reuse it directly.
 - Submitted audio task: query it and use the real completed result instead of generating again.
 - Existing talking-head video: preserve picture/voice and add only the requested B-roll, captions, or editing.
-- Avatar tryout without a selection: query existing [digital humans](../resources/digital-humans.md), show all returned entries and available previews with recommendations marked, or choose within existing delegated permission. Bind the selected original record's name, ID, and cover. A tryout does not imply cloning.
+- For an avatar tryout, reuse the current [digital human picker](../resources/digital-humans.md) or request it once. Wait for the user to choose unless they delegated the choice. Bind the selected original record's name, ID, and cover. A tryout does not imply cloning.
 
 Upload is a necessary step already implied by an instruction to use a local audio file to drive an avatar. Use the supported Vibbit transfer path; a local path cannot be `audio_url`. If upload fails, retain the original and selected avatar instead of generating substitute speech.
 

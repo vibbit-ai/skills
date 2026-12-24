@@ -72,16 +72,6 @@ function validateExtension(name, input) {
     case 'get_canvas_video':
       long(input.node_id, 'node_id')
       break
-    case 'list_formula_industries':
-    case 'list_viral_formulas':
-      if (input.industry_id !== undefined)
-        check(/^\d{4}(?:\d{2})?$/.test(input.industry_id), 'industry_id requires 4 or 6 digits')
-      if (input.video_type !== undefined)
-        check([1, 2].includes(input.video_type), 'video_type must be 1 or 2')
-      if (input.page !== undefined) check(input.page >= 1, 'page starts at 1')
-      if (input.page_size !== undefined)
-        check(input.page_size >= 1 && input.page_size <= 100, 'page_size must be 1..100')
-      break
     case 'recognize_speakers':
     case 'extract_subtitles':
       long(input.material_id, 'material_id')
@@ -170,9 +160,6 @@ function readResult(data, spec, input) {
     throw new VibbitError('protocol', 'Unexpected ' + spec.result_kind + ' response')
   }
   switch (spec.result_kind) {
-    case 'formula':
-      if (!Array.isArray(data?.items)) invalid()
-      return output
     case 'quote':
       if (!Number.isSafeInteger(data?.estimated_points) || data.estimated_points < 0) invalid()
       return { ...output, estimated_points: data.estimated_points }

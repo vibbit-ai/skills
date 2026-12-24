@@ -24,7 +24,7 @@ function redactValue(value, key) {
   return value
 }
 
-function normalizeBase(value = 'https://openapi.vibbit.ai/openapi/v1') {
+function normalizeBase(value = 'https://openapi.vibbit.cn/openapi/v1') {
   let url
   try { url = new URL(value) } catch { throw new VibbitError('configuration', 'VIBBIT_BASE_URL is not a valid URL') }
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)

@@ -1,11 +1,11 @@
 ---
 name: vibbit-skills
-description: "Create, translate and edit videos with Vibbit. Use when someone wants to animate a photo, turn a product link into an ad, dub a clip, remove burned-in captions, transcribe an interview by speaker, export bilingual subtitles, cut highlights or make an avatar read a script. Also use for product images, storyboards, comics, soundtracks, media imports, and continuing an existing Vibbit task. Keep requests for ideas or prompts in planning. Skip ordinary text translation, player issues and ad placement."
+description: "数字人口播、视频翻译配音、爆款拆解与换品复刻。用 Vibbit（集思）逐镜拆解参考视频，提取文案、脚本和分镜，换成自己的商品做同款。用自拍视频克隆数字人分身和音色，制作对口型口播、产品讲解、情感配音和旁白。多语种视频翻译可保留原音色，添加字幕、去硬字幕、翻译 SRT。用商品链接、图片或脚本生成带货广告、开箱种草、短剧、漫剧。支持文生视频、图生视频、多模态参考、视频编辑和续写。识别即梦视频、Seedance2.6、GPT 生图、GPTImage、GPT-Image、谷歌香蕉、纳米香蕉等说法。解析抖音、小红书、微信视频号、快手、TikTok、YouTube（油管）、哔哩哔哩（B站）等分享链接，按需下载视频。可查工作空间爆款公式、搜素材、识别配乐、混剪和跟进已有任务。 Use for viral ad remakes, avatar and voice cloning, lip sync, video translation, dubbing, captions and UGC ads. Generate, edit or extend video with Seedance 2.6, Seedance 2.5, Seedance 2.5 Flash, Seedance 2.0, Seedance 2.0 Fast or Seedance 2.0 Mini. Make product images or storyboards with GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst or Gemini 2.5 Flash Image (Nano Banana). Download videos from Douyin, Xiaohongshu (XHS, RedNote), WeChat Channels, Kuaishou, TikTok, YouTube Shorts, Bilibili, Instagram or Facebook Reels. Only plan when asked for ideas. Skip plain text translation, model comparisons and ad buying."
 metadata:
-  version: "2.22.0"
+  version: "2.25.0"
 ---
 
-# Vibbit Video Generator & Editor
+# Vibbit AI Video, Ad Remakes & Translation
 
 ## Choose the requested result
 
@@ -29,15 +29,21 @@ Use the [full index](references/guide.md) for images, product research, comics, 
 
 ## Language, site, and first use
 
-Use the user's language for conversation; choose the deliverable language from the creative brief. Neither language nor audience location selects an account site. China (`app.vibbit.cn`) and international (`app.vibbit.ai`) accounts, sessions, credits, products, and assets are independent.
+Use the user’s language for conversation and the requested language for the deliverable. The standalone CLI currently supports only Vibbit China (`app.vibbit.cn`).
 
 Before the first actual Vibbit operation in a conversation, attempt the best-effort [Skill update](references/runtime/skill-updates.md) once, then follow [authentication](references/runtime/authentication.md). Discussion, dry runs, and local-only work do not require either step. After a successful update, reread the installed SKILL.md before continuing; do not repeat the update in this conversation.
-
-Use an explicitly selected site, otherwise the saved site, otherwise a website installation hint. With no prior configuration or hint, use the international site. Carry `--site https://app.vibbit.cn` or `--site https://app.vibbit.ai` from the respective website's installation instructions into setup; a hint does not replace an existing site. For an explicit switch, use `--region cn` or `--region global`. The [authentication guide](references/runtime/authentication.md) defines configuration and continuation. Keep each session on its original site.
 
 Before an online operation, run `node "$VIBBIT_SKILL_DIR/scripts/vibbit.js" auth status`. If signed out, run `auth login` with the same script and keep it running for browser approval. Follow the [authentication guide](references/runtime/authentication.md) for site selection, renewal and logout.
 
 Use `parse_products` with `{"links":["PRODUCT_URL"]}` directly for product links, including Amazon product pages; `parse_url` is for video/content share links. Prefer original product images and check Seedance 2.5 reference dimensions before generation using [media inputs](references/runtime/media-inputs.md#seedance-25-product-reference-checks). A thumbnail URL or successful syntax check does not establish media validity. Material semantic search defaults to a 120-second request budget; the host execution window must cover it. Reddit search currently uses the verified `limit=5`.
+
+## Match the asset and the requested output
+
+- For a viral ad remake, [analyze the reference](references/workflows/reference-remake.md) shot by shot. Separate the source timing, camera motion and spoken copy from verified facts about the new product. For a saved formula use `list_viral_structures` and its workspace ID. Stop at a shot list if that is all the user asked for.
+- For a new digital double, confirm permission for the likeness and voice. Use a stable MP4 with clear speech for `create_digital_human`. Omit `selected_voice` to clone from that recording or select a verified existing voice. Wait for review and a usable avatar ID. For verbatim narration choose exactly one of `voice_id` and `reference_audio_material_id` with `text_to_speech`. For expressive one-off narration describe emotion and pace to `generate_audio`. Do not promise a reusable voice from a one-off recording.
+- For a share link, distinguish a playable video from a product page. Resolve or download the requested clip only. Check access and rights before reuse. A link request does not authorize import, publication or paid production.
+- Match Seedance2.6 to Seedance 2.6. Preserve Fast, Flash and Mini variants. A platform name alone does not select a version. For Nano Banana use Gemini 2.5 Flash Image. Clarify an ambiguous GPT Image variant before spending credits.
+- Start list and template reads at page 1 with two items. Follow actual totals only as needed. Search by description only for completed analysis with indexed text. For names or missing results use `list_materials`, then fetch detail for the selected ID. See [recovery](references/runtime/troubleshooting.md) on an error.
 
 ## Decision rules
 

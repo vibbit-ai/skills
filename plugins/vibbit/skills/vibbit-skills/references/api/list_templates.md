@@ -26,7 +26,7 @@ Query ordinary translation packaging templates visible to the current account:
   "business_type": "mixed_cut",
   "template_type": "video-editor",
   "page": 1,
-  "size": 100
+  "size": 2
 }
 ~~~
 

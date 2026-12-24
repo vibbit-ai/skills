@@ -1,6 +1,6 @@
 interface:
-  display_name: "Vibbit Video Generator & Editor"
-  short_description: "Generate, translate and edit videos with Vibbit"
-  default_prompt: "Use $vibbit-skills to plan a video from my footage. Show me the shots before generating."
+  display_name: "Vibbit AI Video, Ad Remakes & Translation"
+  short_description: "Remake ads, clone avatars and dub videos with Vibbit"
+  default_prompt: "Use $vibbit-skills to break down this ad and adapt it to my product. Show the storyboard first."
 policy:
   allow_implicit_invocation: true

@@ -113,13 +113,6 @@ const commands = {
     { object_url: 'url', file_name: 'string' }, ['object_url'],
     { object_url: 'https://example.com/perm/workspace/20261219/user/demo.mp3', file_name: 'demo.mp3' },
     { wire: 'native_object', result_kind: 'registration', note: 'Use only your completed permanent upload. Retain material_id, material_type and created.' }),
-  list_formula_industries: entry(null, null, 'sync',
-    { video_type: 'integer' }, [], { video_type: 1 },
-    { method: 'GET', endpoint: '/viral-formulas/industries', wire: 'resource', result_kind: 'formula', read_only: true }),
-  list_viral_formulas: entry(null, null, 'sync',
-    { industry_id: 'string', video_type: 'integer', page: 'integer', page_size: 'integer' }, ['industry_id'],
-    { industry_id: '0101', video_type: 1, page: 1, page_size: 20 },
-    { method: 'GET', endpoint: '/viral-formulas', wire: 'resource', result_kind: 'formula', read_only: true }),
   get_canvas_video: entry(null, null, 'sync',
     { node_id: 'id' }, ['node_id'], { node_id: '2100065567327711232' },
     { method: 'GET', endpoint: '/tasks/{nodeId}', wire: 'resource', result_kind: 'canvas', read_only: true,
@@ -174,7 +167,7 @@ const commands = {
       note: 'limit accepts integers from 1 to 5. The default is 5.' }),
   list_templates: entry('VIDEO_PACKING_TEMPLATE_LIST', '513300738e0', 'sync', {
     business_type: 'string', template_type: 'string', scope: 'string', keyword: 'text', page: 'integer', size: 'integer',
-  }, [], { business_type: 'mixed_cut', template_type: 'video-editor', page: 1, size: 100 },
+  }, [], { business_type: 'mixed_cut', template_type: 'video-editor', page: 1, size: 2 },
   {
     note: 'For ordinary translation packaging use mixed_cut / video-editor, omit scope for all visible scopes, and follow returned pagination. Use the relevant category for other workflows; application must match the destination operation.' }),
   get_template: entry('VIDEO_PACKING_TEMPLATE_DETAIL', '513300739e0', 'sync', {
@@ -198,7 +191,7 @@ const commands = {
   list_materials: entry(undefined, '526954858e0', 'sync', {
     name: 'text', media_type: 'string', collection_name: 'string', collection_id: 'string', tag_names: 'string_array',
     tag_match_mode: 'string', category: 'string', classification_source: 'string', page: 'integer', page_size: 'integer',
-  }, [], { media_type: 'VIDEO', page: 1, page_size: 20 }, {
+  }, [], { media_type: 'VIDEO', page: 1, page_size: 2 }, {
     wire: 'resource', method: 'GET', endpoint: '/materials', result_kind: 'material', material_operation: 'list', read_only: true,
     note: 'Lists accessible materials, including unanalyzed items. Pages start at 1; repeated tag_names preserve exact names. Fetch detail before using original media.' }),
   batch_get_materials: entry(undefined, '526956401e0', 'sync', {
@@ -334,11 +327,12 @@ commands.estimate_translation = { ...commands.translate_video, mode: 'sync', rea
   note: 'Estimate only. Use exactly one material_id or source_video.url per video. Use measured display width and height for the same automatic subtitle packaging as translate_video. Optionally declare measured seconds under source_video.metadata.duration.' }
 
 const models = {
-  'doubao-seedance-2-5-flash-261115': { resolutions: ['480p', '720p'], max_duration: 30, references: [30, 10, 10] },
+  'doubao-seedance-2-6-261215': {"resolutions": ["720p", "1080p", "4k"], "max_duration": 30, "references": [30, 10, 10], "omni": true},
+  'doubao-seedance-2-5-260628': {"resolutions": ["480p", "720p", "1080p", "4k"], "max_duration": 30, "references": [30, 10, 10], "omni": true},
+  'doubao-seedance-2-5-flash-261115': {"resolutions": ["480p", "720p"], "max_duration": 30, "references": [30, 10, 10], "omni": true},
   'doubao-seedance-2-0-fast-260128': { resolutions: ['480p', '720p'], max_duration: 15, references: [9, 3, 3] },
   'doubao-seedance-2-0-260128': { resolutions: ['480p', '720p', '1080p', '4k'], max_duration: 15, references: [9, 3, 3] },
   'doubao-seedance-2-0-mini-260615': { resolutions: ['480p', '720p'], max_duration: 15, references: [9, 3, 3] },
-  'doubao-seedance-2-5-260628': { resolutions: ['480p', '720p', '1080p'], max_duration: 30, references: [30, 10, 10] },
 }
 
 module.exports = { commands, models }

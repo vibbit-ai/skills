@@ -38,8 +38,8 @@ async function newSnapshot(file, value) {
 async function main(argv, { getContext = context, queryStatus = status } = {}) {
   const [command, ...args] = argv
   if (!command || ['help', '--help'].includes(command)) return { tool: 'vibbit_show_audio_tracks', usage: [
-    'prepare --journal ORIGINAL_TASK_JOURNAL --state NEW_PRIVATE_SNAPSHOT [--region cn|global]',
-    'resolve --state PRIVATE_SNAPSHOT --event EVENT_JSON_FILE [--region cn|global]',
+    'prepare --journal ORIGINAL_TASK_JOURNAL --state NEW_PRIVATE_SNAPSHOT [--region cn]',
+    'resolve --state PRIVATE_SNAPSHOT --event EVENT_JSON_FILE [--region cn]',
   ], note: 'Prepare refreshes the original task with GET only. Pass returned arguments unchanged. Never resubmit a separation to refresh signed downloads.' }
   check(['prepare', 'resolve'].includes(command), 'Use prepare or resolve')
   const flags = {}

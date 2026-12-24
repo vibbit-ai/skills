@@ -1,6 +1,6 @@
-# Seedance 2.5
+# Seedance 2.6, 2.5 and 2.5 Flash
 
-Model ID: `doubao-seedance-2-5-260628`. The current entry supports 480p, 720p, and 1080p; adaptive `-1` or 4–30 seconds; and up to 30 image, 10 video, and 10 audio references. Use [the API contract](../../api/seedance.md) for the complete compatibility matrix and media limits.
+Use the [model table](../../api/seedance.md) for exact IDs and resolutions. Keep the selected model when adapting a sample.
 
 Choose the mode from the requested result, while preserving any explicit model:
 - Text and action description: [prompting](prompting.md).
