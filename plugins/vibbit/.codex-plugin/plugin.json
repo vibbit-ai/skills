@@ -1,6 +1,6 @@
 {
   "name": "vibbit",
-  "version": "2.26.0",
+  "version": "2.26.1",
   "description": "Remake ads, clone digital avatars, generate videos and dub them in multiple languages with Vibbit",
   "author": {
     "name": "Vibbit"
@@ -14,6 +14,9 @@
     "multilingual-dubbing",
     "lip-sync",
     "seedance",
+    "gpt-image",
+    "nano-banana",
+    "subtitle-removal",
     "ad-remakes",
     "materials",
     "products",
@@ -25,7 +28,7 @@
   "interface": {
     "displayName": "Vibbit 视频创作",
     "shortDescription": "数字人克隆与口播、视频翻译配音、爆款拆解与商品视频复刻",
-    "longDescription": "用自拍视频克隆数字人分身和音色，用 MP3 样音给新稿配旁白。逐镜拆解爆款视频，换成自己的商品做同款。批量制作外语版，保留原音色或原声加字幕，也可只重配一句。解析视频分享链接，用 Seedance 生成或续写短片，用 GPT Image 或 Nano Banana 制作商品图。国内站使用 MCP OAuth，国际站使用 API Key。",
+    "longDescription": "爆款拆解、数字人口播、视频翻译。逐镜提取文案和分镜，换成自己的商品做同款。用自拍视频克隆数字人分身和音色，做情感原声克隆配音。用自己的声音说多国语言，自动加字幕、智能抹除字幕。解析视频分享链接，用 GPT Image 或 Nano Banana 生图，用 Seedance 2.6 生视频。国内站使用 MCP OAuth，国际站使用 API Key。",
     "developerName": "Vibbit",
     "category": "Productivity",
     "capabilities": [

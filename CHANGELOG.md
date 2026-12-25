@@ -1,5 +1,19 @@
 # Changelog / 更新记录
 
+## 2.26.1 — 2026-12-25
+
+### 爆款复刻、情感配音和字幕处理
+
+- 标准 Skill 与插件同步更新触发描述。逐镜拆解参考视频、复刻同款、制作数字人口播和多语言译配时，按用户指定的交付物选择流程。
+- 区分用样音读定稿、为旁白指定语气、保留原音色翻译和创建数字人。智能抹除字幕用于嵌入画面的文字，关闭播放器字幕无需提交处理任务。
+- 补充常用模型和视频平台别名，修正插件内 Nano Banana 的参数说明。授权方式保持不变。
+
+### Video remakes, expressive narration and subtitles
+
+- Updated the standalone Skill and plugin descriptions for shot analysis, video remakes, digital avatars and multilingual dubbing.
+- Clarified when to use a voice reference, request expressive narration, preserve a speaker's voice in translation or create a reusable avatar. Embedded captions and player subtitles now have distinct instructions.
+- Expanded model and platform aliases and corrected the Nano Banana size instructions in the plugin. Sign-in methods are unchanged.
+
 ## 2.26.0 — 2026-12-25
 
 ### 数字人、参考音色与视频翻译

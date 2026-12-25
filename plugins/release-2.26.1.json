@@ -1,0 +1,2272 @@
+{
+  "schemaVersion": 1,
+  "version": "2.26.1",
+  "packagePath": "vibbit",
+  "releaseUrl": "https://github.com/vibbit-ai/skills/releases/tag/v2.26.1",
+  "revision": "6489c543e13e9b20794361406d1dc1fcf892a613f1e07168989a90f829d4e5ea",
+  "tarball": {
+    "url": "https://github.com/vibbit-ai/skills/releases/download/v2.26.1/vibbit-ai-plugin-installer-2.26.1.tgz",
+    "sha256": "951c302922f4fe169f5209149ffed05b4f1e7ea1bf826c3cb4b0557c13e3e157"
+  },
+  "zip": {
+    "url": "https://github.com/vibbit-ai/skills/releases/download/v2.26.1/vibbit-standard-plugin-2.26.1.zip",
+    "sha256": "e3e80116fff1cdc25d60973e11e9dd2053daf1376a0cd3507bf8cc1104b65920"
+  },
+  "files": {
+    ".agents/plugins/marketplace.json": {
+      "sha256": "c4564e624f3462df4f583fd79aeb4724c8b0ec9ecef57effb0ac27463ea10fa6",
+      "bytes": 355,
+      "executable": false
+    },
+    ".codebuddy-plugin/marketplace.json": {
+      "sha256": "fa80ffebe8a04a9c68db27298b4b1c67c6bfb4169503b2b4c07360a3d710c7e4",
+      "bytes": 267,
+      "executable": false
+    },
+    ".codebuddy-plugin/plugin.json": {
+      "sha256": "b22ac1ef759e23f6e972ae37f3146722ed36b2adc3298f92c4f8af0a8c41a616",
+      "bytes": 566,
+      "executable": false
+    },
+    ".codex-plugin/plugin.json": {
+      "sha256": "dd17d1197337a5d84ebdc67f84367dd535f617124b8a258abd32fa79cb2ada25",
+      "bytes": 1608,
+      "executable": false
+    },
+    ".mcp.json": {
+      "sha256": "ff700e5de745f60b7c141ad2a7dc077592a923d1727b526d6ef8abd2623942b7",
+      "bytes": 125,
+      "executable": false
+    },
+    "README.md": {
+      "sha256": "c2c681d4c19e62ea1cb783d49a26a9568aef876ca69b2a95c3d3af3e7514b0c3",
+      "bytes": 9102,
+      "executable": false
+    },
+    "install-codex.cjs": {
+      "sha256": "e4c6e1aa23f56e230f573d1344062b511b632fd655b49a58e76eb6c17c890b4f",
+      "bytes": 247,
+      "executable": true
+    },
+    "install-codex.command": {
+      "sha256": "cb0203aa05cf2bc797c2698084c23b12d939aaa071b07739515d49d94487046c",
+      "bytes": 597,
+      "executable": true
+    },
+    "install-hosts.cjs": {
+      "sha256": "a2d805d1a011402e6eb0a5bf288ea90749429e3c7df2d0b4a91479680c2fa9f4",
+      "bytes": 7678,
+      "executable": true
+    },
+    "install-workbuddy.cjs": {
+      "sha256": "629fe5e8c9dfc03b79aa892cfb6a4fb7b3b1b401569849a6d3ad508dfc22a1a8",
+      "bytes": 333,
+      "executable": true
+    },
+    "install-workbuddy.command": {
+      "sha256": "209474026431e3f8d7561ef7c64db45e96a7cd5206da1b6392ab001e5381be1e",
+      "bytes": 850,
+      "executable": true
+    },
+    "install.cjs": {
+      "sha256": "58cacb761fd98b9d382be8db352e07b463408c362e1df82c120af2a27f3cafe1",
+      "bytes": 489,
+      "executable": true
+    },
+    "launcher/detect-hosts.cjs": {
+      "sha256": "194d36863cbb7cfb5a3145364dd117e96b31ff4e17313212d4c55a1641430fd7",
+      "bytes": 3712,
+      "executable": false
+    },
+    "launcher/extra-hosts.cjs": {
+      "sha256": "fa3a1ba79d5214d7628d988c67999c9a7a6856639b9acb4deec1deca368fc9be",
+      "bytes": 10630,
+      "executable": false
+    },
+    "launcher/tracking.cjs": {
+      "sha256": "bf4f1d2f75261bb1183ca12f141c7c8a3c55626beb15d9c70de26a72cc23f61c",
+      "bytes": 2479,
+      "executable": false
+    },
+    "launcher/vibbit.cjs": {
+      "sha256": "c95d3d657d0d60f61e86335d4e705acfc70277e3d1b9becdc1cd63f34fdf14ae",
+      "bytes": 8344,
+      "executable": false
+    },
+    "lib/common.cjs": {
+      "sha256": "eefd4453ea3ae7cd9fc733cf589f696647275fed34bba9ccbf8e466a069ce066",
+      "bytes": 3206,
+      "executable": false
+    },
+    "lib/hosts.cjs": {
+      "sha256": "002d6f271c3e62f769d9722d688ac49e44236f3e73017111f9b57e76a3c49bb1",
+      "bytes": 7405,
+      "executable": false
+    },
+    "lib/reload.cjs": {
+      "sha256": "08858b73dc4b2b38b7b0e6a5d83bd115b1ded2baa3f101a93d68b00080fbe1b6",
+      "bytes": 10060,
+      "executable": false
+    },
+    "lib/restart-worker.cjs": {
+      "sha256": "04191498aeaf4babc7050587108f1a8709f312090b9f04c8da9cb2a924d49f76",
+      "bytes": 763,
+      "executable": false
+    },
+    "lib/restart.cjs": {
+      "sha256": "82a339cee79fc321bb2cb153a86fa3196a4aa2e2733ed9c0761530840f89ba35",
+      "bytes": 4475,
+      "executable": false
+    },
+    "mcp.json": {
+      "sha256": "8fa759f38f0d747565c6f7b9829e75e0bc5b1ceee11b2c34d400c1d3ef845f9d",
+      "bytes": 208,
+      "executable": false
+    },
+    "package.json": {
+      "sha256": "e961e61420449872ed106e714e0fc7efac245f56a8520821196c2f24288a5147",
+      "bytes": 539,
+      "executable": false
+    },
+    "plugin.json": {
+      "sha256": "616a3785aec568c5eb95830864da18641d3bad4e912ff8dfad9b0f9fc0090913",
+      "bytes": 1747,
+      "executable": false
+    },
+    "skills/vibbit-skills/README.md": {
+      "sha256": "a77841f6a6624989bed2786f4d64d6e87820fa0c927e9471c9a2e47faa281e43",
+      "bytes": 340,
+      "executable": false
+    },
+    "skills/vibbit-skills/README.zh-CN.md": {
+      "sha256": "18cb26e43b71c39b66d29240aa22c0ed0deb4e4e9c0442cd04767f5bc74ee518",
+      "bytes": 356,
+      "executable": false
+    },
+    "skills/vibbit-skills/SKILL.md": {
+      "sha256": "ee31458002e132337a70a8ff5ed7a0c3891c9c69d7d21fd99b3d29536f68dd2c",
+      "bytes": 29303,
+      "executable": false
+    },
+    "skills/vibbit-skills/agents/openai.yaml": {
+      "sha256": "a6ff18cf6e979caecf623bb2d571efb9d1c0f6ec621929d0b48f83ca61033537",
+      "bytes": 288,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/breakdown.json": {
+      "sha256": "14c3de093e4f57935e7c66c1fc37542b0bb775f1df7019bf145d29f1ad18c7d3",
+      "bytes": 95,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/comic-page.json": {
+      "sha256": "7106bfaade5f4adb85c9bc9b9ad3c7a96de7c83f110ca0fceef2df7358b57c88",
+      "bytes": 2652,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/compose.json": {
+      "sha256": "b683d7e60ab83ce4a8cda29b08562f028efe84fdd1b494213763357d088f9786",
+      "bytes": 945,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/creative-library-batch.json": {
+      "sha256": "b3dd3d34cbf3a01244521fb2baaac840bfafe744da80a0670133d10beb725a22",
+      "bytes": 1165,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/creative-library-template.json": {
+      "sha256": "76cfd65953c820309b6fa6a13b16125f20ec1bee5f773f82ec5d6c9f3b9cad0f",
+      "bytes": 1882,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/cuts.json": {
+      "sha256": "10f31cee92a08af9482d7f5dbb8cb39e7e928e13657470f8b770cb0b6a7eb8e2",
+      "bytes": 732,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/mixcut-plan.json": {
+      "sha256": "6050f5109aa1af679a02e7ecdecafcc85da405c7994b8c08b06f27a2b77d26b7",
+      "bytes": 4439,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/mixcut-template.json": {
+      "sha256": "8d523c84dd2827335d8e90de43ac1b512f470c8da3077c201df74c1d2c2acb79",
+      "bytes": 2937,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/one-to-one-remake/character-image.json": {
+      "sha256": "7e157c5db74d0eebdf48b9d9722d44d61a8fcae64c18a60c16227b9e58c68c63",
+      "bytes": 440,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/one-to-one-remake/replace-person.json": {
+      "sha256": "1d9552526a98838fe7c4dcfce7940d7b7d318d4691d361000b9e014cb5174e17",
+      "bytes": 887,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/one-to-one-remake/scene-image.json": {
+      "sha256": "4f1d50a8615fab3c883ff7380a3221d8de0ec7821eda134141b07fcb2c8c67e1",
+      "bytes": 439,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/one-to-one-remake/translate-english.json": {
+      "sha256": "c2cb7d06f62de1752902ea4b823d43be898ac2bee2808ae5f1d8dcf05a929a8f",
+      "bytes": 744,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/product-import.json": {
+      "sha256": "abc6dc80d68d6ae27e9115f55c28d641309932cb490b316c13678c03ad496ad4",
+      "bytes": 605,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/product-marketing-image.json": {
+      "sha256": "de26c52ee32df8a8f4903014ebf5e0c2ed2c68e3f6131720d7d6cf34d74953af",
+      "bytes": 520,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/product-marketing-video.json": {
+      "sha256": "566d545d8f803162e3200f6bf47c311ebbd2338b362c62b282ec5372def26392",
+      "bytes": 558,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/product-parse.json": {
+      "sha256": "4caf05884c8201414065f63c43ffc3e2b70a53fa2bb8573646b5bf737852c131",
+      "bytes": 66,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/production-project.json": {
+      "sha256": "7c0462f215dcd91dcbcdbe43a76058513382f72990534d0a8326dce25d73dd91",
+      "bytes": 1398,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/production-run.json": {
+      "sha256": "a2cea1a66143ee7994e73dc4aa0627f406453d0703e3c8721caad5efb2624b2b",
+      "bytes": 248,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/remove-subtitles.json": {
+      "sha256": "70388693a388f5bdbfe6fa31cd4829cb5da743ffbb1ad0e0127b96c4d22a7cb6",
+      "bytes": 52,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/seedance-edit.json": {
+      "sha256": "b7abdb822333003859902168f6b4a0a73befda8e314d319da2afbeca27aef6ec",
+      "bytes": 371,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/seedance-frames.json": {
+      "sha256": "24c5eff0d9e6a3223ecfd1905fc9d93c9068bb6bfa7ff015bb549e96765fca3c",
+      "bytes": 341,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/seedance-reference.json": {
+      "sha256": "8f3cc1943de4c05d0aeabfb1c427b32a852f787dfa9a1f81fae2393ed64500f6",
+      "bytes": 455,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/seedance-text.json": {
+      "sha256": "cd7eb7ffc2c2297398bb157175a39a8026fe0330e3abb145b547acafc7d06316",
+      "bytes": 209,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/transcribe-audio.json": {
+      "sha256": "74dd558c0a7260724decd696d0df90c9410a412e5109880c38a928927d1e130b",
+      "bytes": 46,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/transcript-result.json": {
+      "sha256": "67748db9d5f589618263c808549f57abba51da05da3033ad9f86477333e93454",
+      "bytes": 1132,
+      "executable": false
+    },
+    "skills/vibbit-skills/examples/variants.json": {
+      "sha256": "6631fbca248db012a4c8a7fde2615fc879f0df1ddcda096625b04139c0ed9786",
+      "bytes": 800,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/breakdown.json": {
+      "sha256": "14c3de093e4f57935e7c66c1fc37542b0bb775f1df7019bf145d29f1ad18c7d3",
+      "bytes": 95,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/comic-page.json": {
+      "sha256": "7106bfaade5f4adb85c9bc9b9ad3c7a96de7c83f110ca0fceef2df7358b57c88",
+      "bytes": 2652,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/creative-library-batch.json": {
+      "sha256": "b3dd3d34cbf3a01244521fb2baaac840bfafe744da80a0670133d10beb725a22",
+      "bytes": 1165,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/creative-library-template.json": {
+      "sha256": "76cfd65953c820309b6fa6a13b16125f20ec1bee5f773f82ec5d6c9f3b9cad0f",
+      "bytes": 1882,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/mixcut-plan.json": {
+      "sha256": "ecae52759b3bf6efcdfd37085b54e4f2ca3222b9c34f26c510ea36b89f546e27",
+      "bytes": 4443,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/mixcut-template.json": {
+      "sha256": "8d523c84dd2827335d8e90de43ac1b512f470c8da3077c201df74c1d2c2acb79",
+      "bytes": 2937,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/one-to-one-remake/character-image.json": {
+      "sha256": "7e157c5db74d0eebdf48b9d9722d44d61a8fcae64c18a60c16227b9e58c68c63",
+      "bytes": 440,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/one-to-one-remake/replace-person.json": {
+      "sha256": "1d9552526a98838fe7c4dcfce7940d7b7d318d4691d361000b9e014cb5174e17",
+      "bytes": 887,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/one-to-one-remake/scene-image.json": {
+      "sha256": "4f1d50a8615fab3c883ff7380a3221d8de0ec7821eda134141b07fcb2c8c67e1",
+      "bytes": 439,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/one-to-one-remake/translate-english.json": {
+      "sha256": "3cac169b7a8437dc337165fa5f10ec4219ecd14c7b2d666d6fa7dbb2f74d88e7",
+      "bytes": 522,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/product-import.json": {
+      "sha256": "abc6dc80d68d6ae27e9115f55c28d641309932cb490b316c13678c03ad496ad4",
+      "bytes": 605,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/product-marketing-image.json": {
+      "sha256": "de26c52ee32df8a8f4903014ebf5e0c2ed2c68e3f6131720d7d6cf34d74953af",
+      "bytes": 520,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/product-marketing-video.json": {
+      "sha256": "566d545d8f803162e3200f6bf47c311ebbd2338b362c62b282ec5372def26392",
+      "bytes": 558,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/product-parse.json": {
+      "sha256": "4caf05884c8201414065f63c43ffc3e2b70a53fa2bb8573646b5bf737852c131",
+      "bytes": 66,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/production-project.json": {
+      "sha256": "7c0462f215dcd91dcbcdbe43a76058513382f72990534d0a8326dce25d73dd91",
+      "bytes": 1398,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/production-run.json": {
+      "sha256": "a2cea1a66143ee7994e73dc4aa0627f406453d0703e3c8721caad5efb2624b2b",
+      "bytes": 248,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/remove-subtitles.json": {
+      "sha256": "70388693a388f5bdbfe6fa31cd4829cb5da743ffbb1ad0e0127b96c4d22a7cb6",
+      "bytes": 52,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/seedance-edit.json": {
+      "sha256": "b7abdb822333003859902168f6b4a0a73befda8e314d319da2afbeca27aef6ec",
+      "bytes": 371,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/seedance-frames.json": {
+      "sha256": "24c5eff0d9e6a3223ecfd1905fc9d93c9068bb6bfa7ff015bb549e96765fca3c",
+      "bytes": 341,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/seedance-reference.json": {
+      "sha256": "8f3cc1943de4c05d0aeabfb1c427b32a852f787dfa9a1f81fae2393ed64500f6",
+      "bytes": 455,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/seedance-text.json": {
+      "sha256": "cd7eb7ffc2c2297398bb157175a39a8026fe0330e3abb145b547acafc7d06316",
+      "bytes": 209,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/transcribe-audio.json": {
+      "sha256": "74dd558c0a7260724decd696d0df90c9410a412e5109880c38a928927d1e130b",
+      "bytes": 46,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/examples/transcript-result.json": {
+      "sha256": "67748db9d5f589618263c808549f57abba51da05da3033ad9f86477333e93454",
+      "bytes": 1132,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/guide.md": {
+      "sha256": "48fd1725184ce99b2c5763e8cdad04211cd6487c02fe713c6a2150c524463bbc",
+      "bytes": 23471,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/amazon_reviews.md": {
+      "sha256": "f916800e618f2335bd12537a993c542a7b4d5bf43b950931b009d53b06703b01",
+      "bytes": 1523,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/batch_create_products.md": {
+      "sha256": "b435157bec078a3df136892350627eff8f02c36b8cc632969dc5333251a01075",
+      "bytes": 3064,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/breakdown.md": {
+      "sha256": "37b6342b4043c4d74e2b83f8ee3d56e23bb2fe60cfdcd729809fd295db2142c2",
+      "bytes": 1478,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/compose.md": {
+      "sha256": "fd56bf0c97b2a7c77fdc267904b848e667daee5c28b9efd845469b93a43c8de7",
+      "bytes": 3312,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/confirm_translation.md": {
+      "sha256": "51b6b940e62cb8e6ac1441a744b6d6b9c9ba9027bae8d95ef92c2ea82ec9dc9c",
+      "bytes": 2812,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/create_product.md": {
+      "sha256": "da70d8415098ec4b7c62d9c133f03e21dc8ba9580d1944f8aa3c8bd2bd097950",
+      "bytes": 1976,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/delete_product.md": {
+      "sha256": "8864982d75a13f64119488aa9c3c70c7157a75510fe44e73404aa4c66b9c4bda",
+      "bytes": 1751,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/digital_human_video.md": {
+      "sha256": "c91dea746554fbb7e3b3034b6c5f0d1e8af350ff19c2cd7a0a15de062717d066",
+      "bytes": 1375,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/extended-operations.md": {
+      "sha256": "da64edb33e72ace24bc69c487219cf01f5f7fcd63f5f6adf0527598ad2f31a09",
+      "bytes": 5391,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/gen_image.md": {
+      "sha256": "55df49196652af13ef75cca956948d47a9e63066fdfba44e31664d4afda1b9c5",
+      "bytes": 3274,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/generate_audio.md": {
+      "sha256": "19e34d2d465837c1a0d11851d8bc6e058f6f5e771726a2e763707817a098e37e",
+      "bytes": 6998,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/get_material_import.md": {
+      "sha256": "04076169af449fa93f6855037a40a45c64abc9010b48e6f9c2ce24243eb516da",
+      "bytes": 2022,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/get_product.md": {
+      "sha256": "217e9219671a75701f40a7b30f9c0861565ec41fb9317e632f17f06885ac470c",
+      "bytes": 1729,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/get_template.md": {
+      "sha256": "b3f7ab7dec03056c466d7e11a6d2af618124276dc8c0a51639a04de1be94ac84",
+      "bytes": 1163,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/import_material_videos.md": {
+      "sha256": "9aff3728a2648172bfd4d23c69b7c2581c736f0692e003218e8ea27f146b9300",
+      "bytes": 4049,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/list_digital_humans.md": {
+      "sha256": "2e1cda524c6401f6450210fc1f70a54e4f1e637da3ad4e7b0f8dd04742575c58",
+      "bytes": 1722,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/list_products.md": {
+      "sha256": "8af276b6b13e51917c20f656d09cf5f9c9b36ba24a55b0925e7bfa0325b2d511",
+      "bytes": 1600,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/list_templates.md": {
+      "sha256": "470bd00108de92140fda6a5a5650dc49f1d121a7c08a22569bebcf06698b3ad4",
+      "bytes": 3154,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/material-queries.md": {
+      "sha256": "c642f3878a992c37930233a2afcb4a6af286295a348315f4755786045ca1144c",
+      "bytes": 8240,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/parse_products.md": {
+      "sha256": "6cff157ceed5dc96c8daf8a6bda25a20ffcdda3fc0b2bb6c5a304e5dcbe22932",
+      "bytes": 2446,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/parse_url.md": {
+      "sha256": "c7da766cef949891dfc645b7aab57dd089e01cc46977fdf83a993aa7c7be9e8c",
+      "bytes": 1675,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/reddit_reviews.md": {
+      "sha256": "6e789cdf0155604ad2329ce39c282c8e5855a0b2dc40a573ac871222a6f77a37",
+      "bytes": 1348,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/remove_subtitles.md": {
+      "sha256": "d4f73ee63942febc52a15e6df8c059c4022aabe25bf5042a5847bb24fa832a15",
+      "bytes": 1604,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/search_suppliers.md": {
+      "sha256": "35829f588903ceabd49981cde49766f45eb07bfaedd5084af32890ca93e36bd9",
+      "bytes": 1515,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/search_tiktok.md": {
+      "sha256": "f7ac11a45f0db18bc22e7d7aab3df9c5d9271c7f9a6e461949c74e6091a19d0c",
+      "bytes": 1937,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/search_videos.md": {
+      "sha256": "57c4a92400a6f79e4b684e42e4ad2681d0d1b9af00302f2fce2f333dd063b621",
+      "bytes": 1975,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/seedance.md": {
+      "sha256": "662f9a6586380532a4dd950a2c59afb99baf6978be3064a2fe4be5fbf0566993",
+      "bytes": 6268,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/separate_audio.md": {
+      "sha256": "3df6558db522620fcec141b110e8af421cc47ecd0cdb17e8d9b8fa996e2d20fa",
+      "bytes": 4269,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/transcribe_audio.md": {
+      "sha256": "da0e2c1dc9a826e7faccc77d5574586c84101ec8d98a6b2cfc7fb1f6b1884852",
+      "bytes": 3800,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/translate_video.md": {
+      "sha256": "c4e1b93f17d827d351f72a2df81745b129131d594a29f6eba9b55793f60f1865",
+      "bytes": 17327,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/translation-revision.md": {
+      "sha256": "5ce1f4781883ef3dc9246535de1f8db61913e2ecae5c731eb13be4446fe8fa79",
+      "bytes": 10938,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/update_product.md": {
+      "sha256": "385cc11e558f62af11fc3fe3fdba8632d4ddcb03b295aaa6a23a5662799f48ed",
+      "bytes": 2408,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/update_translation.md": {
+      "sha256": "b7387835b05685cc272c60f2e0b3ed4f3704e1a56127887eb02b2c6b524f051f",
+      "bytes": 2984,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/upload_info.md": {
+      "sha256": "632777c2de840ae1bee0e4dd4ada6ce20ee9817c6f81a13b638017be968afa1b",
+      "bytes": 5067,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/api/visual_matches.md": {
+      "sha256": "8a24b7867555eb789b05c18b39117ef237dd8e05e35abf9dfdc1ccde1a94b0a8",
+      "bytes": 1289,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/analysis/content-url-parsing.md": {
+      "sha256": "54c03f7f291eb18fba0c5dccdbdc77d5e320e0ea7f292f23fb53605c0d8cbf84",
+      "bytes": 1170,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/analysis/music-recognition.md": {
+      "sha256": "970eb772ce42aa9a6461866855aa6f8628de0f3dc72cddf4f276ec4455fc1bf5",
+      "bytes": 487,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/analysis/speech-transcription.md": {
+      "sha256": "4e0bd3a6fb574359ce91036143a963e786fe7ba21c759b70c9c7948fcd56d05f",
+      "bytes": 4159,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/analysis/video-breakdown.md": {
+      "sha256": "4b8c1ee9d603a352951ae4198051d552adbda5e9f1b82917f39b87aa4a973cc3",
+      "bytes": 1225,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/analysis/video-review.md": {
+      "sha256": "78ca0e4dfd5e543ca53e0909188e77012f281f66585247ccb1879ea9f7aeda4b",
+      "bytes": 9981,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/audio-generation.md": {
+      "sha256": "92f6695af5c9ab769ade97e87964271fce9ee963bef5a028a21a1acb1e8b0bb2",
+      "bytes": 6371,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/digital-human-creation.md": {
+      "sha256": "d6236be6cb64606ef0c45cb5ea18b8ee622ee7621027830fffde8ce0a42d3f37",
+      "bytes": 1979,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/digital-human-video.md": {
+      "sha256": "737e75f5993031d0a0d55055dde08734e1caef5b2b626b01616d45e35c19b9ed",
+      "bytes": 2600,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/image-generation.md": {
+      "sha256": "13ea234caa83e7ec4d7493b05e4f9533bc7a10da18036b486ef559ba9f44307b",
+      "bytes": 1871,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/programmatic-video.md": {
+      "sha256": "1433fc4abf313b0c058ff4bacfd4852f14561217283cf86516e06864b96480c4",
+      "bytes": 1020,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/generation/video-generation.md": {
+      "sha256": "90cdfda2d319e9a037911842a62b99dac939883b5faf56d4106f6825e26e65c0",
+      "bytes": 2996,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/filler-word-removal.md": {
+      "sha256": "56f65167ba0b18952118cb8d88d9b1d79f0d0e7b8dc41b0c35d5c32a9984113c",
+      "bytes": 830,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/local-composition.md": {
+      "sha256": "54d6b2dc02ac5fbf833f91569e66ddb35e4e0de2d9d62ed7051f5ba638e37180",
+      "bytes": 1703,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/media-composition.md": {
+      "sha256": "a616d5e310937e5a850dfff61cc2e3f87baa43f872faa857004db26a9a0cebc6",
+      "bytes": 1717,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/subtitle-addition.md": {
+      "sha256": "89363ac9832d2b286ee356b142fbe451fabbadf263f513aeb2702fbbc9964c09",
+      "bytes": 3463,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/subtitle-removal.md": {
+      "sha256": "dbd1fa9f548be55473e1997339663ce5dff4ba6e174fc0c253f532ea9fac0f81",
+      "bytes": 820,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/video-packaging.md": {
+      "sha256": "34af3bcffa1b8d7df70edf1363570ab9d968ac18e4e6d948bbfda67f67364a87",
+      "bytes": 749,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/video-segment-edit.md": {
+      "sha256": "377f362471098fd91778f65fbf75abdd3423071eed0bccc951bdbfb98c4683da",
+      "bytes": 2391,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/video-slicing.md": {
+      "sha256": "4c54ea5a8918045a03057c40d8b4f1adc2c0a49633ba6210b3a293f5c04d360d",
+      "bytes": 991,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/video-translation.md": {
+      "sha256": "a29d933f71c54c2feaf7ff9e14a2145ff473ba57441ae113cad3d229ec9db49c",
+      "bytes": 6328,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/capabilities/processing/video-upscale.md": {
+      "sha256": "29d33dfa499d08481390c7cf2a557de5969c06f3d5e5bd5bab5cf6a84321919a",
+      "bytes": 502,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/catalog.md": {
+      "sha256": "7d3d514dbeb14a675c60776965ae0ff20b9bb15ddb0b3e3a7cce4da81ff5e2e6",
+      "bytes": 8911,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/creative-handoff.md": {
+      "sha256": "b6ed1e6a5bf36ab821975c9ae98fc54361fcd0e234ff41825e6dcb2ab6c68a51",
+      "bytes": 5944,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/creative-library.md": {
+      "sha256": "6d0f36e62eabc6ff46b088614075d5b5f8368dd9df3d74e75b3dbdb384ad6aa3",
+      "bytes": 6928,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/production-plan.md": {
+      "sha256": "d566c2e274561679652242ef9cc703469187ba5966d0cff10647e5e6938727e8",
+      "bytes": 4853,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/render-artifact.md": {
+      "sha256": "d437a905aaea2483e04e0f786569866c65d3c99d75fe3b3238f5436b68d45a78",
+      "bytes": 2555,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/render-template.md": {
+      "sha256": "c1233451dcf4fb5790c1e033ef03d7f350cc153c2ea35428b384efdb2944411a",
+      "bytes": 2476,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/contracts/semantic-mixcut.md": {
+      "sha256": "ba646fbdb55e0c084b4eca8670ca2870d38e03c1beead2d2ac8b996804e00e1e",
+      "bytes": 6037,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/creation/creative-direction.md": {
+      "sha256": "2ce81ceafdbdfb65d2ece7209c2a8180caecbd964a1764be8834dcc645beaec5",
+      "bytes": 3063,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/creation/reference-analysis.md": {
+      "sha256": "1ef9278bee3a541cd04143c204922edd7cd1641aa27179f7087febdd86cde224",
+      "bytes": 3560,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/creation/script-and-timing.md": {
+      "sha256": "6a9cf4fa2298149ce8692ac58d891f4503463f0aa764759ac48f5ec37465e307",
+      "bytes": 3975,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/engines/hyperframes/index.md": {
+      "sha256": "c75dd6b9e71ed7970ce11b04910b8a12bb3a5b06ca2044a4c5b572d9706a12b4",
+      "bytes": 1518,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/engines/index.md": {
+      "sha256": "04e0aef7550e53f6f59a84166580a2270ce3bec9a47888ac781f1cce779f7380",
+      "bytes": 943,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/engines/remotion/index.md": {
+      "sha256": "a01698132a89f712bb261eeb731a8a8aeb5c6e9629f106dd3def658b6841edc8",
+      "bytes": 1479,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/gpt-image.md": {
+      "sha256": "206fd3d8eba0efd4ffd68c27b4a513f2c77d1f75eda54810a42b87d36a671976",
+      "bytes": 910,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/index.md": {
+      "sha256": "da89b347924fb8c81870e6808ff037080b48ce985fa80b6490d3caf6670efdb4",
+      "bytes": 762,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.0.md": {
+      "sha256": "889a98b8a666791741cd1c973c3ef1d8e319aafe4f8a35949b7076276c44acab",
+      "bytes": 791,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.5/editing-and-extension.md": {
+      "sha256": "40911efe3d7e93648bb38be7fecac66521f0ef49c0f67e8fd3dd7a469b60ed0a",
+      "bytes": 1742,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.5/frames-and-storyboards.md": {
+      "sha256": "cdf9855a14d36eb6b39107cb43b3bcbd838369ba78d4cc1352d5f49f969ec527",
+      "bytes": 934,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.5/overview.md": {
+      "sha256": "d9bdce52bc9343a21840184ea5a8a817595a36c0b5252fed90cb1c11228ebf27",
+      "bytes": 851,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.5/prompting.md": {
+      "sha256": "4f13ea06ea66e9cedcf34791f12b65962847b5f35f95d2b9940f2b2bab769d75",
+      "bytes": 973,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/models/seedance-2.5/reference-generation.md": {
+      "sha256": "66d3ee230097b4df3d6ca3c87f54698bea4a45f35471bfcc0bfed48dfdb89b6d",
+      "bytes": 1009,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/index.md": {
+      "sha256": "dec2ba3936fbc51c696e4173473b06d2be3a4e1f8ac21c8255fd8a55cd2a9f1a",
+      "bytes": 1254,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/audience-motives.md": {
+      "sha256": "dd8e1b890d07e8995ce4338d96fdcdfd5a03fa236c8dbe806eacd279746022c4",
+      "bytes": 1884,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/brand-strategy.md": {
+      "sha256": "775e4c326c68ea77da91e848d356fa6103fa10d1ce7be9ac18f926efe35918db",
+      "bytes": 2063,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/emotional-hooks.md": {
+      "sha256": "d890a6bb8e516ef7f69637357c1a16263ef64e1dcda4b28b69792adcf56fb2cf",
+      "bytes": 2326,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/guidelines.md": {
+      "sha256": "2b9e1b10dd16061fdff75151f74d012f02b50eb68258846719621778f210ee3e",
+      "bytes": 3051,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/index.md": {
+      "sha256": "ec4a5253738501a349034185ae0784299d3cd43c6104424f4050cdfd8ef51698",
+      "bytes": 1626,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/keyframes.md": {
+      "sha256": "8a9f5984a922e7a1f4212eeef97a2174ac816c8cffa3381d6260b2e7d1738a58",
+      "bytes": 2633,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/hook-strategies.md": {
+      "sha256": "b74a32c5925c0075275bb509a708cd64f8c77887e69a5fe63054b5f7cb78e436",
+      "bytes": 2129,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/keyframe-categories.md": {
+      "sha256": "956e0d0e8a95c0c522a33433d7d3b7f1387fc93a0421a9cfa7e82a5e70710ad7",
+      "bytes": 2313,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/localization-glossary.md": {
+      "sha256": "570a22404ac51e4a2c6ebb7e28b98b0992c7478d8d8956acedbd165db69acedf",
+      "bytes": 1608,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/role-archetypes.md": {
+      "sha256": "2113445db4280f8752bea0b20dcb07a1827304c80795d97dc5f7ba3f1556e965",
+      "bytes": 2023,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/storyboard-categories.md": {
+      "sha256": "d295b73d38ebb59ce5655e6b829ca07ad7158515199402fd75b621cc16a02c9a",
+      "bytes": 2799,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/libraries/storyboard-frameworks.md": {
+      "sha256": "0c0fbbe18d5f3e6e29f5c507f3a2115a7cfc64d3e4a6ea49aa23cf4ec6647403",
+      "bytes": 3169,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/localization.md": {
+      "sha256": "f9c9f891a9768033e6dc6a8cb089a7a50c68abb7cc062dcd7de4bd08c62cef7a",
+      "bytes": 3770,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/role-play.md": {
+      "sha256": "30307d57c783a01ef30f78c8fad31a4a780b39592ef1135b6876cbfb158e4eb4",
+      "bytes": 2338,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/platforms/meta/storyboarder.md": {
+      "sha256": "7aa271e622782823acae4b6bf9d743525cfb5fe4b570b32b4c1251ad03a7c03e",
+      "bytes": 3306,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/brands.md": {
+      "sha256": "ed6675b17910a293befe5841ae66cc2fc7a9fcd09e6761b7b59e5b789a007a98",
+      "bytes": 586,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/digital-humans.md": {
+      "sha256": "ef0dc02c2f5ea94af4178b712b2532c04ab3c7521aa519e36dab6c774f47bab6",
+      "bytes": 3648,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/external/reviews.md": {
+      "sha256": "12876700c5a890138114a55ebc1436061b41190f55b8a2f63582ea854915344b",
+      "bytes": 979,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/external/suppliers.md": {
+      "sha256": "a8a56200613d0d10d196f4df164e5f6927544333e127ae12999b8f0afc3b378d",
+      "bytes": 522,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/external/videos.md": {
+      "sha256": "48bac44e6da82e444e6ee40cfa246a7964cd3a97fe03218cd4be9cb8a360b894",
+      "bytes": 1225,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/external/visual-matches.md": {
+      "sha256": "da97a8a0521d99ad4d3423c011add8fb8a572ea9fdb91540f2191bd233c320da",
+      "bytes": 542,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/materials.md": {
+      "sha256": "f2173f08ebe5f6140130e92c65752abaa4d3a723ca687268d82c4ad1c812ff67",
+      "bytes": 9833,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/packaging-templates.md": {
+      "sha256": "b1465ec8a16deaa9fbabe35b56fee6e5837da864438643b6ef120aceaf582581",
+      "bytes": 2409,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/products.md": {
+      "sha256": "ffdd6a79f8c01cd5ddb1df705c81012fb32153d963a7100a28f3d308cad659d9",
+      "bytes": 8687,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/projects.md": {
+      "sha256": "afd204e41e399653f8c8cfb9bc06e9d3607d964f39e9c32fa439c66d92732034",
+      "bytes": 510,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/render-templates.md": {
+      "sha256": "b0c509546748c066111e1120817d32b3fa3ebf1324594996475500069562a05b",
+      "bytes": 1243,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/subtitle-templates.md": {
+      "sha256": "e3ac8e433b27cf2a505c631f91236b473655c10f0c37975827f58c5ff93ddb99",
+      "bytes": 1043,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/tasks.md": {
+      "sha256": "1844250fdd86cca172c50a91f0b4a810a3608faac070c57aa1418361f9983c10",
+      "bytes": 632,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/viral-structures.md": {
+      "sha256": "9e37cd6dbec461889689e86ad1f1cf31ef7e4d1505d79b6aea495b78dbf0c295",
+      "bytes": 2137,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/voices.md": {
+      "sha256": "b06940a7d12d511a0b781790145d51548d0f287b99f3273c146d75f3e468835e",
+      "bytes": 3571,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/resources/works.md": {
+      "sha256": "326a158ba0050efc6598746c6039de44d0e537fd7f544af496a6198864bf0b32",
+      "bytes": 844,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/account-continuation.md": {
+      "sha256": "c54a168b39d9dcc3008cb3f151b5989fc49c59af9164253d5f8f2c9ba5d7281a",
+      "bytes": 4870,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/ad-studio.md": {
+      "sha256": "ce4504ce23ff00ca072291ea27a4baaffee1f42f272f0a0f40e536dd6e9fe5f6",
+      "bytes": 5357,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/api-client.md": {
+      "sha256": "0f3c643bbbf8b892e7de6b019aab4a0c191b17ceafbb02728b1a208ac093edac",
+      "bytes": 4131,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/audio-tracks.md": {
+      "sha256": "d651333faf9e1405abe08deb80b9a43fd4536af2931a0c77311f50634ce22e82",
+      "bytes": 1664,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/authentication.md": {
+      "sha256": "13119d54a286e05d5f8d010b248d43c6fa83abcce9a92d8c84f62a416e481893",
+      "bytes": 2598,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/capability-discovery.md": {
+      "sha256": "98a86ac8dc61f07532114bb5d57383bca4ad01c41b1ea626883010a9b23e715f",
+      "bytes": 1472,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/comic-batching.md": {
+      "sha256": "b9b79fce83eca573422af27c52b9ed38d6dbf82e9d1ce78d3f04eb20d22526a3",
+      "bytes": 6269,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/external-content.md": {
+      "sha256": "c71bdac6a150ecb913027729f41ddbe4a73058c48635c93c597168cb43cd024a",
+      "bytes": 4454,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/external-render-dependencies.md": {
+      "sha256": "487adc22abdc3923316b36662cff45392e653591278c5e6c56de7be1b51c2b8f",
+      "bytes": 2485,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/external-video.md": {
+      "sha256": "83125f0e383f1105c91e780f8b55d80932d039666d4f32c87ba18cb14199ac7d",
+      "bytes": 5653,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/image-archiving.md": {
+      "sha256": "51baecb10f1cd2ec6bff222c383ed089035aa0e056777ebf83f16a147751e6e3",
+      "bytes": 4990,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/limits-and-credits.md": {
+      "sha256": "ecc2545ae048960612c5ae2be17a5c99d4c88dfd798b56ab0469f29eb0b97db2",
+      "bytes": 1570,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/local-production.md": {
+      "sha256": "a752a1dd26fad1286f8361c42287ef305d2559a8337aed710f5376abb5a439f4",
+      "bytes": 4462,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/local-rendering.md": {
+      "sha256": "64f811d4516e1c317f42c63c4eea866e02f29f7722eef0f1f031e472b5ae87c2",
+      "bytes": 2487,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/media-inputs.md": {
+      "sha256": "63c2e4fd09a02820ea98d9d4e6de1dcb85c06e8b27234e364195916f3f272840",
+      "bytes": 5527,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/media-preview.md": {
+      "sha256": "6b10004c2c61f6ecd6b22d9902fbbd703b41cac39c226ff4a80f1d13117b0963",
+      "bytes": 2517,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/skill-updates.md": {
+      "sha256": "ce23db96506d2568e0a02fc25b207d8f338276b3cc3c1c2ab469e757a3bd40cf",
+      "bytes": 176,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/task-lifecycle.md": {
+      "sha256": "9d7126a2cbd1e11aba0acaeac7eb95208d54fde10c5b149090d83d2d69fdf6a4",
+      "bytes": 10588,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/transcript-tools.md": {
+      "sha256": "bc654cb894557c711f8293fbcbd012b008c0789045b21f2b31dbd8d826e59c60",
+      "bytes": 7376,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/troubleshooting.md": {
+      "sha256": "3c1788e5d495ec437c0bcb2ba1fac745aed82216f1ea592d819f07b0fdb13aa2",
+      "bytes": 3530,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/runtime/webhooks.md": {
+      "sha256": "ec8f7d8b4411d6e4eebb1997345ef2d2b0ffdaa59c5aebcec98378c94aab9241",
+      "bytes": 3602,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/ad-studio.md": {
+      "sha256": "617a5d0c4f477640c5b02bc8cb81613cc6a81a1b4d4c7c3000ca5d00acc0a5d5",
+      "bytes": 7898,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/audio-content.md": {
+      "sha256": "31bc0853597f6f2fee2bb8c0609ad1bb0019a7695d28b9a43142a927db2fa0d1",
+      "bytes": 7687,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/batch-production.md": {
+      "sha256": "145c894cb263be124ec6b08bc9d708b1a66d5facd41a95947957ef4d97595f94",
+      "bytes": 4109,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/broll-production.md": {
+      "sha256": "49c91a829eae4893157210d70470d4fd08d2045d55cd5636bebbabb20e0c3753",
+      "bytes": 5537,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/creative-library.md": {
+      "sha256": "34c802209a215c65472ba7a6e40b94adad1868f67d5d330284e25de52e425d7a",
+      "bytes": 10247,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/face-identity-replacement.md": {
+      "sha256": "3069efc9ecedd6093514abd7622d7fc9fec1fd242aca994120b14f667172b665",
+      "bytes": 10115,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/hybrid-video.md": {
+      "sha256": "98bbd8ecaec86c10d1396727cad8e9589b230974b026932b27026d65f649d5cd",
+      "bytes": 5686,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/jianying-draft.md": {
+      "sha256": "081729da03e2d39f3fa9c04ac35a829362e04c310244a19d37b4f620bed92cad",
+      "bytes": 5738,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/novel-comic.md": {
+      "sha256": "7d1b94b9b5313ec6fe27c66698dd60ff5fb1951234d3483012b20d0b872fbd61",
+      "bytes": 18324,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/one-to-one-remake.md": {
+      "sha256": "6e6fc312fe864874b14a5fd1283ffc33812f2b1ff65daa39eaef04f72756fdd9",
+      "bytes": 15385,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/oral-broadcast.md": {
+      "sha256": "96aacea3fd7f74ea37f06180332fe2921242944654548b0a1f62d02e99cf6ec8",
+      "bytes": 10466,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/product-marketing-image.md": {
+      "sha256": "d761695c957a5b2a66778f9f5d0cf804fb15e0a6d64e53fd953ba90d69e13a97",
+      "bytes": 4540,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/product-research.md": {
+      "sha256": "aa4ac554cd3cd86340c37e96ad2b68bdf1f03f1a679d958acbb6f5b86d8e1977",
+      "bytes": 7056,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/product-video.md": {
+      "sha256": "bb09d40e92435d6937276d54830bfeaa5637a5a1926af419940c3b93e2528318",
+      "bytes": 6503,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/reference-remake.md": {
+      "sha256": "e02e7b173853b30ef24823084607cc2fea5345283c07e6c262d3796cf85c1a6b",
+      "bytes": 6756,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/semantic-mixcut.md": {
+      "sha256": "e55464c8b2a02df53a847f8dea9943ade1565809cbf603cab3e1db081a0ee5f0",
+      "bytes": 14056,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/short-drama.md": {
+      "sha256": "6bfa223a26c070960fbea40e843af5a62b6c3ebb168617ebe2a25a67457040eb",
+      "bytes": 5540,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/storyboard-video.md": {
+      "sha256": "0de896afa182ab551e06b61a28adbe7a0fa9b390cfe82b97d5ab2dacc2d7c70c",
+      "bytes": 3288,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/references/workflows/video-localization.md": {
+      "sha256": "df00fcc351280f38e50ec90f0fd64993bb47783716ba359d7c39a4b3e9be6400",
+      "bytes": 4363,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/ad-studio.js": {
+      "sha256": "1c5eefdb593ae7e02ecd1604d9733feacb3205764e56dfebed0d8b7a705528ce",
+      "bytes": 10102,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/audio-tracks.js": {
+      "sha256": "7e6aee4982b3239589a06256b3df49eaa63c355d4d05fb46d6c31dad28fc5915",
+      "bytes": 6240,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/comic-batch.js": {
+      "sha256": "04dab575d4dec9852659ee19430654b7aebe319a382e748a3341ab2bceabaafa",
+      "bytes": 15067,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/external-video.js": {
+      "sha256": "e4c5f042482e8932bbe26a05c3f7efab02eb46d651bd2ce0fa4ede9152647cd1",
+      "bytes": 13730,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/account-actions.js": {
+      "sha256": "2483c9d89d925b90ff64c9d55df30ac3e3a674e594b6554d924ae4b7d8d74be9",
+      "bytes": 1821,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/account-profile.js": {
+      "sha256": "3063b3946af321a444152bf569a8f8caa6124de8a4309a26315825c332cb3e6d",
+      "bytes": 4210,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/audio-separation.js": {
+      "sha256": "71d741dc37982ea0f2d60f22be6d9bb4e5121749e451b9c782ce769cd878e949",
+      "bytes": 4376,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/auth-page.js": {
+      "sha256": "c5d0951c1bf493c877e3a9c19c7805d0345b0b83de9cc60973b489d8b0601517",
+      "bytes": 12565,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/auth-setup.js": {
+      "sha256": "5919fc6fd275d00353a25632a5414241e01b8ed9828699407bea09927e58c384",
+      "bytes": 11309,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/auth-store.js": {
+      "sha256": "e5322999e4e241e0e247b88331f0cfa7501e5ddd0f9b9d375b00300ce2f8fd36",
+      "bytes": 6361,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/client.js": {
+      "sha256": "5238cf43640eda670ae7175d28561e2973610a876f6f73fe0b26bbbfd74c7ed0",
+      "bytes": 6256,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/external-content.js": {
+      "sha256": "eedff3059056cd2b9fbe6d0e86a627c17783f5230173f389f94660efaf3c066f",
+      "bytes": 3279,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/image-archive.js": {
+      "sha256": "189a5f3b824c379338cd06a329a6346056eba5e549c7bf4f50bda19d9ad9d123",
+      "bytes": 8533,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/json.js": {
+      "sha256": "81965020717cf82803dc7032a577480ce12cb06c7579396cd3a5644d74bbb22c",
+      "bytes": 1012,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/material-import.js": {
+      "sha256": "e8902b6bdf077b8b25331f2b82d6f59709585523834351f5086ce7493b785738",
+      "bytes": 4730,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/materials.js": {
+      "sha256": "3a9709c6e05963fea994d1fca1d4346e2a16665462a71683a715fb5cc12a596d",
+      "bytes": 11712,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/media.js": {
+      "sha256": "aab79feeb085e544842132fd9d9974fd0afc9eb56c6a1a214e692d1f51f41e54",
+      "bytes": 7874,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/openapi.js": {
+      "sha256": "b9eed5a2b2435180286c7aae97b2b2368501ed84583e3930b950e731e3ebbc8f",
+      "bytes": 8610,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/preview.js": {
+      "sha256": "93381d3662dc6ae85febe6a4dab481e2087026142df2fc8ed962e234f63399de",
+      "bytes": 949,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/production.js": {
+      "sha256": "bd837a512c3a17a59d775b9afd0e2bb1250edda69ceff984326f60652a35148f",
+      "bytes": 19316,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/products.js": {
+      "sha256": "49cea139906cc415ea7130b7aba3641265cf425d37d31218c42c3bea06752ad5",
+      "bytes": 7995,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/registry.js": {
+      "sha256": "f9f0ca609ab194d6ab044f4d5ba1ce1883678c9e524a58769a2e60a85a0e7900",
+      "bytes": 33541,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/results.js": {
+      "sha256": "b6324812827ed7f5926b181e7f51355bca87a37674ae4dc21db14b5b37c85839",
+      "bytes": 10463,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/schemas.js": {
+      "sha256": "454d3c30f338259b4aceea5eaca07c5d41ef4d874bfb207380467c3526c95037",
+      "bytes": 11487,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/tasks.js": {
+      "sha256": "c15fa52d659211ea4ba2d28ab3b6da49edae4e981062fc44ddcb9c1abd4f34d2",
+      "bytes": 30614,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/transcript.js": {
+      "sha256": "c8256c95c90fbd1aeafce476514c4606994e784a9607cf13ba0a1cb2a4b3c250",
+      "bytes": 19674,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/translation-results.js": {
+      "sha256": "2f0c589fb469c811b211ee9f581cd020bd2c85f9a4ba681b61aed821fd175680",
+      "bytes": 25387,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/translation.js": {
+      "sha256": "c67cf6d1df26a214e5dbbd98a755cac7a47bc6639eacfe13f6c7d9a33c4f41dd",
+      "bytes": 21694,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/upload.js": {
+      "sha256": "7872c401ca9caf574f887cff20e475b855568c18faf65b78699b6ac5f36aca95",
+      "bytes": 16833,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/viral-structures.js": {
+      "sha256": "9ed9f23ba13934195f5caaebdb7017572d054bfaf8b26294e9bbfd71c0f09f71",
+      "bytes": 3597,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/webhook.js": {
+      "sha256": "e0e8f9659446532593466efc7b8c6a969d2217dd332bd1a686e54112d48c19fb",
+      "bytes": 1668,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/lib/windows-auth.js": {
+      "sha256": "9cb1fc6af03df028df00a96fc7ecc3dba9d7f82a334859a409f6595b9cba2420",
+      "bytes": 2243,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/mixcut.js": {
+      "sha256": "ea1e8c0651c5e6f85eaf4d7f4d12fcf7642a44d2617f2b902ab3eb8badc3cebd",
+      "bytes": 11373,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/prepare-identity-reference.js": {
+      "sha256": "a1806481abe427f5b822319a47fb871aa4f246a299144d02610021d32e266a47",
+      "bytes": 12001,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/production.js": {
+      "sha256": "8156fd4cf7055342701bd1d01d3d374759a671b2022527d44e50dd28827a0be3",
+      "bytes": 3652,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/render-doctor.js": {
+      "sha256": "d51c755345cdd1a38531926b5bdbfd004e86d728b25796b3d67afbd202819e72",
+      "bytes": 7873,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/transcript.js": {
+      "sha256": "4a6b7fcc7f9ba051c0f06a2d9c1c7cedc647dd0e534554973948a0435c008bc3",
+      "bytes": 4226,
+      "executable": false
+    },
+    "skills/vibbit-skills/global/scripts/vibbit.js": {
+      "sha256": "1a21af22001d0df22715655d0f33572b9811f799d68a3cd20f5ad5afff179970",
+      "bytes": 22989,
+      "executable": true
+    },
+    "skills/vibbit-skills/global/scripts/webhook-receiver.js": {
+      "sha256": "3f25c5d0941fae822e0f6221743b3ff814d1d53b10a2e49e84b58bd137854991",
+      "bytes": 4081,
+      "executable": false
+    },
+    "skills/vibbit-skills/package.json": {
+      "sha256": "be5e2ebf8159ea526c41e89f891d58985eccd81cc297defc2a1cc84c5acf902d",
+      "bytes": 233,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/amazon_reviews.md": {
+      "sha256": "509b42609f48019b6bf4d4f909d7388886def860f815d9d76b9fe0c2a4583630",
+      "bytes": 1374,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/batch_create_products.md": {
+      "sha256": "f1fd503ba9bd2c50c9a0c7a0a6ec14f8eb8a9c1c836ddc9006685469ec8753f2",
+      "bytes": 2778,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/breakdown.md": {
+      "sha256": "1823ab9b4a01378540b0e2d222e58d1cb57fa1cd3d9ab982a89df3deea1f5e79",
+      "bytes": 1334,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/compose.md": {
+      "sha256": "79c1ef9d5c5b86964c3c243fd297184172952cf36e9589183570a0ad08f85494",
+      "bytes": 3178,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/confirm_translation.md": {
+      "sha256": "ad166f43abfc7ab0c701a83da83f4336039a447e6d1fa3c19a423846df6dc266",
+      "bytes": 2398,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/create_product.md": {
+      "sha256": "8091fa0ea43a734179a39929c0e0e99dbf8b4580bf582c9e89fb693c47bf0588",
+      "bytes": 1651,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/delete_product.md": {
+      "sha256": "032b3e1ffaf2a6716742cfd63c3394d40c924163aea5568bf4487eb80313a6fc",
+      "bytes": 1480,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/digital_human_video.md": {
+      "sha256": "6e0607266c23265468150b8de7c0cc79ef33f623856c3da694a7ec011c0d7caa",
+      "bytes": 1226,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/extended-operations.md": {
+      "sha256": "0365cd6ee302fb8408b1c1a5a2261208b422be5040a06fa3a387c54c4f576da0",
+      "bytes": 7193,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/gen_image.md": {
+      "sha256": "13ed3df7e310382a4c86ed0ee5f0f5d644590a57e896673ec79f03ddd12329e5",
+      "bytes": 2356,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/generate_audio.md": {
+      "sha256": "b701d92d496efc8756db9d2dcb57debfaac9fc3e9e5d7f1d06f49c9926d8ecb9",
+      "bytes": 6881,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/get_material_import.md": {
+      "sha256": "4514a5c53a3f701ef5b653a3035c323858d202fa642cc3d2b06c09e1a2110189",
+      "bytes": 1446,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/get_product.md": {
+      "sha256": "7cc72751a08ee94ebc720811318c75bdcd33f9b85a5ad0d9befa42596609993a",
+      "bytes": 1459,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/get_template.md": {
+      "sha256": "b9883be4e326e46f8c986660a07e5a6494cdcf54429065f05a6057ac9255513e",
+      "bytes": 999,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/import_material_videos.md": {
+      "sha256": "d170534dd34db1a6d85c499fc2af0b5be872b16a875a67162f93fba5d165e2f2",
+      "bytes": 3581,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/list_digital_humans.md": {
+      "sha256": "dde25962add0ddf1f164095595f3d4cc331f18c6511c254e358219b29ec86fca",
+      "bytes": 1521,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/list_products.md": {
+      "sha256": "4929a5738c9362261361511f2a22b3b984b564966c27d1baace9e1f33ab2d37e",
+      "bytes": 1324,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/list_templates.md": {
+      "sha256": "7b431f03ce50f0f73534ec2a0f1aea8a293ca5638380688d7786679b0945bad4",
+      "bytes": 2974,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/material-queries.md": {
+      "sha256": "84257350706a4ac5ec838382b7e10d4d0b32330cdc2080dfce0a4691a87bedd8",
+      "bytes": 8030,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/parse_products.md": {
+      "sha256": "3d4f4003b8d8381dfc278ce82ee4ab97ba35ac7e1b4a9ec335bb3a31add60978",
+      "bytes": 2167,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/parse_url.md": {
+      "sha256": "2ff14f719b2e624d2598cbcd5f13e49ae722a10c9fc6f3570dcd5c5a817afb48",
+      "bytes": 1408,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/reddit_reviews.md": {
+      "sha256": "7d3730121478f7a9a12ffe6731b8e65b3c979020d1f9b93acf62479b8dcf69ff",
+      "bytes": 1185,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/remove_subtitles.md": {
+      "sha256": "5f507301c0a0f49514a40da0cab09033ee0991cb4013434134e9f0ec96ab3133",
+      "bytes": 1447,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/search_suppliers.md": {
+      "sha256": "8e739c5a33db18852a8a0745339f06a517835c25dbdd97919febcd34d2e13d65",
+      "bytes": 1370,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/search_tiktok.md": {
+      "sha256": "d7a10c8db0612dd7f624169341608b91cd0ae3916c84bf516c5316bad6edf9e5",
+      "bytes": 1789,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/search_videos.md": {
+      "sha256": "27ba065a610172742d9f4667b0c9493aed528a9c48305d76ed87ec8361a2168f",
+      "bytes": 1845,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/seedance.md": {
+      "sha256": "e1b79ae62ad6b1c9184dde95ecb91a54ee8ab2980818d7d234d0a06c6f8fb371",
+      "bytes": 6239,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/separate_audio.md": {
+      "sha256": "ea732617ca094a2292d6ffcfbc6082848f02f941bee637c659b8a33e927e6618",
+      "bytes": 3888,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/transcribe_audio.md": {
+      "sha256": "7e6416e1c9e6240353d8102889555a9bbcadbdc0ae70cd5f39cb97aa2ac978f0",
+      "bytes": 3283,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/translate_video.md": {
+      "sha256": "43a0ccf2fa026dc2eca683ab256348df0f87d3b43a13802aeb466bb0df478ee3",
+      "bytes": 17894,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/translation-revision.md": {
+      "sha256": "d23f96483ce70dd7c85ed7fc515972f79ce18fc33abf8484a1c332a3eaf37625",
+      "bytes": 10921,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/update_product.md": {
+      "sha256": "fde60e76845d16395a2497c02366cca17f53465d1a4d61e401c70bbb621b9096",
+      "bytes": 1729,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/update_translation.md": {
+      "sha256": "51550bdba630721430f73b25a20033b9d5c96e4f1131a8b66abd24dea23cdbef",
+      "bytes": 2737,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/upload_info.md": {
+      "sha256": "ea23997c0991caa8cef15c00f70df8d92d1dc72b7abb564520c9e63aea31ed4d",
+      "bytes": 4878,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/api/visual_matches.md": {
+      "sha256": "106785fae4456a6c51e0aefa1d83221f2072bf2cff3adfb6cb0032882ccd1017",
+      "bytes": 1146,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/analysis/content-url-parsing.md": {
+      "sha256": "54c03f7f291eb18fba0c5dccdbdc77d5e320e0ea7f292f23fb53605c0d8cbf84",
+      "bytes": 1170,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/analysis/music-recognition.md": {
+      "sha256": "970eb772ce42aa9a6461866855aa6f8628de0f3dc72cddf4f276ec4455fc1bf5",
+      "bytes": 487,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/analysis/speech-transcription.md": {
+      "sha256": "8658e1cca4974dd7fc1db2183814127ea16506cb5c85dee3a50ee345e4612eed",
+      "bytes": 4346,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/analysis/video-breakdown.md": {
+      "sha256": "4b8c1ee9d603a352951ae4198051d552adbda5e9f1b82917f39b87aa4a973cc3",
+      "bytes": 1225,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/analysis/video-review.md": {
+      "sha256": "181b3817088c34a3ee62984af5b0a35e8b3d59314987b7717073e336f3cc5d35",
+      "bytes": 10008,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/audio-generation.md": {
+      "sha256": "6bbba1fe4803c9ec4b766e350c19a2af4afa61c1dcabfa650f734de7d7040d29",
+      "bytes": 6406,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/digital-human-creation.md": {
+      "sha256": "2f9c6d78e3d210e21ca58432cb62226d8d9246d9fcb13115cda5dfb632215495",
+      "bytes": 1141,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/digital-human-video.md": {
+      "sha256": "737e75f5993031d0a0d55055dde08734e1caef5b2b626b01616d45e35c19b9ed",
+      "bytes": 2600,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/image-generation.md": {
+      "sha256": "7fa76c72f526835c21648530c4ce9f0080e8a3d0d16e9a506620948e26f00a20",
+      "bytes": 1784,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/programmatic-video.md": {
+      "sha256": "1433fc4abf313b0c058ff4bacfd4852f14561217283cf86516e06864b96480c4",
+      "bytes": 1020,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/generation/video-generation.md": {
+      "sha256": "90cdfda2d319e9a037911842a62b99dac939883b5faf56d4106f6825e26e65c0",
+      "bytes": 2996,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/filler-word-removal.md": {
+      "sha256": "56f65167ba0b18952118cb8d88d9b1d79f0d0e7b8dc41b0c35d5c32a9984113c",
+      "bytes": 830,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/local-composition.md": {
+      "sha256": "54d6b2dc02ac5fbf833f91569e66ddb35e4e0de2d9d62ed7051f5ba638e37180",
+      "bytes": 1703,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/media-composition.md": {
+      "sha256": "ab42a96246a29d6d01af9e17b53950af8410164ea0099763fcdc00f3152bad27",
+      "bytes": 1746,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/subtitle-addition.md": {
+      "sha256": "89363ac9832d2b286ee356b142fbe451fabbadf263f513aeb2702fbbc9964c09",
+      "bytes": 3463,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/subtitle-removal.md": {
+      "sha256": "dbd1fa9f548be55473e1997339663ce5dff4ba6e174fc0c253f532ea9fac0f81",
+      "bytes": 820,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/video-packaging.md": {
+      "sha256": "34af3bcffa1b8d7df70edf1363570ab9d968ac18e4e6d948bbfda67f67364a87",
+      "bytes": 749,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/video-segment-edit.md": {
+      "sha256": "377f362471098fd91778f65fbf75abdd3423071eed0bccc951bdbfb98c4683da",
+      "bytes": 2391,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/video-slicing.md": {
+      "sha256": "4c54ea5a8918045a03057c40d8b4f1adc2c0a49633ba6210b3a293f5c04d360d",
+      "bytes": 991,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/video-translation.md": {
+      "sha256": "5a861f360b9978c45c05a2cd12312b754348ee56cbd15ae430e99b3db2e11185",
+      "bytes": 6337,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/capabilities/processing/video-upscale.md": {
+      "sha256": "29d33dfa499d08481390c7cf2a557de5969c06f3d5e5bd5bab5cf6a84321919a",
+      "bytes": 502,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/catalog.md": {
+      "sha256": "808158697041a08247f3603f197737be23cd2291a2a8dd685b0c2cb55b961c5b",
+      "bytes": 9054,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/creative-handoff.md": {
+      "sha256": "4c8529a39968eada0a58b88f16ff4d2fa5ed38e2dc520f7270a30247995ee5ce",
+      "bytes": 5933,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/creative-library.md": {
+      "sha256": "c9c3ea4f6df035a3f9f8647a6b9b06ab4b4c700a4042c8cb3ff5a775663b9cd0",
+      "bytes": 6913,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/production-plan.md": {
+      "sha256": "d566c2e274561679652242ef9cc703469187ba5966d0cff10647e5e6938727e8",
+      "bytes": 4853,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/render-artifact.md": {
+      "sha256": "799eadb843e1de5cd386c451eb86897f92df8d1925c799957865bf59aff6122d",
+      "bytes": 2537,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/render-template.md": {
+      "sha256": "c1233451dcf4fb5790c1e033ef03d7f350cc153c2ea35428b384efdb2944411a",
+      "bytes": 2476,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/contracts/semantic-mixcut.md": {
+      "sha256": "30c2d232edf0fd7446bc570e1fb7b4a706c951f5587b410e808e0ad67062f7e4",
+      "bytes": 6046,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/creation/creative-direction.md": {
+      "sha256": "2ce81ceafdbdfb65d2ece7209c2a8180caecbd964a1764be8834dcc645beaec5",
+      "bytes": 3063,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/creation/reference-analysis.md": {
+      "sha256": "1ef9278bee3a541cd04143c204922edd7cd1641aa27179f7087febdd86cde224",
+      "bytes": 3560,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/creation/script-and-timing.md": {
+      "sha256": "6a9cf4fa2298149ce8692ac58d891f4503463f0aa764759ac48f5ec37465e307",
+      "bytes": 3975,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/engines/hyperframes/index.md": {
+      "sha256": "c75dd6b9e71ed7970ce11b04910b8a12bb3a5b06ca2044a4c5b572d9706a12b4",
+      "bytes": 1518,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/engines/index.md": {
+      "sha256": "04e0aef7550e53f6f59a84166580a2270ce3bec9a47888ac781f1cce779f7380",
+      "bytes": 943,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/engines/remotion/index.md": {
+      "sha256": "a01698132a89f712bb261eeb731a8a8aeb5c6e9629f106dd3def658b6841edc8",
+      "bytes": 1479,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/gpt-image.md": {
+      "sha256": "206fd3d8eba0efd4ffd68c27b4a513f2c77d1f75eda54810a42b87d36a671976",
+      "bytes": 910,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/index.md": {
+      "sha256": "da89b347924fb8c81870e6808ff037080b48ce985fa80b6490d3caf6670efdb4",
+      "bytes": 762,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.0.md": {
+      "sha256": "889a98b8a666791741cd1c973c3ef1d8e319aafe4f8a35949b7076276c44acab",
+      "bytes": 791,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.5/editing-and-extension.md": {
+      "sha256": "40911efe3d7e93648bb38be7fecac66521f0ef49c0f67e8fd3dd7a469b60ed0a",
+      "bytes": 1742,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.5/frames-and-storyboards.md": {
+      "sha256": "cdf9855a14d36eb6b39107cb43b3bcbd838369ba78d4cc1352d5f49f969ec527",
+      "bytes": 934,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.5/overview.md": {
+      "sha256": "d9bdce52bc9343a21840184ea5a8a817595a36c0b5252fed90cb1c11228ebf27",
+      "bytes": 851,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.5/prompting.md": {
+      "sha256": "4f13ea06ea66e9cedcf34791f12b65962847b5f35f95d2b9940f2b2bab769d75",
+      "bytes": 973,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/models/seedance-2.5/reference-generation.md": {
+      "sha256": "66d3ee230097b4df3d6ca3c87f54698bea4a45f35471bfcc0bfed48dfdb89b6d",
+      "bytes": 1009,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/index.md": {
+      "sha256": "dec2ba3936fbc51c696e4173473b06d2be3a4e1f8ac21c8255fd8a55cd2a9f1a",
+      "bytes": 1254,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/audience-motives.md": {
+      "sha256": "dd8e1b890d07e8995ce4338d96fdcdfd5a03fa236c8dbe806eacd279746022c4",
+      "bytes": 1884,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/brand-strategy.md": {
+      "sha256": "775e4c326c68ea77da91e848d356fa6103fa10d1ce7be9ac18f926efe35918db",
+      "bytes": 2063,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/emotional-hooks.md": {
+      "sha256": "d890a6bb8e516ef7f69637357c1a16263ef64e1dcda4b28b69792adcf56fb2cf",
+      "bytes": 2326,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/guidelines.md": {
+      "sha256": "2b9e1b10dd16061fdff75151f74d012f02b50eb68258846719621778f210ee3e",
+      "bytes": 3051,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/index.md": {
+      "sha256": "ec4a5253738501a349034185ae0784299d3cd43c6104424f4050cdfd8ef51698",
+      "bytes": 1626,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/keyframes.md": {
+      "sha256": "8a9f5984a922e7a1f4212eeef97a2174ac816c8cffa3381d6260b2e7d1738a58",
+      "bytes": 2633,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/hook-strategies.md": {
+      "sha256": "b74a32c5925c0075275bb509a708cd64f8c77887e69a5fe63054b5f7cb78e436",
+      "bytes": 2129,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/keyframe-categories.md": {
+      "sha256": "956e0d0e8a95c0c522a33433d7d3b7f1387fc93a0421a9cfa7e82a5e70710ad7",
+      "bytes": 2313,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/localization-glossary.md": {
+      "sha256": "570a22404ac51e4a2c6ebb7e28b98b0992c7478d8d8956acedbd165db69acedf",
+      "bytes": 1608,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/role-archetypes.md": {
+      "sha256": "2113445db4280f8752bea0b20dcb07a1827304c80795d97dc5f7ba3f1556e965",
+      "bytes": 2023,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/storyboard-categories.md": {
+      "sha256": "d295b73d38ebb59ce5655e6b829ca07ad7158515199402fd75b621cc16a02c9a",
+      "bytes": 2799,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/libraries/storyboard-frameworks.md": {
+      "sha256": "0c0fbbe18d5f3e6e29f5c507f3a2115a7cfc64d3e4a6ea49aa23cf4ec6647403",
+      "bytes": 3169,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/localization.md": {
+      "sha256": "f9c9f891a9768033e6dc6a8cb089a7a50c68abb7cc062dcd7de4bd08c62cef7a",
+      "bytes": 3770,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/role-play.md": {
+      "sha256": "30307d57c783a01ef30f78c8fad31a4a780b39592ef1135b6876cbfb158e4eb4",
+      "bytes": 2338,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/platforms/meta/storyboarder.md": {
+      "sha256": "7aa271e622782823acae4b6bf9d743525cfb5fe4b570b32b4c1251ad03a7c03e",
+      "bytes": 3306,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/brands.md": {
+      "sha256": "ed6675b17910a293befe5841ae66cc2fc7a9fcd09e6761b7b59e5b789a007a98",
+      "bytes": 586,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/digital-humans.md": {
+      "sha256": "1359232b82da30c18c2ef0ab9985c53839707662624bb37fd9275347a8abe33e",
+      "bytes": 3837,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/external/reviews.md": {
+      "sha256": "12876700c5a890138114a55ebc1436061b41190f55b8a2f63582ea854915344b",
+      "bytes": 979,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/external/suppliers.md": {
+      "sha256": "a8a56200613d0d10d196f4df164e5f6927544333e127ae12999b8f0afc3b378d",
+      "bytes": 522,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/external/videos.md": {
+      "sha256": "19228b0c3d7b231aec52c27fd47d7939f1dba8398f7f6bbe6cd46f3f1fd040e8",
+      "bytes": 1233,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/external/visual-matches.md": {
+      "sha256": "da97a8a0521d99ad4d3423c011add8fb8a572ea9fdb91540f2191bd233c320da",
+      "bytes": 542,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/materials.md": {
+      "sha256": "d056c2776edcebbe5e21d0c057d39529fe03c7aaad9b3873201238c794d31614",
+      "bytes": 9434,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/packaging-templates.md": {
+      "sha256": "b1465ec8a16deaa9fbabe35b56fee6e5837da864438643b6ef120aceaf582581",
+      "bytes": 2409,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/products.md": {
+      "sha256": "daa49bc4250a9bd7d6ec7ca1dae60c5c1cc3348fb096dc1777488ffc5ae22a4a",
+      "bytes": 9089,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/projects.md": {
+      "sha256": "afd204e41e399653f8c8cfb9bc06e9d3607d964f39e9c32fa439c66d92732034",
+      "bytes": 510,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/render-templates.md": {
+      "sha256": "b0c509546748c066111e1120817d32b3fa3ebf1324594996475500069562a05b",
+      "bytes": 1243,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/subtitle-templates.md": {
+      "sha256": "83d76eb679e157c0a9b1546f1696369a74787762df6525e3cbd18bd141e45dce",
+      "bytes": 1107,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/tasks.md": {
+      "sha256": "d45d39e547405fedebbe8211c54a0292792106e574147598304ac03abdf84600",
+      "bytes": 463,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/viral-structures.md": {
+      "sha256": "5d5f06a0e923d6f942f25432bebbeb40904a231486a5b3d2460854ba364ef77a",
+      "bytes": 2002,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/voices.md": {
+      "sha256": "a8800babc8346e7cf10fed56cee83b8454d8e76adb9c08152d0b9197806e2591",
+      "bytes": 3547,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/resources/works.md": {
+      "sha256": "71571ccee3a873924d53fb259a84803ded8748732544a59db34b3e652c2e7ecd",
+      "bytes": 689,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/ad-studio.md": {
+      "sha256": "43e8b40887e041bbd52740b23dc2c9ddd075ac96c0546b5bb5c007dfa5de761c",
+      "bytes": 5355,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/audio-tracks.md": {
+      "sha256": "9de1bef0614ffb2136f2310e5e61e0407e75564f43b635205fa8f4811a5ba9bf",
+      "bytes": 1184,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/comic-batching.md": {
+      "sha256": "99656a6b6bd156390e3c40b9d84047f5cfb976ccfdeefbf6547c86b67736f629",
+      "bytes": 2020,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/connector.md": {
+      "sha256": "b7bf8641b88f0729e3a3e5c81125022aee64852b5e59dc0bc548e163f0415d73",
+      "bytes": 10131,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/external-content.md": {
+      "sha256": "ebc3d1c2d9204398dc96e6a1685a5db1299a21e0e7c9e65c101d78a6cfa226b9",
+      "bytes": 3659,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/external-render-dependencies.md": {
+      "sha256": "6f88ffa4e7cbfc27e960eecfc789b75acfacd1ce67f82d9561b67ab52eb1f547",
+      "bytes": 2483,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/external-video.md": {
+      "sha256": "dea73dcc184b5db75b01e757c6e81564ab9c57fc695ffcbe840897167306a238",
+      "bytes": 5668,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/image-archiving.md": {
+      "sha256": "fe04f8cad5435000fc94290152ab945a981a868b76756c4098e8a581d9f99cbb",
+      "bytes": 1380,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/interactive-resources.md": {
+      "sha256": "21bc8185ffe3be4218f960ccf9290c5eb8909945e1f8ed3d32a5093891be5179",
+      "bytes": 9034,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/limits-and-credits.md": {
+      "sha256": "4bf5a6f45d02a3c9361353a3cd755c2c98304c37cbd7ad86bf575706ec73ef8c",
+      "bytes": 1579,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/local-production.md": {
+      "sha256": "daa0a66eb46b71ed863c3916206aef94afae6895be1d5019dd0d95312f321488",
+      "bytes": 4457,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/local-rendering.md": {
+      "sha256": "64f811d4516e1c317f42c63c4eea866e02f29f7722eef0f1f031e472b5ae87c2",
+      "bytes": 2487,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/mcp-tool-reference.md": {
+      "sha256": "1bdf39405d412d687728da247bb94a3388efd7553645555eef12222fd2786cce",
+      "bytes": 9434,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/media-inputs.md": {
+      "sha256": "1d215baf5211e30d70d66e0d6d63349b96dc623f7fc08cd1900056e94da19ee3",
+      "bytes": 5835,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/media-preview.md": {
+      "sha256": "0d6adbb4c4cfd3ba797b8538d8a8c69e41cf875fb053ffe2e60b1d906192d1ac",
+      "bytes": 2313,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/skill-updates.md": {
+      "sha256": "07370638e9318a51ccf40da660cbc03f1217c56de40d2af4bfcadc0784fef9c4",
+      "bytes": 3251,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/task-lifecycle.md": {
+      "sha256": "094b57f585dd639a2c43f20036d98911aced0dc001fb01171ff52b8c4f27330f",
+      "bytes": 8022,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/transcript-tools.md": {
+      "sha256": "1e0bf1a0916af62afb979defa352f9c81fc22ab370904148c9000c30004cc7d0",
+      "bytes": 7550,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/troubleshooting.md": {
+      "sha256": "eb6de885039e3b86d84869519c0a5e0268d50b08740ae3ba382b9bf2f03386c5",
+      "bytes": 3173,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/runtime/webhooks.md": {
+      "sha256": "336fbc4282b68f20135897a1017b1f04280d224a4e651f2cad15165d68f8b424",
+      "bytes": 265,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/ad-studio.md": {
+      "sha256": "617a5d0c4f477640c5b02bc8cb81613cc6a81a1b4d4c7c3000ca5d00acc0a5d5",
+      "bytes": 7898,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/audio-content.md": {
+      "sha256": "31bc0853597f6f2fee2bb8c0609ad1bb0019a7695d28b9a43142a927db2fa0d1",
+      "bytes": 7687,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/batch-production.md": {
+      "sha256": "2ebe43082345af2dba77dc7804bc066e47df20bedc84794bca24360cde494184",
+      "bytes": 4070,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/broll-production.md": {
+      "sha256": "49c91a829eae4893157210d70470d4fd08d2045d55cd5636bebbabb20e0c3753",
+      "bytes": 5537,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/creative-library.md": {
+      "sha256": "b1c49ed79ec2313cba0a37994ee2ba17ba0612ec66d7fb9d89511dad147e8b8c",
+      "bytes": 10246,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/face-identity-replacement.md": {
+      "sha256": "4b25c622238d8b78d41fa933723c573b751f70cbb646039755bc1baf349bb63e",
+      "bytes": 10113,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/hybrid-video.md": {
+      "sha256": "8aa71495e600d7b7170369c31dae1cba3dda534544cf23d50823f990b324d868",
+      "bytes": 5740,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/jianying-draft.md": {
+      "sha256": "e89db305cbe96e04e43d1172d47c41e520ef218341764cc658fbc14a9653eb2c",
+      "bytes": 5853,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/local-edits.md": {
+      "sha256": "428b70f6e405c170dea97b86c76b5ee53900f6d8d241762566ef5eb19bc6e84e",
+      "bytes": 3382,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/novel-comic.md": {
+      "sha256": "b619a7d84c48ed09bc04c8341b66c641ac2e73ebf9047bf76566696d421f1e91",
+      "bytes": 18207,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/one-to-one-remake.md": {
+      "sha256": "120d0cc133ce56a857ebb7c1d9b0b9419e0b6b29e5d5eb9f2ea46a700196566a",
+      "bytes": 15367,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/oral-broadcast.md": {
+      "sha256": "d1087599db56d26da963cfab1fb0f2054f01a5d1c56fcab1b3feb8cb78f28573",
+      "bytes": 10669,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/product-marketing-image.md": {
+      "sha256": "221abee4c6a2a893cf4eed0914af7c65549b1422c9fa2c2f097c3b5ccaeb0a28",
+      "bytes": 4500,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/product-research.md": {
+      "sha256": "aa4ac554cd3cd86340c37e96ad2b68bdf1f03f1a679d958acbb6f5b86d8e1977",
+      "bytes": 7056,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/product-video.md": {
+      "sha256": "bb09d40e92435d6937276d54830bfeaa5637a5a1926af419940c3b93e2528318",
+      "bytes": 6503,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/reference-remake.md": {
+      "sha256": "e02e7b173853b30ef24823084607cc2fea5345283c07e6c262d3796cf85c1a6b",
+      "bytes": 6756,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/semantic-mixcut.md": {
+      "sha256": "f967af0c4a4a40ed6dcbfa63f4aadd2ada53b52f5c8db1d419b6ab2cde9c1dd3",
+      "bytes": 13932,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/short-drama.md": {
+      "sha256": "6bfa223a26c070960fbea40e843af5a62b6c3ebb168617ebe2a25a67457040eb",
+      "bytes": 5540,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/storyboard-video.md": {
+      "sha256": "0de896afa182ab551e06b61a28adbe7a0fa9b390cfe82b97d5ab2dacc2d7c70c",
+      "bytes": 3288,
+      "executable": false
+    },
+    "skills/vibbit-skills/references/workflows/video-localization.md": {
+      "sha256": "6dacd85d3e8762eaa425bddb7a1ad2b9884f4dc1e1408405cb24ab97315ce2e3",
+      "bytes": 4382,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/ad-studio.js": {
+      "sha256": "1c5eefdb593ae7e02ecd1604d9733feacb3205764e56dfebed0d8b7a705528ce",
+      "bytes": 10102,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/audio-result.js": {
+      "sha256": "ccba9609e07b97b496ecbef36ac2541c46291c2fedefed21c151ab12cd1d86a2",
+      "bytes": 2664,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/captions.js": {
+      "sha256": "6d5f3dda5552e6b59b8cc0feb8d0da25d3cb39100f1fd2640666729982150dcb",
+      "bytes": 4046,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/check-subtitles.js": {
+      "sha256": "673774c23686d0d4fe6ceca6e264467a063413b070960cddf050d2db2bc3faeb",
+      "bytes": 1756,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/cut-clips.js": {
+      "sha256": "286a77f82947101201d14ba84f622c472e105e6209882a610109b6c343fdaf20",
+      "bytes": 3282,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/external-video.js": {
+      "sha256": "e4c5f042482e8932bbe26a05c3f7efab02eb46d651bd2ce0fa4ede9152647cd1",
+      "bytes": 13730,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/audio-separation.js": {
+      "sha256": "e43b87fbb49cc23fceeb1a90b12e27ae1525665b3a204f4487c1e67a41ec4680",
+      "bytes": 4376,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/json.js": {
+      "sha256": "81965020717cf82803dc7032a577480ce12cb06c7579396cd3a5644d74bbb22c",
+      "bytes": 1012,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/material-import.js": {
+      "sha256": "c00f7c0b180c9c44747f430a032e5f48907388cebac85aad983dc13ff3046d7a",
+      "bytes": 4730,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/materials.js": {
+      "sha256": "21109b088427bcc9a388ada2af87e8c735e1dfd66ec19880666c01278c88512f",
+      "bytes": 2219,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/mcp-data.js": {
+      "sha256": "98aae1e748a616541c39fa7caace15e8fa7605a592abf69ca9efc9b96311bfa2",
+      "bytes": 1305,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/media.js": {
+      "sha256": "aab79feeb085e544842132fd9d9974fd0afc9eb56c6a1a214e692d1f51f41e54",
+      "bytes": 7874,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/openapi.js": {
+      "sha256": "017247835cc19ec09d50c9fe93b9af18098cb2a792d49cc4c9d5f3ca5930e296",
+      "bytes": 8610,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/production.js": {
+      "sha256": "bd837a512c3a17a59d775b9afd0e2bb1250edda69ceff984326f60652a35148f",
+      "bytes": 19316,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/products.js": {
+      "sha256": "935795f02629cbe84959de691d90406f47357eca82164f7fc14bdcedfe874b55",
+      "bytes": 7995,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/registry.js": {
+      "sha256": "f9f0ca609ab194d6ab044f4d5ba1ce1883678c9e524a58769a2e60a85a0e7900",
+      "bytes": 33541,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/schemas.js": {
+      "sha256": "454d3c30f338259b4aceea5eaca07c5d41ef4d874bfb207380467c3526c95037",
+      "bytes": 11487,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/transcript.js": {
+      "sha256": "c8256c95c90fbd1aeafce476514c4606994e784a9607cf13ba0a1cb2a4b3c250",
+      "bytes": 19674,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/translation.js": {
+      "sha256": "c67cf6d1df26a214e5dbbd98a755cac7a47bc6639eacfe13f6c7d9a33c4f41dd",
+      "bytes": 21694,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/upload.js": {
+      "sha256": "ffdf8f3eb6b4ba6a5c8e1f63b2ef24784c35255cd95afce616a0fc1722ada8cc",
+      "bytes": 17055,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/lib/viral-structures.js": {
+      "sha256": "21fb8df7be4c4811b108659345bf27a0a4bbdef6db869c2cac327ca73694a73e",
+      "bytes": 780,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/mixcut.js": {
+      "sha256": "8fefb13e0eb35c7ff8795c84acd5b05e7dbdb14a368056f46439d24442b58407",
+      "bytes": 11387,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/plugin-update.cjs": {
+      "sha256": "ffd6f3be3da65eff1f5089e2eba8aba8ae1b8dfd92e9047f634af05f8e95dac0",
+      "bytes": 14954,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/prepare-identity-reference.js": {
+      "sha256": "a1806481abe427f5b822319a47fb871aa4f246a299144d02610021d32e266a47",
+      "bytes": 12001,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/prepare-task.js": {
+      "sha256": "dfdcab13edacca60ffa48c778e54e4663d802116fc6c077babc56467ee7d5cff",
+      "bytes": 4118,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/probe.js": {
+      "sha256": "aab2661f0da78ef2bc4f3e61c2cd91d4aa8c8dad12b92231d1b0df50be35f661",
+      "bytes": 1219,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/production.js": {
+      "sha256": "8156fd4cf7055342701bd1d01d3d374759a671b2022527d44e50dd28827a0be3",
+      "bytes": 3652,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/render-doctor.js": {
+      "sha256": "d51c755345cdd1a38531926b5bdbfd004e86d728b25796b3d67afbd202819e72",
+      "bytes": 7873,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/speaker-text.js": {
+      "sha256": "651551c4300341b18a1a421d9d026c4a68146c23bd63798c11ff568e9856b8a9",
+      "bytes": 2803,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/task-note.js": {
+      "sha256": "35dac0b76127087648b378752dde1e1526e5a92153868c99d2e0681ec36516e2",
+      "bytes": 7142,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/transcript.js": {
+      "sha256": "4a6b7fcc7f9ba051c0f06a2d9c1c7cedc647dd0e534554973948a0435c008bc3",
+      "bytes": 4226,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/upload.js": {
+      "sha256": "c249f2c795c0ae78914ee88f44e0c8acc41379eefce4b52a49e60105f1ee13d2",
+      "bytes": 2833,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/variants.js": {
+      "sha256": "d14a8a82fbdd598d4d98f509568da426d8ca5ebd8780ef151f1949f512c0fa81",
+      "bytes": 3421,
+      "executable": false
+    },
+    "skills/vibbit-skills/scripts/video-settings.js": {
+      "sha256": "cfa76b4de85d91f64c7e84de32f84de0d0b33ed80538ab3a199d47d92603b03a",
+      "bytes": 1601,
+      "executable": false
+    },
+    "update-source.json": {
+      "sha256": "5847a17dd66d611a2de282b883a70d72bb57b2b669177219a5ac72b63dc7798f",
+      "bytes": 189,
+      "executable": false
+    }
+  }
+}

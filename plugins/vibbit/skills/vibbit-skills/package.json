@@ -1,6 +1,6 @@
 {
   "name": "vibbit-skills",
-  "version": "2.26.0",
+  "version": "2.26.1",
   "private": true,
   "description": "Vibbit video creation and editing with China MCP OAuth or international API Key",
   "type": "commonjs",

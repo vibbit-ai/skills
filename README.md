@@ -6,9 +6,9 @@
 
 Clone a digital avatar and its voice from a recording, adapt a reference ad to your product, or dub and caption a video in multiple languages.
 
-**[Vibbit 2.26.0](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0)** · 2026-12-25 · [Changelog](CHANGELOG.md)
+**[Vibbit 2.26.1](https://github.com/vibbit-ai/skills/releases/tag/v2.26.1)** · 2026-12-25 · [Changelog](CHANGELOG.md)
 
-**China uses MCP OAuth. International accounts use API Keys.** The [standalone Skill 2.26.0](LEGACY-INSTALL.md#english) uses CLI browser sign-in for Vibbit China.
+**China uses MCP OAuth. International accounts use API Keys.** The [standalone Skill 2.26.1](LEGACY-INSTALL.md#english) uses CLI browser sign-in for Vibbit China.
 
 ## Install Skill + interactive MCP
 
@@ -18,7 +18,7 @@ The standard plugin includes one Skill for both sites and the China MCP connecti
 npx -y vibbit-ai/skills install
 ```
 
-The installer detects **Codex, WorkBuddy, Claude Code and OpenClaw**, then installs or updates the complete **2.26.0 Skill + MCP** in every detected client. It registers `https://mcp.vibbit.cn/mcp` automatically. All four clients use the same published Skill and production MCP configuration.
+The installer detects **Codex, WorkBuddy, Claude Code and OpenClaw**, then installs or updates the complete **2.26.1 Skill + MCP** in every detected client. It registers `https://mcp.vibbit.cn/mcp` automatically. All four clients use the same published Skill and production MCP configuration.
 
 Requires **Node.js 20+** with npm/npx, **Git**, and at least one supported client. Also satisfy your client's own Node.js requirements; the tested OpenClaw 2026.10.8 requires Node.js 24.22.1–24.x or 26.12.1+. Finish active tasks before installation.
 
@@ -30,7 +30,7 @@ The command runs directly from this public GitHub repository. No npm account, np
 
 To install only in one client, append `--host codex`, `--host workbuddy`, `--host claude` or `--host openclaw`. The default `auto` selects detected clients; `--host all` requires all four. `--check` performs a read-only preflight and `--status` verifies installed files and enablement. `--no-restart` disables the Codex/WorkBuddy restart fallback; `--no-reload` skips the installer's additional refresh step. For nonstandard locations, use `--codex-cli FILE`, `--workbuddy-cli FILE`, `--claude-cli FILE` or `--openclaw-cli FILE`.
 
-The launcher uses the current release content in [`plugins/vibbit/`](plugins/vibbit/). For Claude Code and OpenClaw, it adds host manifests in a verified persistent copy; the Skill and MCP files remain identical. The [2.26.0 TGZ/ZIP assets](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0) contain the four-client installer and self-updater. The short command opts into stable automatic updates; fixed assets remain pinned unless `--update-channel stable` is supplied.
+The launcher uses the current release content in [`plugins/vibbit/`](plugins/vibbit/). For Claude Code and OpenClaw, it adds host manifests in a verified persistent copy; the Skill and MCP files remain identical. The [2.26.1 TGZ/ZIP assets](https://github.com/vibbit-ai/skills/releases/tag/v2.26.1) contain the four-client installer and self-updater. The short command opts into stable automatic updates; fixed assets remain pinned unless `--update-channel stable` is supplied.
 
 ## Choose your account site
 
@@ -83,7 +83,7 @@ Run `npx -y vibbit-ai/skills install` to update the standard plugin. For a fixed
 
 ## Published plugin source
 
-The complete [2.26.0 plugin source](plugins/vibbit/) is tracked in this repository. Its 451 files match the published Release package byte for byte, including the installer, MCP manifests and adapted Skill. See [verification and packaging](plugins/README.md) and the [file checksum manifest](plugins/release-2.26.0.json).
+The complete [2.26.1 plugin source](plugins/vibbit/) is tracked in this repository. Its 451 files match the published Release package byte for byte, including the installer, MCP manifests and adapted Skill. See [verification and packaging](plugins/README.md) and the [file checksum manifest](plugins/release-2.26.1.json).
 
 The historical 2.18.7 tag, assets and checksum manifest remain unchanged. Its matching source is available in [commit 28dc67a](https://github.com/vibbit-ai/skills/tree/28dc67ae4463ec36002d982b3e1912803449589f/plugins/vibbit).
 

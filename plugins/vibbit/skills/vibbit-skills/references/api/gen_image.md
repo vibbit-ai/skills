@@ -38,7 +38,7 @@ Call the connector tool `submit_task_data` with `task_type: "AIGC_IMAGE_GENERATI
 
 ## Defaults and supported inputs
 
-The API requires prompt/model/size. Send model `gpt-image-2.5-sunburst` and size `1024x1024` when the user gave none, preserving explicit choices. Models: gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst. Reject empty or unsupported values and unknown fields.
+Preserve explicit choices. For GPT Image use `gpt-image-2`, `gpt-image-2.5-flare` or `gpt-image-2.5-sunburst` (default), with size `1024x1024` unless specified. For Nano Banana use `gemini-2.5-flash-image` and omit `size`. Reject empty or unsupported values and unknown fields.
 
 Verify dimensions and the rendered result before delivery.
 

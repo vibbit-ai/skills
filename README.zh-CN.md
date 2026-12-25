@@ -4,11 +4,11 @@
 
 [English](README.md)
 
-用自拍视频克隆数字人分身和音色，逐镜拆解爆款并换成自己的商品，为成片制作多语种配音和字幕。
+逐镜拆解爆款，复刻同款视频。用自拍视频克隆数字人分身和音色，制作情感旁白，为成片配上多语言解说和字幕。
 
-**[Vibbit 2.26.0](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0)** · 2026-12-25 · [更新记录](CHANGELOG.md)
+**[Vibbit 2.26.1](https://github.com/vibbit-ai/skills/releases/tag/v2.26.1)** · 2026-12-25 · [更新记录](CHANGELOG.md)
 
-**国内站使用 MCP OAuth，国际站使用 API Key。** [独立 Skill 2.26.0](LEGACY-INSTALL.md#中文) 使用国内站 CLI 浏览器授权。
+**国内站使用 MCP OAuth，国际站使用 API Key。** [独立 Skill 2.26.1](LEGACY-INSTALL.md#中文) 使用国内站 CLI 浏览器授权。
 
 ## 安装 Skill + 交互 MCP
 
@@ -18,7 +18,7 @@
 npx -y vibbit-ai/skills install
 ```
 
-安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.26.0 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
+安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.26.1 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
 
 需要 **Node.js 20+**（含 npm/npx）、**Git** 和至少一个受支持的客户端，同时满足客户端自身的 Node.js 要求；本次验证的 OpenClaw 2026.10.8 要求 Node.js 24.22.1–24.x 或 26.12.1+。安装前请先结束活动任务。
 
@@ -30,7 +30,7 @@ npx -y vibbit-ai/skills install
 
 只安装到指定客户端时，加 `--host codex`、`--host workbuddy`、`--host claude` 或 `--host openclaw`。默认 `auto` 选择检测到的客户端，`--host all` 要求四种客户端都存在。`--check` 只读预检查，`--status` 核对已安装文件和启用状态；`--no-restart` 禁用 Codex/WorkBuddy 重启兜底，`--no-reload` 跳过安装器的额外刷新步骤。非标准位置可用 `--codex-cli FILE`、`--workbuddy-cli FILE`、`--claude-cli FILE` 或 `--openclaw-cli FILE` 指定。
 
-该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.26.0 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
+该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.26.1 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.26.1)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
 
 ## 选择账号站点
 
@@ -52,7 +52,7 @@ npx -y vibbit-ai/skills install
 - **小说改漫画：** 将小说、故事或剧本改编成漫画页，保持人物、场景和道具连续，支持继续章节和逐页修改。
 - **创作资料复用：** 在私有持久目录保存脚本、模特和场景，从视频提取新脚本模板，再为新商品选择搭配批量制作视频。
 - **视频翻译与配音**　把同一条视频配成多种语言，或保留原声只加译文字幕。包含粤语配音的批次使用 Pro。独立 Skill 会标明询价结果是否包含成片生成。
-- **音频与字幕：** 分离人声、伴奏和支持的其他音轨，转写录音、导出字幕、校对配音及定位关键词片段。
+- **音频与字幕：** 从音视频中提取文案，分离人声和伴奏，自动加字幕或智能抹除字幕。关闭播放器字幕无需处理视频画面。
 - **素材混剪：** 分析参考成片并保存可复用剪法，由 Agent 从素材库匹配画面，编排原声、数字人与旁白，默认使用云端剪辑。
 - **素材查找与复用：** 按名称、标签或内容查找库内图片、音频和视频，读取原文件与匹配片段，用于配画面、剪辑、生成参考和继续制作。
 - **视频入库：** 将本地或链接视频保存到 Vibbit 素材库，指定名称与已有分组，并按需要开启分析。
@@ -83,7 +83,7 @@ npx -y vibbit-ai/skills install
 
 ## 发布源码
 
-仓库已纳入完整的 [2.26.0 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。451 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.26.0.json)。
+仓库已纳入完整的 [2.26.1 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。451 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.26.1.json)。
 
 历史 2.18.7 标签、附件和校验清单保持不变，对应源码仍可在[原提交](https://github.com/vibbit-ai/skills/tree/28dc67ae4463ec36002d982b3e1912803449589f/plugins/vibbit)查阅。
 
