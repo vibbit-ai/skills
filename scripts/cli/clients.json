@@ -1,4 +1,5 @@
 {
+  "comprehensiveCampaign": "skills",
   "clients": {
     "standard": {
       "clientId": "vibbit-cli-standard",

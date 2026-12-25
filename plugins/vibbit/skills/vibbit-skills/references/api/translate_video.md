@@ -8,6 +8,8 @@ Set auto_translate explicitly. With auto_translate=false, query the returned tas
 
 Ordinary packaging and dynamic subtitles can be configured on the task or individual videos. Dynamic subtitles use `template_type=1` and a verified `subtitle_template_id`. See [subtitle templates](../resources/subtitle-templates.md).
 
+Do not submit for a price check. If the host lacks an estimate tool, stop on a quote request or a firm budget. A preparation estimate in review mode cannot establish the final cost. Never substitute a paid task for a price check.
+
 Summarize the user’s original request once in `input.user_request_context` when available. Omit unrelated conversation, credentials, private links and personal details. This field is stored on the parent task. Put actual translation instructions in `default_prompt` or the item’s `prompt`.
 
 ## Default subtitle packaging
@@ -18,10 +20,12 @@ When calling the connector, select the template explicitly for each video before
 
 ## Prepare the source video
 
+Prefer a verified library `material_id` for each video. If the library lacks measured duration, supply verified seconds as in `{"material_id":"2100065567327711232","source_video":{"metadata":{"duration":65.5}}}` without a URL. Library duration takes precedence. The fallback only informs the estimate. For a direct file use `source_video.url` without the ID. Never guess a duration. Use `vibbit-audio-pro` for an entire dub batch containing Cantonese (`zh-TW`). Resolve a conflicting Flash request with the user first. `SUBTITLE_ONLY` preserves the audio.
+
 For automatic, review-first and subtitle-only translation, supply exactly one source per video. Use either a verified library `material_id` or a direct `source_video.url`. Supplying both fails validation.
 
-1. For an existing video, verify [material detail](material-queries.md) in the current workspace and supply just the ID.
-2. If storage is requested, use [media upload](upload_info.md), [import the video](import_material_videos.md) and [check the original import](get_material_import.md). Supply just the ID from an IMPORTED item.
+1. For an existing video, verify [material detail](material-queries.md) in the current workspace and use the ID as the source.
+2. If storage is requested, use [media upload](upload_info.md), [import the video](import_material_videos.md) and [check the original import](get_material_import.md). Use the ID of the IMPORTED item as the source.
 3. Use a URL-only fallback when you confirm a material ID is unavailable or the user requests translation without library storage. Set `source_video.url` to the readable HTTP(S) video URL and omit `material_id` for that item. Use the actual upload `object_url` for local media, or resolve a share page through [external video acquisition](../runtime/external-video.md). For a partial import, use the verified IDs of successful items.
 
 ## Inputs

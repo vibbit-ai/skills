@@ -50,6 +50,10 @@ function validateFile(file, label) {
   fields(file, ['url', 'file_name', 'file_size', 'file_type', 'mime_type', 'upload_time', 'duration',
     'width', 'height', 'frame_rate', 'video_codec', 'audio_codec', 'container_format'], label)
   publicUrl(file.url, `${label}.url`)
+  validateFileFields(file, label)
+}
+
+function validateFileFields(file, label) {
   for (const [key, value] of Object.entries(file)) {
     if (key === 'url') continue
     const field = `${label}.${key}`
@@ -75,15 +79,20 @@ function validateTargets(values, label) {
   return [...new Set(values.map(canonicalTarget))]
 }
 
-function validateSource(file, label) {
-  fields(file, ['url', 'file_name', 'file_size', 'file_type', 'mime_type', 'upload_time', 'duration',
-    'width', 'height', 'frame_rate', 'video_codec', 'audio_codec', 'container_format', 'metadata'], label)
+function validateSource(file, label, fromLibrary) {
+  assert(object(file), `${label} must be an object`)
   const { metadata, ...source } = file
-  validateFile(source, label)
-  if (metadata === undefined) return
+  // A library ID identifies the file. The optional metadata supplies a fallback
+  // duration for the quote, never a second URL or a replacement media source.
+  if (fromLibrary) {
+    fields(file, ['metadata'], label)
+  } else {
+    validateFile(source, label)
+    if (metadata === undefined) return
+  }
   fields(metadata, ['duration', 'mime_type', 'file_type', 'file_name', 'file_size', 'width', 'height', 'frame_rate', 'video_codec', 'audio_codec'], label + '.metadata')
   number(metadata.duration, label + '.metadata.duration', Number.MIN_VALUE, 2147483647)
-  validateFile({ url: source.url, ...metadata }, label + '.metadata')
+  validateFileFields(metadata, label + '.metadata')
 }
 
 function validateLanguageFiles(files, languages, label) {
@@ -183,8 +192,9 @@ function validateTranslation(input) {
     const p = `items[${i}]`
     fields(v, [...common, 'source_video', 'material_id', 'digital_human_id', 'prompt', 'target_languages', 'voice_over_clips',
       'client_item_id', 'source_subtitle_file', 'subtitle_files_by_language', 'default_cover_file', 'cover_files_by_language'], p)
-    assert((v.material_id !== undefined) !== (v.source_video !== undefined), p + ' requires exactly one of material_id or source_video.url')
-    if (v.source_video !== undefined) validateSource(v.source_video, `${p}.source_video`)
+    const fromLibrary = v.material_id !== undefined
+    assert(fromLibrary !== (v.source_video?.url !== undefined), p + ' requires exactly one of material_id or source_video.url')
+    if (v.source_video !== undefined) validateSource(v.source_video, `${p}.source_video`, fromLibrary)
     if (v.client_item_id !== undefined) {
       text(v.client_item_id, `${p}.client_item_id`)
       assert(!itemIds.has(v.client_item_id), `${p}.client_item_id must be unique within the batch`)

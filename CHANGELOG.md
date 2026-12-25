@@ -1,5 +1,21 @@
 # Changelog / 更新记录
 
+## 2.26.0 — 2026-12-25
+
+### 数字人、参考音色与视频翻译
+
+- 用自拍视频克隆数字人时，可以同时克隆原声，也可以为新形象选用已保存的音色或另一位数字人的声音。只需要一段旁白时，可用素材库里的 MP3 作为参考朗读新稿，生成单次配音。
+- 视频翻译优先使用素材库视频。库内缺少实测时长时，可在素材 ID 旁补充备用时长，用于积分预估。粤语配音使用 Pro，多语种任务按语言核对交付结果。
+- 独立 Skill 的翻译询价结果新增 `estimate_scope`。先审稿时只估准备阶段，自动成片时包含生成费用。
+- 标准插件在国内站使用 MCP OAuth，国际站使用 API Key。独立 Skill 沿用国内站 CLI 浏览器授权。
+
+### Avatars, reference voices and video translation
+
+- Clone an avatar with its original voice or reuse a saved voice or another avatar’s voice. Use a library MP3 for one-time narration without creating a saved voice.
+- Translation requests accept a fallback duration alongside a material ID when the library has no measured duration. Use Pro for batches that include Cantonese dubbing.
+- The standalone Skill reports the scope of a quote in `estimate_scope`. Review mode covers preparation only. Automatic mode includes video generation.
+- The standard plugin keeps MCP OAuth for China and API keys for international accounts. The standalone Skill keeps CLI browser sign-in for China.
+
 ## 2.25.0 — 2026-12-24
 
 ### 标准插件与独立 Skill 同步更新

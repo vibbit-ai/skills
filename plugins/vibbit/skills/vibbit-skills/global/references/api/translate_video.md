@@ -12,14 +12,16 @@ Ordinary packaging and dynamic subtitles can be configured on the task or indivi
 
 Subtitles are on by default and need packaging to appear in a translated video. Unless the user chose ordinary packaging or dynamic subtitles, use one public template per video. Use landscape `2118288853112102912` when the display width exceeds the height and portrait `2099455559711567872` otherwise. Each item needs `template_type: 0` and a single `template_id` in `template_configs`. Never combine the two IDs as candidates. Skip automatic packaging when subtitles are off. This also applies to subtitle-only video output. Standalone SRT translation needs no packaging.
 
-The client applies this rule for estimates and creation. For a direct URL, supply measured `source_video.width` and `source_video.height`. Use rotation-aware `display_dimensions` from `probe --file` for local videos. Existing dimensions in `source_video.metadata` are a fallback. For library videos supply only `material_id`. Offline previews show `material_pending` in `subtitle_packaging` until the client reads material details before a live estimate or submission. Missing dimensions produce a `portrait_fallback` warning. For a known landscape video supply measured dimensions or select the landscape template explicitly.
+The client applies this rule for estimates and creation. For a direct URL, supply measured `source_video.width` and `source_video.height`. Use rotation-aware `display_dimensions` from `probe --file` for local videos. Existing dimensions in `source_video.metadata` are a fallback. For library videos use `material_id` without a URL. Offline previews show `material_pending` in `subtitle_packaging` until the client reads material details before a live estimate or submission. Missing dimensions produce a `portrait_fallback` warning. For a known landscape video supply measured dimensions or select the landscape template explicitly.
 
 ## Prepare the source video
 
+Prefer a verified library `material_id` for each video. If the library lacks measured duration, supply verified seconds as in `{"material_id":"2100065567327711232","source_video":{"metadata":{"duration":65.5}}}` without a URL. Library duration takes precedence. The fallback only informs the estimate. For a direct file use `source_video.url` without the ID. Never guess a duration. Use `vibbit-audio-pro` for an entire dub batch containing Cantonese (`zh-TW`). Resolve a conflicting Flash request with the user first. `SUBTITLE_ONLY` preserves the audio.
+
 For automatic, review-first and subtitle-only translation, supply exactly one source per video. Use either a verified library `material_id` or a direct `source_video.url`. Supplying both fails validation.
 
-1. For an existing video, verify [material detail](material-queries.md) in the current workspace and supply just the ID.
-2. If storage is requested, use [media upload](upload_info.md), [import the video](import_material_videos.md) and [check the original import](get_material_import.md). Supply just the ID from an IMPORTED item.
+1. For an existing video, verify [material detail](material-queries.md) in the current workspace and use the ID as the source.
+2. If storage is requested, use [media upload](upload_info.md), [import the video](import_material_videos.md) and [check the original import](get_material_import.md). Use the ID of the IMPORTED item as the source.
 3. Use a URL-only fallback when you confirm a material ID is unavailable or the user requests translation without library storage. Set `source_video.url` to the readable HTTP(S) video URL and omit `material_id` for that item. Use the actual upload `object_url` for local media, or resolve a share page through [external video acquisition](../runtime/external-video.md). For a partial import, use the verified IDs of successful items.
 
 ## Inputs

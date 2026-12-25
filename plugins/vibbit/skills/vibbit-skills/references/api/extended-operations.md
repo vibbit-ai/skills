@@ -36,11 +36,11 @@ node "$VIBBIT_SKILL_DIR/scripts/prepare-task.js" recognize_speakers --input inpu
 
 ## 按指定音色读稿
 
-`text_to_speech` 对应 `TEXT_TO_SPEECH`。传定稿 text，最多 10000 字符。选择[平台音色](../resources/voices.md)时传 voice_id。指定本人或获授权的声音时，先核实音频是可用的 MP3 素材，再传 `{"text":"欢迎收看。","reference_audio_material_id":"123"}`。两个音色字段必须且只能传一个。不得把链接或视频素材号当音频 ID。返回 audio_url 后交付或继续获授权的口播步骤。需要创意配乐、音效或按提示生成音频时看[音频生成](generate_audio.md)。
+`text_to_speech` 对应 `TEXT_TO_SPEECH`。传定稿 text，最多 10000 字符。选择[平台音色](../resources/voices.md)时传 voice_id。指定本人或获授权的声音时，先核实音频是可用的 MP3 素材，再传 `{"text":"欢迎收看。","reference_audio_material_id":"123"}`。两个音色字段必须且只能传一个。参考样音只用于本次朗读，不会保存为可复用音色。不得把链接或视频素材号当音频 ID。返回 audio_url 后交付或继续获授权的口播步骤。需要创意配乐、音效或按提示生成音频时看[音频生成](generate_audio.md)。
 
 ## 数字人和口播
 
-- `create_digital_human` 对应 `DIGITAL_HUMAN_CREATE`。仅在明确要求创建可复用分身且授权使用该形象和声音时传 `{"name":"店铺主播","video_url":"https://example.com/authorized.mp4"}`。使用稳定可访问的 MP4。需要绑定音色时可加 `"selected_voice":{"source_type":"VOICE_CONFIG","source_id":"123"}`，来源也可为 DIGITAL_HUMAN。为同一操作保留同一个 request_idempotency_key。按[数字人创建](../capabilities/generation/digital-human-creation.md)核实审核和列表状态。
+- `create_digital_human` 对应 `DIGITAL_HUMAN_CREATE`。仅在明确要求创建可复用分身且授权使用该形象和声音时传 `{"name":"店铺主播","video_url":"https://example.com/authorized.mp4"}`。使用稳定可访问的 MP4。需要绑定音色时可加 `"selected_voice":{"source_type":"VOICE_CONFIG","source_id":"123"}`，省略 selected_voice 时同时克隆形象和原声。选用已保存的音色时查音色列表。借用另一数字人的声音时查数字人列表，按授权和选择设置 DIGITAL_HUMAN 与对应数字人的 source_id。为同一操作保留同一个 request_idempotency_key。按[数字人创建](../capabilities/generation/digital-human-creation.md)核实审核和列表状态。
 - `digital_human_broadcast` 对应 `DIGITAL_HUMAN_ORAL_BROADCAST`。传 `{"digital_human_id":"123","message":"欢迎收看。"}`，可选 title 和文件对象数组 material_list。交付实际 session_url 让用户继续编辑，不能当成片。已有音频要直接出片时用[数字人视频](digital_human_video.md)。
 
 ## 永久上传登记

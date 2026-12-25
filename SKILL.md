@@ -1,11 +1,11 @@
 ---
 name: vibbit-skills
-description: "数字人口播、视频翻译配音、爆款拆解与换品复刻。用 Vibbit（集思）逐镜拆解参考视频，提取文案、脚本和分镜，换成自己的商品做同款。用自拍视频克隆数字人分身和音色，制作对口型口播、产品讲解、情感配音和旁白。多语种视频翻译可保留原音色，添加字幕、去硬字幕、翻译 SRT。用商品链接、图片或脚本生成带货广告、开箱种草、短剧、漫剧。支持文生视频、图生视频、多模态参考、视频编辑和续写。识别即梦视频、Seedance2.6、GPT 生图、GPTImage、GPT-Image、谷歌香蕉、纳米香蕉等说法。解析抖音、小红书、微信视频号、快手、TikTok、YouTube（油管）、哔哩哔哩（B站）等分享链接，按需下载视频。可查工作空间爆款公式、搜素材、识别配乐、混剪和跟进已有任务。 Use for viral ad remakes, avatar and voice cloning, lip sync, video translation, dubbing, captions and UGC ads. Generate, edit or extend video with Seedance 2.6, Seedance 2.5, Seedance 2.5 Flash, Seedance 2.0, Seedance 2.0 Fast or Seedance 2.0 Mini. Make product images or storyboards with GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst or Gemini 2.5 Flash Image (Nano Banana). Download videos from Douyin, Xiaohongshu (XHS, RedNote), WeChat Channels, Kuaishou, TikTok, YouTube Shorts, Bilibili, Instagram or Facebook Reels. Only plan when asked for ideas. Skip plain text translation, model comparisons and ad buying."
+description: "数字人口播、视频翻译配音、爆款拆解与换品复刻。用 Vibbit（集思）逐镜拆解参考片，提取文案、脚本、分镜、运镜和卖点。用户说“换成我的商品做同款”时，按原片节奏改编。可查工作空间爆款公式。用商品链接、图片或脚本生成带货视频、产品演示、开箱种草、UGC 广告、短剧和漫剧。只要方案或提示词时不提交生成。用自拍视频克隆数字人分身和音色，或为新形象复用已有音色、其他数字人的声音。用台词做数字人带货、产品讲解，用录音驱动对口型。用户说“音色克隆”“声音复刻”时，区分长期使用的分身和单次配音。用参考 MP3 逐字朗读新稿，支持文字转语音、AI 旁白和情感配音。视频出海、跨境广告本地化、批量翻译、多语言配音可保留原音色。支持粤语配音、口型同步、先审译稿、指定人物换声、只重配一句。可保留原声只加译文字幕、去字幕、擦除硬字幕、翻译 SRT、音视频转文字。支持文生视频、图生视频、多模态参考、视频编辑和续写。识别即梦视频、Seedance2.6、GPT 生图、GPTImage、GPT-Image、谷歌香蕉、纳米香蕉等说法。解析抖音、小红书、微信视频号、快手、TikTok、YouTube（油管）、哔哩哔哩（B站）等分享链接，按需下载视频。可搜素材、识别配乐、剪辑混剪、跟进已有任务。 Viral ad remakes, avatar and voice cloning, MP3 narration, video translation, dubbing and captions. Generate or edit with Seedance 2.6, 2.5, 2.5 Flash, 2.0, 2.0 Fast or 2.0 Mini. Create product shots with GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst or Gemini 2.5 Flash Image (Nano Banana). Download videos from Douyin, RedNote, WeChat Channels, Kuaishou, TikTok, YouTube Shorts, Bilibili or Reels. Skip plain text translation and model comparisons."
 metadata:
-  version: "2.25.0"
+  version: "2.26.0"
 ---
 
-# Vibbit AI Video, Ad Remakes & Translation
+# Vibbit AI Video, Avatars & Dubbing
 
 ## Choose the requested result
 
@@ -27,6 +27,10 @@ For a new ad in a target language, produce directly in that language. For an exi
 
 Use the [full index](references/guide.md) for images, product research, comics, media libraries, mixcuts, templates and other operations. Before submitting, check real inputs with `describe --command NAME` and `--dry-run`. Keep a distinct submission ID for each authorized write.
 
+## Video translation estimates
+
+Use `estimate_translation` with the [video translation](references/api/translate_video.md) payload. Report `estimated_points` with `estimate_scope`. Automatic mode (`auto_translate=true`, `through_generation`) includes generation. Review mode (`false`, `preparation_only`) covers preparation only and cannot establish a full budget. Keep the requested mode. Stop at a quote when asked. Keep zero distinct from a missing estimate. Requote after changes to sources, languages, model, templates or mode.
+
 ## Language, site, and first use
 
 Use the user’s language for conversation and the requested language for the deliverable. The standalone CLI currently supports only Vibbit China (`app.vibbit.cn`).
@@ -40,7 +44,8 @@ Use `parse_products` with `{"links":["PRODUCT_URL"]}` directly for product links
 ## Match the asset and the requested output
 
 - For a viral ad remake, [analyze the reference](references/workflows/reference-remake.md) shot by shot. Separate the source timing, camera motion and spoken copy from verified facts about the new product. For a saved formula use `list_viral_structures` and its workspace ID. Stop at a shot list if that is all the user asked for.
-- For a new digital double, confirm permission for the likeness and voice. Use a stable MP4 with clear speech for `create_digital_human`. Omit `selected_voice` to clone from that recording or select a verified existing voice. Wait for review and a usable avatar ID. For verbatim narration choose exactly one of `voice_id` and `reference_audio_material_id` with `text_to_speech`. For expressive one-off narration describe emotion and pace to `generate_audio`. Do not promise a reusable voice from a one-off recording.
+- For a new digital double, confirm permission for the likeness and voice. Use a stable MP4 with clear speech for `create_digital_human`. Omit `selected_voice` to clone from that recording or bind a verified voice with selected_voice.source_type set to VOICE_CONFIG for a saved voice or DIGITAL_HUMAN for another authorized avatar. Use the ID from the matching catalog as source_id. Wait for review and a usable avatar ID. For verbatim narration choose exactly one of `voice_id` and `reference_audio_material_id` with `text_to_speech`. For expressive one-off narration describe emotion and pace to `generate_audio`. Do not promise a reusable voice from a one-off recording.
+- For video localization distinguish original audio with translated subtitles, automatic dubbing and review first. Prefer library IDs. Choose Pro for a batch with Cantonese dubbing. A preparation estimate cannot establish the full cost. Stop on a firm budget without a sufficient quote.
 - For a share link, distinguish a playable video from a product page. Resolve or download the requested clip only. Check access and rights before reuse. A link request does not authorize import, publication or paid production.
 - Match Seedance2.6 to Seedance 2.6. Preserve Fast, Flash and Mini variants. A platform name alone does not select a version. For Nano Banana use Gemini 2.5 Flash Image. Clarify an ambiguous GPT Image variant before spending credits.
 - Start list and template reads at page 1 with two items. Follow actual totals only as needed. Search by description only for completed analysis with indexed text. For names or missing results use `list_materials`, then fetch detail for the selected ID. See [recovery](references/runtime/troubleshooting.md) on an error.

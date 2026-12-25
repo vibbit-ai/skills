@@ -162,7 +162,11 @@ function readResult(data, spec, input) {
   switch (spec.result_kind) {
     case 'quote':
       if (!Number.isSafeInteger(data?.estimated_points) || data.estimated_points < 0) invalid()
-      return { ...output, estimated_points: data.estimated_points }
+      return {
+        ...output,
+        estimated_points: data.estimated_points,
+        estimate_scope: input.auto_translate === true ? 'through_generation' : 'preparation_only',
+      }
     case 'srt':
       try {
         validateSrt(data)

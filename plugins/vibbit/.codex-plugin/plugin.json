@@ -1,6 +1,6 @@
 {
   "name": "vibbit",
-  "version": "2.25.0",
+  "version": "2.26.0",
   "description": "Remake ads, clone digital avatars, generate videos and dub them in multiple languages with Vibbit",
   "author": {
     "name": "Vibbit"
@@ -10,6 +10,9 @@
     "digital-avatar",
     "video-translation",
     "voice-cloning",
+    "voiceover",
+    "multilingual-dubbing",
+    "lip-sync",
     "seedance",
     "ad-remakes",
     "materials",
@@ -20,9 +23,9 @@
   "mcpServers": "./.mcp.json",
   "requires_local_executor": true,
   "interface": {
-    "displayName": "Vibbit",
-    "shortDescription": "数字人口播、爆款拆解与换品复刻、视频翻译配音",
-    "longDescription": "用自拍视频克隆数字人分身和音色，拆解参考视频并换成自己的商品，制作多语种配音和字幕。解析视频分享链接，用 Seedance 生成或续写短片，用 GPT Image 或 Nano Banana 制作商品图。国内站使用 MCP OAuth，国际站使用 API Key。",
+    "displayName": "Vibbit 视频创作",
+    "shortDescription": "数字人克隆与口播、视频翻译配音、爆款拆解与商品视频复刻",
+    "longDescription": "用自拍视频克隆数字人分身和音色，用 MP3 样音给新稿配旁白。逐镜拆解爆款视频，换成自己的商品做同款。批量制作外语版，保留原音色或原声加字幕，也可只重配一句。解析视频分享链接，用 Seedance 生成或续写短片，用 GPT Image 或 Nano Banana 制作商品图。国内站使用 MCP OAuth，国际站使用 API Key。",
     "developerName": "Vibbit",
     "category": "Productivity",
     "capabilities": [
@@ -33,7 +36,7 @@
     "defaultPrompt": [
       "拆解这条爆款视频，用我的商品图改编。先给我看分镜。",
       "用这段自拍视频克隆我的数字人分身和音色。",
-      "把这条视频翻成英语，保留原音色并加英文字幕。"
+      "把这条口播配成英语和粤语，先给我看译稿。"
     ]
   }
 }

@@ -6,9 +6,9 @@
 
 用自拍视频克隆数字人分身和音色，逐镜拆解爆款并换成自己的商品，为成片制作多语种配音和字幕。
 
-**[Vibbit 2.25.0](https://github.com/vibbit-ai/skills/releases/tag/v2.25.0)** · 2026-12-24 · [更新记录](CHANGELOG.md)
+**[Vibbit 2.26.0](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0)** · 2026-12-25 · [更新记录](CHANGELOG.md)
 
-**国内站使用 MCP OAuth，国际站使用 API Key。** [独立 Skill 2.25.0](LEGACY-INSTALL.md#中文) 使用国内站 CLI 浏览器授权。
+**国内站使用 MCP OAuth，国际站使用 API Key。** [独立 Skill 2.26.0](LEGACY-INSTALL.md#中文) 使用国内站 CLI 浏览器授权。
 
 ## 安装 Skill + 交互 MCP
 
@@ -18,7 +18,7 @@
 npx -y vibbit-ai/skills install
 ```
 
-安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.25.0 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
+安装器会自动识别 **Codex、WorkBuddy、Claude Code 和 OpenClaw**，为找到的客户端统一安装或更新 **2.26.0 Skill + MCP**，自动注册 `https://mcp.vibbit.cn/mcp`。四端使用相同的已发布 Skill 和生产 MCP 配置。
 
 需要 **Node.js 20+**（含 npm/npx）、**Git** 和至少一个受支持的客户端，同时满足客户端自身的 Node.js 要求；本次验证的 OpenClaw 2026.10.8 要求 Node.js 24.22.1–24.x 或 26.12.1+。安装前请先结束活动任务。
 
@@ -30,7 +30,7 @@ npx -y vibbit-ai/skills install
 
 只安装到指定客户端时，加 `--host codex`、`--host workbuddy`、`--host claude` 或 `--host openclaw`。默认 `auto` 选择检测到的客户端，`--host all` 要求四种客户端都存在。`--check` 只读预检查，`--status` 核对已安装文件和启用状态；`--no-restart` 禁用 Codex/WorkBuddy 重启兜底，`--no-reload` 跳过安装器的额外刷新步骤。非标准位置可用 `--codex-cli FILE`、`--workbuddy-cli FILE`、`--claude-cli FILE` 或 `--openclaw-cli FILE` 指定。
 
-该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.25.0 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.25.0)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
+该入口使用 [`plugins/vibbit/`](plugins/vibbit/) 中的当前发行内容，为 Claude Code 和 OpenClaw 在经校验的持久副本中增加宿主清单，Skill 和 MCP 文件保持一致。[2.26.0 TGZ/ZIP 附件](https://github.com/vibbit-ai/skills/releases/tag/v2.26.0)也包含四端安装器与自检脚本；短命令默认跟随稳定版，固定附件需明确加 `--update-channel stable` 才自动更新。
 
 ## 选择账号站点
 
@@ -46,12 +46,12 @@ npx -y vibbit-ai/skills install
 - **爆款拆解与换品复刻**　提取运镜、文案和分镜，复用工作空间中的爆款公式，按新商品卖点改编。
 - **AI 视频与图片**　用 Seedance 2.6、2.5、2.5 Flash、2.0、2.0 Fast 或 2.0 Mini 生成短片。用 GPT Image 2、GPT Image 2.5 Flare、GPT Image 2.5 Sunburst 或 Gemini 2.5 Flash Image（Nano Banana）制作商品图和分镜图。
 - **电商营销：** 提取商品链接中的信息，保存到商品库，结合商品信息和参考图制作电商主图、营销图片和广告视频。
-- **数字人口播：** 用自拍视频克隆数字人分身和音色，使用脚本或素材库音频驱动数字人，复用符合要求的已有口播，也可按需加入库内 B-roll；纯数字人视频保持人物出镜。
+- **数字人口播与样音配音**　用自拍视频克隆形象和声音，或为新分身选用已有音色或另一位数字人的声音。让数字人读稿、对口型，也可用素材库的 MP3 为新稿配旁白。
 - **视频创作：** 从想法、脚本和参考内容出发，完成策划、分镜、生成与修改。
 - **人物替换：** 使用你提供的模特照片替换参考视频中的五官和发型，保留选定的服装、场景与展示方式。
 - **小说改漫画：** 将小说、故事或剧本改编成漫画页，保持人物、场景和道具连续，支持继续章节和逐页修改。
 - **创作资料复用：** 在私有持久目录保存脚本、模特和场景，从视频提取新脚本模板，再为新商品选择搭配批量制作视频。
-- **多语言内容：** 翻译视频并默认保留原始音色，也可按要求统一声音或替换指定说话人，制作字幕并修正个别配音。
+- **视频翻译与配音**　把同一条视频配成多种语言，或保留原声只加译文字幕。包含粤语配音的批次使用 Pro。独立 Skill 会标明询价结果是否包含成片生成。
 - **音频与字幕：** 分离人声、伴奏和支持的其他音轨，转写录音、导出字幕、校对配音及定位关键词片段。
 - **素材混剪：** 分析参考成片并保存可复用剪法，由 Agent 从素材库匹配画面，编排原声、数字人与旁白，默认使用云端剪辑。
 - **素材查找与复用：** 按名称、标签或内容查找库内图片、音频和视频，读取原文件与匹配片段，用于配画面、剪辑、生成参考和继续制作。
@@ -83,7 +83,7 @@ npx -y vibbit-ai/skills install
 
 ## 发布源码
 
-仓库已纳入完整的 [2.25.0 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。451 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.25.0.json)。
+仓库已纳入完整的 [2.26.0 插件源码](plugins/vibbit/)，包括安装器、MCP 清单和适配后的 Skill。451 个文件与已发布 Release 包逐字节一致，核对方法见[校验与打包说明](plugins/README.md)和[文件校验清单](plugins/release-2.26.0.json)。
 
 历史 2.18.7 标签、附件和校验清单保持不变，对应源码仍可在[原提交](https://github.com/vibbit-ai/skills/tree/28dc67ae4463ec36002d982b3e1912803449589f/plugins/vibbit)查阅。
 

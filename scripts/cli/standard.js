@@ -1,7 +1,7 @@
 'use strict'
 
 const path = require('node:path')
-const { clients, environments } = require('./clients.json')
+const { clients, environments, comprehensiveCampaign } = require('./clients.json')
 const { execute, createOAuthClient } = require('./cli')
 const { sessionFor } = require('./session')
 const { readPrivate, writePrivate, storageDirectory } = require('../lib/auth-store')
@@ -52,6 +52,7 @@ async function resolveAccount({ region, site } = {}) {
   const environment = 'cn-prd'
   const config = {
     host: 'standard',
+    utmCampaign: comprehensiveCampaign,
     ...clients.standard,
     environment,
     ...environments[environment],

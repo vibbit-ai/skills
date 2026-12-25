@@ -4,7 +4,9 @@ Inspect the example with `node "$VIBBIT_GLOBAL_DIR/scripts/vibbit.js" describe -
 
 ## Estimate or translate a video
 
-`estimate_translation` uses the [translate_video](translate_video.md) payload. Each video needs either a material ID or a URL. A direct URL can include measured seconds, for example `{"source_video":{"url":"https://example.com/clip.mp4","metadata":{"duration":28.5}}}`. For a quote, return estimated_points and stop. For final billing, check actual_points and distinguish zero from an absent field.
+Use `estimate_translation` with the [video translation](translate_video.md) payload. Report `estimated_points` with `estimate_scope`. Automatic mode (`auto_translate=true`, `through_generation`) includes generation. Review mode (`false`, `preparation_only`) covers preparation only and cannot establish a full budget. Keep the requested mode. Stop at a quote when asked. Keep zero distinct from a missing estimate. Requote after changes to sources, languages, model, templates or mode.
+
+Prefer a verified library `material_id` for each video. If the library lacks measured duration, supply verified seconds as in `{"material_id":"2100065567327711232","source_video":{"metadata":{"duration":65.5}}}` without a URL. Library duration takes precedence. The fallback only informs the estimate. For a direct file use `source_video.url` without the ID. Never guess a duration. Use `vibbit-audio-pro` for an entire dub batch containing Cantonese (`zh-TW`). Resolve a conflicting Flash request with the user first. `SUBTITLE_ONLY` preserves the audio.
 
 New targets are `en-US en-GB ja ko es-MX es de fr pt-BR pt-PT th vi id ms fil it ro ru nl pl tr sv no fi cz dk gr hr hu sk bg he hi sl ar zh-CN zh-TW`. Aliases en, pt, pt-br, cs, da, el, zh and zh-hant map to en-US, pt-PT, pt-BR, cz, dk, gr, zh-CN and zh-TW respectively. Match equivalent codes when checking delivery. Use exact returned keys when editing older tasks.
 
